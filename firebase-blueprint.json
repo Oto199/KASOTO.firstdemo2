@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Anime figure product item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nameKa": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "animeSeries": { "type": "string" },
+        "price": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "imageFront": { "type": "string" },
+        "imageBack": { "type": "string" },
+        "material": { "type": "string" },
+        "isNew": { "type": "boolean" },
+        "isLimitedEdition": { "type": "boolean" },
+        "inStock": { "type": "boolean" },
+        "manufacturer": { "type": "string" },
+        "figureType": { "type": "string" },
+        "descriptionKa": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "releaseYear": { "type": "number" }
+      },
+      "required": ["id", "nameKa", "nameEn", "animeSeries", "price", "heightCm", "imageFront", "material", "inStock"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Kasoto news article",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "titleKa": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "contentKa": { "type": "string" },
+        "contentEn": { "type": "string" },
+        "author": { "type": "string" },
+        "date": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "titleKa", "titleEn", "contentKa", "contentEn"]
+    }
+  }
+}

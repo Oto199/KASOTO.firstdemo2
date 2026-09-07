@@ -1,0 +1,6 @@
+{
+  "name": "Kasoto",
+  "description": "Futuristic anime figure store & catalog based in Tbilisi, Georgia with authentic JJK, Naruto, HxH, One Piece, and JoJo collectibles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
