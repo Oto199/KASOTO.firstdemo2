@@ -75,9 +75,21 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
   const firstRunRef = useRef(true);
   const mediaSizeRef = useRef(320);
 
-  const vertical = orientation === 'vertical';
   const count = items.length;
+  const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 640 : false));
+  const vertical = orientation === 'vertical' || isMobile;
   const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), Math.max(0, count - 1)));
+
+  // Listen for screen size changes to switch orientation and layout seamlessly
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth < 640;
+      setIsMobile(mobile);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
@@ -89,7 +101,8 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
       const panels = panelRefs.current;
       if (!panels.length) return;
 
-      const r = Math.min(Math.max(expandRatio, 0.2), 0.9);
+      const effectiveExpandRatio = isMobile ? 0.42 : expandRatio;
+      const r = Math.min(Math.max(effectiveExpandRatio, 0.2), 0.9);
       const grow = count > 1 ? (r * (count - 1)) / (1 - r) : 1;
       const mediaSize = mediaSizeRef.current;
 
@@ -104,8 +117,8 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
         const bar = barRefs.current[i];
         const text = textRefs.current[i];
 
-        const rot = isActive ? 0 : i < active ? tilt : -tilt;
-        const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
+        const rot = isMobile ? 0 : isActive ? 0 : i < active ? tilt : -tilt;
+        const rotProp = isMobile ? {} : vertical ? { rotateX: -rot } : { rotateY: rot };
 
         tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
 
@@ -133,7 +146,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
           if (isActive) {
             tl.to([bar, text], { opacity: 1, x: 0, duration: dur, ease, stagger: prefersReduced ? 0 : stagger }, 0);
           } else {
-            tl.to([bar, text], { opacity: 0, x: -14, duration: dur * 0.6, ease }, 0);
+            tl.to([bar, text], { opacity: isMobile ? 0.7 : 0, x: isMobile ? 0 : -14, duration: dur * 0.6, ease }, 0);
           }
         }
       });
@@ -147,6 +160,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
       duration,
       ease,
       vertical,
+      isMobile,
       tilt,
       parallax,
       grayscale,
@@ -164,7 +178,8 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
       const rect = el.getBoundingClientRect();
       const total = vertical ? rect.height : rect.width;
       const usable = Math.max(total - gap * (count - 1), 120);
-      const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
+      const effectiveExpandRatio = isMobile ? 0.42 : expandRatio;
+      const size = Math.max(140, usable * Math.min(Math.max(effectiveExpandRatio, 0.2), 0.9) * 1.22);
       mediaSizeRef.current = size;
       el.style.setProperty('--ag-media-size', `${size}px`);
       applyLayout(!firstRunRef.current);
@@ -174,7 +189,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [applyLayout, gap, count, expandRatio, vertical]);
+  }, [applyLayout, gap, count, expandRatio, vertical, isMobile]);
 
   useEffect(() => {
     applyLayout(!firstRunRef.current);
@@ -299,7 +314,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                     barRefs.current[i] = el;
                   }}
                 />
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-col min-w-0 flex-1">
                   {item.subtitle && (
                     <span className="text-[11px] font-mono text-cyan-300 tracking-wider font-semibold uppercase">
                       {item.subtitle}
@@ -314,6 +329,13 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                     {item.label}
                   </span>
                 </div>
+                {/* Mobile direct navigation arrow button */}
+                {isActive && (
+                  <span className="sm:hidden px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-mono font-black flex items-center gap-1 shadow-md shrink-0">
+                    <span>ნახვა</span>
+                    <span>→</span>
+                  </span>
+                )}
               </span>
             )}
           </Tag>
