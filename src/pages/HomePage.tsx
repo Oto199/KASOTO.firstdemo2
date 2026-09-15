@@ -24,6 +24,7 @@ import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/ProductCard';
 import { SafeImage } from '../components/SafeImage';
 import { InfiniteSpiral } from '../components/InfiniteSpiral';
+import { AccordionGallery, AccordionGalleryItem } from '../components/AccordionGallery';
 import { FRANCHISES } from '../data/initialData';
 import { Product, AnimeSeries } from '../types';
 
@@ -96,6 +97,23 @@ export const HomePage: React.FC<HomePageProps> = ({
     .slice(0, 8);
 
   const franchisesList: AnimeSeries[] = ['jjk', 'naruto', 'hxh', 'onepiece', 'jojo'];
+
+  // Franchise items mapped for AccordionGallery
+  const accordionItems: AccordionGalleryItem[] = useMemo(() => {
+    return franchisesList.map((seriesKey) => {
+      const meta = FRANCHISES[seriesKey];
+      const count = products.filter((p) => p.animeSeries === seriesKey).length;
+      return {
+        id: seriesKey,
+        image: meta.bannerImage,
+        label: lang === 'ka' ? meta.titleKa : meta.titleEn,
+        subtitle: `${meta.japaneseTitle} • ${count} ${lang === 'ka' ? 'ფიგურა' : 'FIGURES'}`,
+        badge: meta.iconCharacter,
+        alt: meta.titleEn,
+        onSelect: () => onNavigate('series', seriesKey),
+      };
+    });
+  }, [lang, products, onNavigate]);
 
   return (
     <div className="space-y-20 sm:space-y-28 pb-20 relative overflow-hidden">
@@ -429,72 +447,26 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
 
-        {/* Franchise Cards Grid */}
-        <div id="shop-by-anime-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-          {franchisesList.map((seriesKey, index) => {
-            const meta = FRANCHISES[seriesKey];
-            const seriesProductsCount = products.filter((p) => p.animeSeries === seriesKey).length;
-
-            return (
-              <motion.div
-                key={seriesKey}
-                id={`anime-card-${seriesKey}`}
-                whileHover={{ y: -6, scale: 1.02 }}
-                transition={{ duration: 0.25 }}
-                onClick={() => onNavigate('series', seriesKey)}
-                className="group relative bg-[#11111a] border border-white/10 hover:border-cyan-400/60 rounded-3xl overflow-hidden cursor-pointer shadow-xl transition-all duration-300 flex flex-col justify-between min-h-[250px]"
-              >
-                {/* Background Banner Image with Dark Gradient */}
-                <div className="absolute inset-0 overflow-hidden">
-                  <img
-                    src={meta.bannerImage}
-                    alt={meta.titleEn}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center opacity-65 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
-                  />
-                  <div className={`absolute inset-0 bg-gradient-to-t ${meta.bgGradient} opacity-60`} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d14] via-[#0d0d14]/70 to-black/20" />
-                </div>
-
-                {/* Top Info: Index & Character Badge */}
-                <div className="relative z-10 p-4 pb-0 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full shadow-[0_0_8px_currentColor]"
-                      style={{ backgroundColor: meta.badgeColor, color: meta.badgeColor }}
-                    />
-                    <span className="text-[10px] font-mono text-slate-300/90 font-bold uppercase tracking-wider">
-                      UNIVERSE_0{index + 1}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-mono text-amber-300 font-bold px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md border border-white/10">
-                    {meta.iconCharacter}
-                  </span>
-                </div>
-
-                {/* Bottom Content: Title & Counter */}
-                <div className="relative z-10 p-5 space-y-3">
-                  <div>
-                    <span className="text-[11px] font-mono text-cyan-300 tracking-wider font-semibold">
-                      {meta.japaneseTitle}
-                    </span>
-                    <h3 className="font-black text-xl italic text-white group-hover:text-cyan-300 transition-colors uppercase leading-tight mt-0.5">
-                      {lang === 'ka' ? meta.titleKa : meta.titleEn}
-                    </h3>
-                  </div>
-
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-slate-200">
-                      {seriesProductsCount} {t('ფიგურა', 'FIGURES')}
-                    </span>
-                    <div className="w-8 h-8 rounded-full bg-white/10 border border-white/15 group-hover:bg-cyan-400 group-hover:border-cyan-400 group-hover:text-slate-950 text-white flex items-center justify-center transition-all duration-300 shadow-md">
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+        {/* Franchise Interactive Accordion Gallery */}
+        <div id="shop-by-anime-grid" className="w-full relative">
+          <AccordionGallery
+            items={accordionItems}
+            defaultIndex={0}
+            expandRatio={0.48}
+            height={460}
+            gap={12}
+            radius={24}
+            accentColor="#f59e0b"
+            overlayColor="#07070d"
+            textColor="#ffffff"
+            trigger="hover"
+            tilt={7}
+            parallax={0.5}
+            grayscale={true}
+            onItemSelect={(item) => {
+              if (item.id) onNavigate('series', item.id);
+            }}
+          />
         </div>
       </section>
 
