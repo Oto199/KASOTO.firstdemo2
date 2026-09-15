@@ -18,6 +18,7 @@ import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/ProductCard';
 import { Product, AnimeSeries, FilterState } from '../types';
 import { FRANCHISES } from '../data/initialData';
+import { SafeImage } from '../components/SafeImage';
 
 interface CatalogPageProps {
   initialSeries?: string;
@@ -378,9 +379,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     key={product.id}
                     className="bg-cyber-card border border-slate-800 hover:border-cyber-magenta/50 p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-4 transition-all"
                   >
-                    <img
+                    <SafeImage
                       src={product.imageFront}
-                      alt=""
+                      alt={lang === 'ka' ? product.titleKa : product.titleEn}
+                      animeSeries={product.animeSeries}
                       className="w-24 h-24 object-cover rounded-xl bg-black shrink-0"
                     />
                     <div className="flex-1 min-w-0 space-y-1 text-center sm:text-left">

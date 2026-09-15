@@ -23,6 +23,7 @@ import { Product, AnimeSeries, Article } from '../types';
 import { FRANCHISES } from '../data/initialData';
 import { KasotoLogo } from '../components/KasotoLogo';
 import { ImageDropzone } from '../components/ImageDropzone';
+import { SafeImage } from '../components/SafeImage';
 
 const ADMIN_PASSWORD = 'ISET>FREEUNI';
 
@@ -406,11 +407,17 @@ export const AdminPage: React.FC = () => {
                   <tr key={p.id} className="hover:bg-slate-900/60 transition-colors">
                     <td className="p-3.5 flex items-center gap-3">
                       <div className="relative shrink-0">
-                        <img src={p.imageFront} alt="" className="w-12 h-12 object-cover rounded-xl bg-black border border-white/10" />
+                        <SafeImage
+                          src={p.imageFront}
+                          alt=""
+                          animeSeries={p.animeSeries}
+                          className="w-12 h-12 object-cover rounded-xl bg-black border border-white/10"
+                        />
                         {p.imageBack && p.imageBack.trim() !== '' && p.imageBack !== p.imageFront && (
-                          <img
+                          <SafeImage
                             src={p.imageBack}
                             alt=""
+                            animeSeries={p.animeSeries}
                             className="w-6 h-6 object-cover rounded-lg bg-black border border-cyan-400 absolute -bottom-1 -right-1 shadow-md"
                             title="Hover / Second Photo"
                           />

@@ -79,14 +79,23 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
   let needsDbSync = false;
 
   let imageFront = raw.imageFront;
-  // If image is missing, empty, or points to removed local /images/products/ files
-  if (!imageFront || typeof imageFront !== 'string' || imageFront.startsWith('/images/products/') || imageFront.trim() === '') {
+  // If image is missing, empty, or points to removed local files or obsolete 404 asset
+  if (
+    !imageFront ||
+    typeof imageFront !== 'string' ||
+    imageFront.startsWith('/images/products/') ||
+    imageFront.trim() === '' ||
+    imageFront.includes('1579783902614')
+  ) {
     imageFront = fallback.imageFront;
     needsDbSync = true;
   }
 
   let imageBack = raw.imageBack;
-  if (typeof imageBack === 'string' && imageBack.startsWith('/images/products/')) {
+  if (
+    typeof imageBack === 'string' &&
+    (imageBack.startsWith('/images/products/') || imageBack.includes('1579783902614'))
+  ) {
     imageBack = fallback.imageBack || '';
     needsDbSync = true;
   }
@@ -94,7 +103,10 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
   const sanitizedImageBack =
     typeof imageBack === 'string'
       ? imageBack
-      : fallback.imageBack && typeof fallback.imageBack === 'string' && !fallback.imageBack.startsWith('/images/products/')
+      : fallback.imageBack &&
+        typeof fallback.imageBack === 'string' &&
+        !fallback.imageBack.startsWith('/images/products/') &&
+        !fallback.imageBack.includes('1579783902614')
       ? fallback.imageBack
       : '';
 

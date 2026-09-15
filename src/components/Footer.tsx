@@ -167,11 +167,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
+                {/* Secret Invisible Footer Admin Trigger */}
                 <button
                   onClick={() => onNavigate('admin')}
-                  className="hover:text-neon-magenta transition-colors"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="w-12 h-5 opacity-0 cursor-default select-none block"
                 >
-                  {t('ადმინისტრატორის პანელი', 'Admin Panel')}
+                  &nbsp;
                 </button>
               </li>
             </ul>

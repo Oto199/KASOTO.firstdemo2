@@ -14,12 +14,13 @@ interface ImageDropzoneProps {
  */
 export async function optimizeAndProcessImage(
   fileOrUrl: File | string,
-  maxWidth = 1080,
-  maxHeight = 1080,
-  quality = 0.82
+  maxWidth = 960,
+  maxHeight = 960,
+  quality = 0.78
 ): Promise<string> {
   if (typeof fileOrUrl === 'string') {
-    if (fileOrUrl.startsWith('http') || (fileOrUrl.startsWith('data:') && fileOrUrl.length < 200000)) {
+    // If it's a web URL or an already compact base64 (< 180KB), keep as is
+    if (fileOrUrl.startsWith('http') || (fileOrUrl.startsWith('data:') && fileOrUrl.length < 240000)) {
       return fileOrUrl;
     }
   }
@@ -55,6 +56,15 @@ export async function optimizeAndProcessImage(
         if (!dataUrl.startsWith('data:image/webp')) {
           dataUrl = canvas.toDataURL('image/jpeg', quality);
         }
+
+        // Safety fallback: if base64 still exceeds 200KB, re-compress with lower quality to stay well clear of Firestore limits
+        if (dataUrl.length > 250000) {
+          dataUrl = canvas.toDataURL('image/webp', 0.62);
+          if (!dataUrl.startsWith('data:image/webp')) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+          }
+        }
+
         resolve(dataUrl);
       } catch (err) {
         console.warn('Canvas compression fallback:', err);

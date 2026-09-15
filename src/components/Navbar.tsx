@@ -148,15 +148,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             {t('ჩვენს შესახებ', 'About & Delivery')}
           </button>
 
+          {/* Secret Invisible Admin Trigger - Preserves exact position and dimensions, 100% invisible */}
           <button
             onClick={() => onNavigate('admin')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors ${
-              currentTab === 'admin'
-                ? 'text-neon-magenta bg-purple-950/40 border border-purple-500/30'
-                : 'text-slate-400 hover:text-white hover:bg-slate-900'
-            }`}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="w-14 h-7 opacity-0 cursor-default select-none pointer-events-auto"
           >
-            {t('ადმინი', 'Admin')}
+            &nbsp;
           </button>
         </nav>
 
@@ -226,7 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-cyber-card border-b border-slate-800 px-4 py-4 space-y-3 font-mono text-xs">
-          {navLinks.map((link) => (
+          {navLinks.filter((link) => link.id !== 'admin').map((link) => (
             <button
               key={link.id}
               onClick={() => {
@@ -242,6 +241,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>{lang === 'ka' ? link.labelKa : link.labelEn}</span>
             </button>
           ))}
+
+          {/* Secret Invisible Mobile Admin Trigger - Exact same position below About */}
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigate('admin');
+            }}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="w-full h-8 opacity-0 cursor-default select-none block"
+          >
+            &nbsp;
+          </button>
 
           <div className="pt-2 border-t border-slate-800">
             <div className="text-[10px] font-mono text-slate-500 uppercase mb-2">

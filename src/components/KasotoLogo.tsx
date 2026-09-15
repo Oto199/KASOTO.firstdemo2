@@ -26,9 +26,15 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
       className={`relative shrink-0 ${sizeClasses[size]} rounded-full overflow-hidden border border-white/20 ring-1 ring-amber-500/30 shadow-[0_0_15px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105`}
     >
       <img
-        src="/images/kasoto-logo.jpg"
+        src="/kasoto-logo.png"
         alt="Kasoto Logo"
         referrerPolicy="no-referrer"
+        onError={(e) => {
+          const target = e.currentTarget;
+          if (!target.src.endsWith('/images/kasoto-logo.jpg')) {
+            target.src = '/images/kasoto-logo.jpg';
+          }
+        }}
         className="w-full h-full object-cover object-center"
       />
     </div>

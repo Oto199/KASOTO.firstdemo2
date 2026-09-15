@@ -25,7 +25,7 @@ export const FRANCHISES: Record<AnimeSeries, FranchiseMeta> = {
     bgGradient: 'from-purple-950/40 via-fuchsia-950/20 to-transparent',
     descriptionKa: 'წყევლებისა და ჯუჯუცუ სორსერერების სამყარო. გოჯოს, იუჯის და გეტოს პრემიუმ მინი ფიგურები თბილისში.',
     descriptionEn: 'The domain of curses and jujutsu sorcerers. Premium mini figures of Gojo, Yuji, Yuta & Geto in Tbilisi.',
-    bannerImage: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop',
+    bannerImage: '/images/franchises/jjk_banner.jpg',
     iconCharacter: 'Satoru Gojo',
   },
   naruto: {
@@ -38,7 +38,7 @@ export const FRANCHISES: Record<AnimeSeries, FranchiseMeta> = {
     bgGradient: 'from-amber-950/40 via-orange-950/20 to-transparent',
     descriptionKa: 'ნინძების ლეგენდარული სამყარო. კაკაშის, ნარუტოს, სასუკეს და იტაჩის პრემიუმ კოლექციები.',
     descriptionEn: 'The legendary shinobi realm. Premium collections of Kakashi, Naruto, Sasuke, and Itachi.',
-    bannerImage: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1200&auto=format&fit=crop',
+    bannerImage: '/images/franchises/naruto_banner.jpg',
     iconCharacter: 'Naruto Uzumaki',
   },
   hxh: {
@@ -51,7 +51,7 @@ export const FRANCHISES: Record<AnimeSeries, FranchiseMeta> = {
     bgGradient: 'from-emerald-950/40 via-teal-950/20 to-transparent',
     descriptionKa: 'მონადირეების თავგადასავალი. კილუას, გონის, ჰისოკას, ქროლოს და ილუმის მინი ფიგურები.',
     descriptionEn: 'Hunter adventures. Detailed mini figures of Killua, Gon, Hisoka, Chrollo, and Illumi.',
-    bannerImage: 'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=1200&auto=format&fit=crop',
+    bannerImage: '/images/franchises/hxh_banner.jpg',
     iconCharacter: 'Killua Zoldyck',
   },
   onepiece: {
@@ -64,7 +64,7 @@ export const FRANCHISES: Record<AnimeSeries, FranchiseMeta> = {
     bgGradient: 'from-cyan-950/40 via-blue-950/20 to-transparent',
     descriptionKa: 'მეზღვაურთა და მეკობრეთა მეფის ძიება. ეისის, მიჰოუკის, დოფლამინგოს და ბოა ჰენკოკის ფიგურები.',
     descriptionEn: 'Grand Line pirates. Ace, Mihawk, Doflamingo, Jinbe, and Boa Hancock collectibles.',
-    bannerImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop',
+    bannerImage: '/images/franchises/onepiece_banner.jpg',
     iconCharacter: 'Portgas D. Ace',
   },
   jojo: {
@@ -77,16 +77,16 @@ export const FRANCHISES: Record<AnimeSeries, FranchiseMeta> = {
     bgGradient: 'from-pink-950/40 via-purple-950/20 to-transparent',
     descriptionKa: 'სტენდების და ჯოსტარების დინასტია. ჯოტარო, დიო, კაკიოინი, კირა და ჯოსუკე.',
     descriptionEn: 'The Stand and Joestar saga. Jotaro, DIO, Kakyoin, Kira, and Josuke with iconic poses.',
-    bannerImage: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=1200&auto=format&fit=crop',
+    bannerImage: '/images/franchises/jojo_banner.jpg',
     iconCharacter: 'Jotaro Kujo',
   },
 };
 
-const JOJO_IMG = 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop';
-const JJK_IMG = 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop';
-const HXH_IMG = 'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=800&auto=format&fit=crop';
-const OP_IMG = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop';
-const NARUTO_IMG = 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop';
+const JOJO_IMG = '/images/franchises/jojo_banner.jpg';
+const JJK_IMG = '/images/franchises/jjk_banner.jpg';
+const HXH_IMG = '/images/franchises/hxh_banner.jpg';
+const OP_IMG = '/images/franchises/onepiece_banner.jpg';
+const NARUTO_IMG = '/images/franchises/naruto_banner.jpg';
 
 export const INITIAL_PRODUCTS: Product[] = [
   // --- JoJo's Bizarre Adventure (JJBA) ---

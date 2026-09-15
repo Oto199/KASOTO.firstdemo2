@@ -5,6 +5,7 @@ import { Product, AnimeSeries } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
 import { FRANCHISES } from '../data/initialData';
+import { SafeImage } from './SafeImage';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -147,9 +148,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     className="p-3 rounded-xl bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-neon-cyan/50 flex items-center justify-between cursor-pointer transition-all group"
                   >
                     <div className="flex items-center gap-3">
-                      <img
+                      <SafeImage
                         src={product.imageFront}
-                        alt=""
+                        alt={lang === 'ka' ? product.titleKa : product.titleEn}
+                        animeSeries={product.animeSeries}
                         className="w-12 h-12 object-cover rounded-lg bg-black shrink-0"
                       />
                       <div>

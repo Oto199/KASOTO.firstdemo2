@@ -55,7 +55,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           </h1>
 
           <div className="h-72 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-800">
-            <img src={activeArticle.imageUrl} alt="" className="w-full h-full object-cover" />
+            <img src={activeArticle.imageUrl} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
           </div>
 
           <div className="prose prose-invert max-w-none text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line font-sans">
@@ -98,7 +98,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               className="bg-cyber-card border border-slate-800 hover:border-cyber-cyan/50 rounded-2xl overflow-hidden cursor-pointer transition-all flex flex-col justify-between"
             >
               <div className="h-56 w-full bg-slate-950 overflow-hidden">
-                <img src={article.imageUrl} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                <img src={article.imageUrl} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">

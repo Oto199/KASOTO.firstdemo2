@@ -11,11 +11,11 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 }
 
 const FALLBACK_SERIES_IMAGES: Record<string, string> = {
-  jojo: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop',
-  jjk: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop',
-  hxh: 'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=800&auto=format&fit=crop',
-  onepiece: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop',
-  naruto: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop',
+  jojo: '/images/franchises/jojo_banner.jpg',
+  jjk: '/images/franchises/jjk_banner.jpg',
+  hxh: '/images/franchises/hxh_banner.jpg',
+  onepiece: '/images/franchises/onepiece_banner.jpg',
+  naruto: '/images/franchises/naruto_banner.jpg',
 };
 
 export const SafeImage: React.FC<SafeImageProps> = ({
@@ -33,9 +33,14 @@ export const SafeImage: React.FC<SafeImageProps> = ({
     setErrorCount(0);
   }, [src]);
 
-  // Clean initial src: if it refers to broken local path
+  // Clean initial src: if it refers to broken local path or obsolete 404 unsplash asset
   let currentSrc = src;
-  if (!currentSrc || currentSrc.startsWith('/images/products/') || currentSrc.trim() === '') {
+  if (
+    !currentSrc ||
+    currentSrc.startsWith('/images/products/') ||
+    currentSrc.trim() === '' ||
+    currentSrc.includes('1579783902614')
+  ) {
     currentSrc = FALLBACK_SERIES_IMAGES[animeSeries] || FALLBACK_SERIES_IMAGES.jjk;
   }
 
@@ -76,6 +81,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       alt={alt}
       className={className}
       loading="lazy"
+      referrerPolicy="no-referrer"
       onError={() => {
         setErrorCount((prev) => prev + 1);
       }}

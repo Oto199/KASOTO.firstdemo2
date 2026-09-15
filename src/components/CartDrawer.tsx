@@ -4,6 +4,7 @@ import { X, ShoppingBag, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Truck } f
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
 import { Product } from '../types';
+import { SafeImage } from './SafeImage';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -73,9 +74,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   key={product.id}
                   className="p-3 bg-slate-950/70 border border-slate-800 rounded-xl flex gap-3 items-center justify-between"
                 >
-                  <img
+                  <SafeImage
                     src={product.imageFront}
-                    alt=""
+                    alt={lang === 'ka' ? product.titleKa : product.titleEn}
+                    animeSeries={product.animeSeries}
                     className="w-16 h-16 object-cover rounded-lg bg-black shrink-0"
                   />
                   <div className="flex-1 min-w-0">
