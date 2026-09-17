@@ -1,6 +1,17 @@
 export type Language = 'ka' | 'en';
 
-export type AnimeSeries = 'jjk' | 'naruto' | 'hxh' | 'onepiece' | 'jojo';
+export type AnimeSeries =
+  | 'jjk'
+  | 'naruto'
+  | 'hxh'
+  | 'onepiece'
+  | 'jojo'
+  | 'demonslayer'
+  | 'deathnote'
+  | 'dandadan'
+  | 'chainsawman';
+
+export type FigureType = 'minifigure' | 'standard' | 'masterlise' | 'other';
 
 export interface Product {
   id: string;
@@ -10,7 +21,7 @@ export interface Product {
   characterKa: string;
   characterEn: string;
   heightCm: number;
-  scale?: string; // e.g. "1/8 Scale", "Non-scale", "Chibi Style"
+  scale?: string; // e.g. "1/8 Scale", "Non-scale", "Chibi Style", "Pop Up Parade", "Masterlise"
   material: 'PVC/ABS' | 'PVC' | 'Resin/PVC' | 'Diecast PVC';
   price: number; // Current sale price in GEL ₾ (12 GEL for Chibi Sale)
   originalPrice?: number; // Base/Original price in GEL ₾ (15 GEL)
@@ -22,7 +33,7 @@ export interface Product {
   isLimitedEdition: boolean;
   inStock: boolean;
   manufacturer?: string;
-  figureType?: 'minifigure' | 'other';
+  figureType?: FigureType;
   descriptionKa: string;
   descriptionEn: string;
   releaseYear?: number;
@@ -55,7 +66,7 @@ export interface FilterState {
   maxHeight: number;
   inStockOnly: boolean;
   limitedEditionOnly: boolean;
-  figureType: 'all' | 'minifigure' | 'other';
+  figureType: 'all' | FigureType;
   sortBy: 'featured' | 'price-asc' | 'price-desc' | 'height-asc' | 'height-desc' | 'newest';
 }
 

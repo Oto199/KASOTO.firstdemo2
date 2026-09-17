@@ -233,7 +233,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                 >
                   {t('ყველა ფრენჩაიზი', 'All Franchises')} ({products.length})
                 </button>
-                {(['jjk', 'naruto', 'hxh', 'onepiece', 'jojo'] as AnimeSeries[]).map((s) => {
+                {(Object.keys(FRANCHISES) as AnimeSeries[]).map((s) => {
                   const meta = FRANCHISES[s];
                   const count = products.filter((p) => p.animeSeries === s).length;
                   return (
@@ -257,38 +257,58 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
             {/* Figure Type Filter */}
             <div>
               <label className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
-                {t('ფიგურის ტიპი', 'Figure Type')}
+                {t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}
               </label>
-              <div className="grid grid-cols-3 gap-1 font-mono text-xs">
+              <div className="grid grid-cols-2 gap-1.5 font-mono text-xs">
                 <button
                   onClick={() => setFilters({ ...filters, figureType: 'all' })}
-                  className={`px-2 py-2 rounded-xl text-center text-[11px] font-bold transition-colors ${
+                  className={`col-span-2 px-2 py-2 rounded-xl text-center text-[11px] font-bold transition-colors ${
                     filters.figureType === 'all'
                       ? 'bg-[#00e5ff]/20 border border-[#00e5ff] text-[#00e5ff]'
                       : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
                   }`}
                 >
-                  {t('ყველა', 'All')}
+                  {t('ყველა ტიპი', 'All Types')} ({products.length})
                 </button>
                 <button
                   onClick={() => setFilters({ ...filters, figureType: 'minifigure' })}
-                  className={`px-2 py-2 rounded-xl text-center text-[11px] font-bold transition-colors ${
+                  className={`px-2 py-2 rounded-xl text-center text-[10px] font-bold transition-colors ${
                     filters.figureType === 'minifigure'
                       ? 'bg-[#00e5ff]/20 border border-[#00e5ff] text-[#00e5ff]'
                       : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
                   }`}
                 >
-                  {t('მინი', 'Mini')}
+                  {t('მინი (7-10 სმ)', 'Mini (7-10 cm)')}
+                </button>
+                <button
+                  onClick={() => setFilters({ ...filters, figureType: 'standard' })}
+                  className={`px-2 py-2 rounded-xl text-center text-[10px] font-bold transition-colors ${
+                    filters.figureType === 'standard'
+                      ? 'bg-[#00e5ff]/20 border border-[#00e5ff] text-[#00e5ff]'
+                      : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
+                  }`}
+                >
+                  {t('სტანდარტი (14-16 სმ)', 'Standard (14-16 cm)')}
+                </button>
+                <button
+                  onClick={() => setFilters({ ...filters, figureType: 'masterlise' })}
+                  className={`px-2 py-2 rounded-xl text-center text-[10px] font-bold transition-colors ${
+                    filters.figureType === 'masterlise'
+                      ? 'bg-[#00e5ff]/20 border border-[#00e5ff] text-[#00e5ff]'
+                      : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
+                  }`}
+                >
+                  {t('მასტერლაისი (18-25+ სმ)', 'Masterlise (18-25+ cm)')}
                 </button>
                 <button
                   onClick={() => setFilters({ ...filters, figureType: 'other' })}
-                  className={`px-2 py-2 rounded-xl text-center text-[11px] font-bold transition-colors ${
+                  className={`px-2 py-2 rounded-xl text-center text-[10px] font-bold transition-colors ${
                     filters.figureType === 'other'
                       ? 'bg-[#00e5ff]/20 border border-[#00e5ff] text-[#00e5ff]'
                       : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
                   }`}
                 >
-                  {t('სხვა', 'Other')}
+                  {t('სხვა / აქსესუარი', 'Other / Collectible')}
                 </button>
               </div>
             </div>
@@ -301,9 +321,9 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               </div>
               <input
                 type="range"
-                min="100"
+                min="10"
                 max="300"
-                step="10"
+                step="5"
                 value={filters.maxPrice}
                 onChange={(e) => setFilters({ ...filters, maxPrice: Number(e.target.value) })}
                 className="w-full accent-neon-cyan cursor-pointer"

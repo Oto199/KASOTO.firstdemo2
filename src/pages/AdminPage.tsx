@@ -19,8 +19,8 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
-import { Product, AnimeSeries, Article } from '../types';
-import { FRANCHISES } from '../data/initialData';
+import { Product, AnimeSeries, Article, FigureType } from '../types';
+import { FRANCHISES, FIGURE_TYPES } from '../data/initialData';
 import { KasotoLogo } from '../components/KasotoLogo';
 import { ImageDropzone } from '../components/ImageDropzone';
 import { SafeImage } from '../components/SafeImage';
@@ -69,7 +69,7 @@ export const AdminPage: React.FC = () => {
     isLimitedEdition: false,
     inStock: true,
     manufacturer: 'Bandai Spirits',
-    figureType: 'minifigure' as 'minifigure' | 'other',
+    figureType: 'minifigure' as FigureType,
     descriptionKa: '',
     descriptionEn: '',
   });
@@ -210,8 +210,8 @@ export const AdminPage: React.FC = () => {
   if (!isUnlocked) {
     return (
       <div className="max-w-md mx-auto py-20 px-4">
-        <div className="bg-[#11111a] border border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.15)] rounded-3xl p-8 text-center space-y-5">
-          <div className="w-16 h-16 bg-amber-500/10 text-amber-400 rounded-2xl mx-auto flex items-center justify-center border border-amber-500/30">
+        <div className="bg-[#11111a] border border-rose-500/30 shadow-[0_0_30px_rgba(225,29,72,0.15)] rounded-3xl p-8 text-center space-y-5">
+          <div className="w-16 h-16 bg-rose-500/10 text-rose-400 rounded-2xl mx-auto flex items-center justify-center border border-rose-500/30">
             <Lock className="w-8 h-8" />
           </div>
           
@@ -234,7 +234,7 @@ export const AdminPage: React.FC = () => {
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 autoFocus
-                className="w-full bg-slate-900/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-white font-mono text-center outline-none transition-all pr-10"
+                className="w-full bg-slate-900/90 border border-slate-700 focus:border-rose-400 rounded-xl px-4 py-3 text-white font-mono text-center outline-none transition-all pr-10"
               />
               <button
                 type="button"
@@ -255,7 +255,7 @@ export const AdminPage: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black font-mono rounded-xl text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-gradient-to-r from-rose-600 via-rose-500 to-[#e11d48] hover:from-rose-500 hover:to-rose-600 text-white font-black font-mono rounded-xl text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Unlock className="w-4 h-4" />
               <span>{t('პანელში შესვლა', 'Unlock Admin Dashboard')}</span>
@@ -278,7 +278,7 @@ export const AdminPage: React.FC = () => {
           <KasotoLogo size="md" variant="compact" showSubtitle={false} />
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 bg-amber-400 text-slate-950 font-mono text-[10px] font-black rounded uppercase">
+              <span className="px-2.5 py-0.5 bg-gradient-to-r from-rose-600 to-[#e11d48] text-white font-mono text-[10px] font-black rounded uppercase">
                 ADMIN SECURE
               </span>
               <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
@@ -523,11 +523,11 @@ export const AdminPage: React.FC = () => {
                 onChange={(e) => setNewProd({ ...newProd, animeSeries: e.target.value as AnimeSeries })}
                 className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none font-bold text-[#00e5ff] uppercase"
               >
-                <option value="jjk">Jujutsu Kaisen (JJK)</option>
-                <option value="naruto">Naruto Shippuden</option>
-                <option value="hxh">Hunter x Hunter</option>
-                <option value="onepiece">One Piece</option>
-                <option value="jojo">JoJo's Bizarre Adventure</option>
+                {(Object.keys(FRANCHISES) as AnimeSeries[]).map((seriesKey) => (
+                  <option key={seriesKey} value={seriesKey}>
+                    {FRANCHISES[seriesKey].titleEn} ({FRANCHISES[seriesKey].titleKa})
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -585,14 +585,16 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('ფიგურის ტიპი', 'Figure Type')}</label>
+              <label className="block text-slate-300 mb-1 font-bold">{t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}</label>
               <select
                 value={newProd.figureType || 'minifigure'}
-                onChange={(e) => setNewProd({ ...newProd, figureType: e.target.value as 'minifigure' | 'other' })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none"
+                onChange={(e) => setNewProd({ ...newProd, figureType: e.target.value as FigureType })}
+                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none font-mono"
               >
-                <option value="minifigure">{t('მინი-ფიგურა (Minifigure)', 'Minifigure')}</option>
-                <option value="other">{t('სხვა ტიპი (Other)', 'Other')}</option>
+                <option value="minifigure">{t('მინი-ფიგურა / ჩიბი (7-10 სმ)', 'Mini Figure / Chibi (7-10 cm)')}</option>
+                <option value="standard">{t('სტანდარტული / Pop Up Scale (14-16 სმ)', 'Standard / Pop Up Scale (14-16 cm)')}</option>
+                <option value="masterlise">{t('მასტერლაისი / დიდი მასშტაბი (18-25+ სმ)', 'Masterlise / Grand Scale (18-25+ cm)')}</option>
+                <option value="other">{t('სხვა ტიპი / აქსესუარი (Other)', 'Other / Collectible')}</option>
               </select>
             </div>
 
@@ -878,17 +880,17 @@ export const AdminPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Franchise (Anime Series)</label>
+                    <label className="block text-slate-300 mb-1 font-bold">{t('ფრენჩაიზი (Anime Series)', 'Franchise')}</label>
                     <select
                       value={editingProduct.animeSeries}
                       onChange={(e) => setEditingProduct({ ...editingProduct, animeSeries: e.target.value as AnimeSeries })}
                       className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-[#00e5ff] font-bold outline-none uppercase"
                     >
-                      <option value="jjk">Jujutsu Kaisen (JJK)</option>
-                      <option value="naruto">Naruto Shippuden</option>
-                      <option value="hxh">Hunter x Hunter</option>
-                      <option value="onepiece">One Piece</option>
-                      <option value="jojo">JoJo's Bizarre Adventure</option>
+                      {(Object.keys(FRANCHISES) as AnimeSeries[]).map((seriesKey) => (
+                        <option key={seriesKey} value={seriesKey}>
+                          {FRANCHISES[seriesKey].titleEn} ({FRANCHISES[seriesKey].titleKa})
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -944,14 +946,16 @@ export const AdminPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">{t('ფიგურის ტიპი', 'Figure Type')}</label>
+                    <label className="block text-slate-300 mb-1 font-bold">{t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}</label>
                     <select
                       value={editingProduct.figureType || 'minifigure'}
-                      onChange={(e) => setEditingProduct({ ...editingProduct, figureType: e.target.value as 'minifigure' | 'other' })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                      onChange={(e) => setEditingProduct({ ...editingProduct, figureType: e.target.value as FigureType })}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none font-mono"
                     >
-                      <option value="minifigure">{t('მინი-ფიგურა (Minifigure)', 'Minifigure')}</option>
-                      <option value="other">{t('სხვა ტიპი (Other)', 'Other')}</option>
+                      <option value="minifigure">{t('მინი-ფიგურა / ჩიბი (7-10 სმ)', 'Mini Figure / Chibi (7-10 cm)')}</option>
+                      <option value="standard">{t('სტანდარტული / Pop Up Scale (14-16 სმ)', 'Standard / Pop Up Scale (14-16 cm)')}</option>
+                      <option value="masterlise">{t('მასტერლაისი / დიდი მასშტაბი (18-25+ სმ)', 'Masterlise / Grand Scale (18-25+ cm)')}</option>
+                      <option value="other">{t('სხვა ტიპი / აქსესუარი (Other)', 'Other / Collectible')}</option>
                     </select>
                   </div>
 

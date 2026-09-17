@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product, Article, CartItem } from '../types';
 import { INITIAL_PRODUCTS, INITIAL_ARTICLES } from '../data/initialData';
-import { db } from '../lib/firebase';
+import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
   collection,
   doc,
@@ -79,22 +79,32 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
   let needsDbSync = false;
 
   let imageFront = raw.imageFront;
-  // If image is missing, empty, or points to removed local files or obsolete 404 asset
+  
+  // Check if image is the corrupt legacy franchise banner that was accidentally duplicated to all products
+  const isCorruptedBanner =
+    typeof imageFront === 'string' &&
+    (imageFront.includes('/images/franchises/') || imageFront.includes('_banner.jpg'));
+
+  // If image is missing, empty, obsolete 404, or legacy corrupted franchise banner, heal with distinct character photo
   if (
     !imageFront ||
     typeof imageFront !== 'string' ||
-    imageFront.startsWith('/images/products/') ||
     imageFront.trim() === '' ||
-    imageFront.includes('1579783902614')
+    imageFront.includes('1579783902614') ||
+    isCorruptedBanner
   ) {
     imageFront = fallback.imageFront;
     needsDbSync = true;
   }
 
   let imageBack = raw.imageBack;
+  const isBackCorruptedBanner =
+    typeof imageBack === 'string' &&
+    (imageBack.includes('/images/franchises/') || imageBack.includes('_banner.jpg'));
+
   if (
     typeof imageBack === 'string' &&
-    (imageBack.startsWith('/images/products/') || imageBack.includes('1579783902614'))
+    (imageBack.includes('1579783902614') || isBackCorruptedBanner)
   ) {
     imageBack = fallback.imageBack || '';
     needsDbSync = true;
@@ -103,10 +113,7 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
   const sanitizedImageBack =
     typeof imageBack === 'string'
       ? imageBack
-      : fallback.imageBack &&
-        typeof fallback.imageBack === 'string' &&
-        !fallback.imageBack.startsWith('/images/products/') &&
-        !fallback.imageBack.includes('1579783902614')
+      : typeof fallback.imageBack === 'string' && !fallback.imageBack.includes('banner')
       ? fallback.imageBack
       : '';
 
@@ -209,7 +216,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
             const sanitized = sanitizeProduct(p).product;
             batch.set(doc(db, 'products', p.id), cleanProductForFirestore(sanitized));
           });
-          batch.commit().catch((err) => console.error('Error seeding products to Firestore:', err));
+          batch.commit().catch((err) => handleFirestoreError(err, OperationType.WRITE, 'products'));
         } else {
           let batchSyncNeeded = false;
           const repairBatch = writeBatch(db);
@@ -236,7 +243,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
         }
       },
       (error) => {
-        console.error('Firestore products listener error:', error);
+        handleFirestoreError(error, OperationType.GET, 'products');
       }
     );
 
@@ -254,7 +261,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
           INITIAL_ARTICLES.forEach((a) => {
             batch.set(doc(db, 'articles', a.id), a);
           });
-          batch.commit().catch((err) => console.error('Error seeding articles to Firestore:', err));
+          batch.commit().catch((err) => handleFirestoreError(err, OperationType.WRITE, 'articles'));
         } else {
           const loadedArticles: Article[] = snapshot.docs.map((d) => ({
             ...(d.data() as Article),
@@ -264,7 +271,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
         }
       },
       (error) => {
-        console.error('Firestore articles listener error:', error);
+        handleFirestoreError(error, OperationType.GET, 'articles');
       }
     );
 
@@ -301,7 +308,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
     try {
       await setDoc(doc(db, 'products', newId), cleanProductForFirestore(newProduct));
     } catch (err) {
-      console.error('Failed to add product to Firestore:', err);
+      handleFirestoreError(err, OperationType.CREATE, `products/${newId}`);
     }
 
     return newProduct;
@@ -326,7 +333,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
     try {
       await setDoc(doc(db, 'products', updated.id), cleanProductForFirestore(prod), { merge: true });
     } catch (err) {
-      console.error('Failed to update product in Firestore:', err);
+      handleFirestoreError(err, OperationType.UPDATE, `products/${updated.id}`);
     }
   };
 
@@ -344,7 +351,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
     try {
       await deleteDoc(doc(db, 'products', id));
     } catch (err) {
-      console.error('Failed to delete product from Firestore:', err);
+      handleFirestoreError(err, OperationType.DELETE, `products/${id}`);
     }
   };
 
@@ -363,7 +370,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
       });
       await batch.commit();
     } catch (err) {
-      console.error('Failed to reset data in Firestore:', err);
+      handleFirestoreError(err, OperationType.WRITE, 'products_and_articles_batch');
     }
   };
 
@@ -373,7 +380,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
     const newArticle: Article = { ...articleData, id: newId };
     
     setDoc(doc(db, 'articles', newId), newArticle).catch((err) =>
-      console.error('Failed to add article to Firestore:', err)
+      handleFirestoreError(err, OperationType.CREATE, `articles/${newId}`)
     );
 
     return newArticle;
@@ -381,13 +388,13 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const updateArticle = (updated: Article) => {
     setDoc(doc(db, 'articles', updated.id), updated, { merge: true }).catch((err) =>
-      console.error('Failed to update article in Firestore:', err)
+      handleFirestoreError(err, OperationType.UPDATE, `articles/${updated.id}`)
     );
   };
 
   const deleteArticle = (id: string) => {
     deleteDoc(doc(db, 'articles', id)).catch((err) =>
-      console.error('Failed to delete article from Firestore:', err)
+      handleFirestoreError(err, OperationType.DELETE, `articles/${id}`)
     );
   };
 

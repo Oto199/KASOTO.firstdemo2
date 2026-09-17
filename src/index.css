@@ -1,58 +1,102 @@
 @import "tailwindcss";
 
+@layer base {
+  body {
+    font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Distinctive Display / Monospace hierarchy matching Kasoto's identity */
+  .font-brand {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
 @layer utilities {
-  /* Cyber Dark Aesthetic Base */
+  /* Kasoto Dark Aesthetic Base */
   .bg-cyber-obsidian {
-    background-color: #0a0a0f;
+    background-color: #0b090e;
   }
   .bg-cyber-card {
-    background-color: #11111a;
+    background-color: #120e18;
   }
   .bg-cyber-darker {
-    background-color: #060609;
+    background-color: #070509;
   }
   .bg-bento-grid {
-    background-image: linear-gradient(#00e5ff 1px, transparent 1px), linear-gradient(90deg, #00e5ff 1px, transparent 1px);
+    background-image: linear-gradient(#e11d48 1px, transparent 1px), linear-gradient(90deg, #e11d48 1px, transparent 1px);
     background-size: 40px 40px;
   }
 
-  /* Neon Accents */
-  .text-neon-magenta {
-    color: #d946ef;
+  /* Logo-Derived Brand Accents: Crimson, Rose & Antique Gold */
+  .text-brand-crimson {
+    color: #e11d48;
   }
-  .text-neon-cyan {
-    color: #00e5ff;
+  .text-brand-rose {
+    color: #f43f5e;
   }
-  .bg-neon-magenta {
-    background-color: #d946ef;
+  .text-brand-gold {
+    color: #c9a76d;
   }
-  .bg-neon-cyan {
-    background-color: #00e5ff;
+  .bg-brand-crimson {
+    background-color: #e11d48;
+  }
+  .bg-brand-rose {
+    background-color: #f43f5e;
+  }
+  .bg-brand-gold {
+    background-color: #c9a76d;
   }
 
-  /* Cyber Glow Effects */
+  /* Neon Accents (Compatible with existing classes) */
+  .text-neon-magenta {
+    color: #f43f5e;
+  }
+  .text-neon-cyan {
+    color: #e11d48;
+  }
+  .bg-neon-magenta {
+    background-color: #f43f5e;
+  }
+  .bg-neon-cyan {
+    background-color: #e11d48;
+  }
+
+  /* Glow Effects aligned with logo crimson & rose */
+  .glow-crimson {
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
+  }
+  .glow-rose {
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+  }
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(201, 167, 109, 0.35);
+  }
   .glow-magenta {
-    box-shadow: 0 0 20px rgba(217, 70, 239, 0.35);
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
   }
   .glow-cyan {
-    box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.35);
   }
   .glow-magenta-sm {
-    box-shadow: 0 0 10px rgba(217, 70, 239, 0.25);
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.25);
   }
   .glow-cyan-sm {
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.25);
   }
   .glow-box-cyber {
-    box-shadow: 0 0 25px rgba(217, 70, 239, 0.15), 0 0 10px rgba(0, 229, 255, 0.15);
+    box-shadow: 0 0 25px rgba(225, 29, 72, 0.2), 0 0 10px rgba(244, 63, 94, 0.15);
   }
 
   /* Borders */
   .border-cyber-magenta {
-    border-color: rgba(217, 70, 239, 0.4);
+    border-color: rgba(225, 29, 72, 0.4);
   }
   .border-cyber-cyan {
-    border-color: rgba(0, 229, 255, 0.4);
+    border-color: rgba(244, 63, 94, 0.4);
   }
   .border-cyber-subtle {
     border-color: rgba(255, 255, 255, 0.08);
@@ -81,22 +125,22 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #222233;
+  background: #241d2c;
   border-radius: 3px;
-  border: 1px solid rgba(0, 229, 255, 0.2);
+  border: 1px solid rgba(225, 29, 72, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d946ef;
+  background: #e11d48;
 }
 
-/* Cyber Pulse Keyframes */
+/* Cyber Pulse Keyframes aligned to Kasoto Logo Crimson & Rose */
 @keyframes cyberGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(217, 70, 239, 0.6));
+    filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.6));
   }
   50% {
-    filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.8));
+    filter: drop-shadow(0 0 16px rgba(244, 63, 94, 0.8));
   }
 }
 

@@ -23,7 +23,7 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
 
   const circleLogo = (
     <div
-      className={`relative shrink-0 ${sizeClasses[size]} rounded-full overflow-hidden border border-white/20 ring-1 ring-amber-500/30 shadow-[0_0_15px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105`}
+      className={`relative shrink-0 ${sizeClasses[size]} rounded-full overflow-hidden border border-rose-400/30 ring-2 ring-[#e11d48]/40 shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-transform duration-300 group-hover:scale-105 bg-[#0b090e]`}
     >
       <img
         src="/kasoto-logo.png"
@@ -57,14 +57,14 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
       {showSubtitle && (
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-1.5">
-            <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-white font-mono leading-none">
+            <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-white font-brand leading-none">
               KASOTO
             </span>
-            <span className="px-1.5 py-0.5 text-[9px] font-mono font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 rounded uppercase shadow-sm">
+            <span className="px-1.5 py-0.5 text-[9px] font-mono font-black bg-gradient-to-r from-rose-600 via-rose-500 to-crimson-600 bg-[#e11d48] text-white rounded uppercase shadow-sm">
               Tbilisi
             </span>
           </div>
-          <span className="text-[10px] font-mono text-amber-300/90 tracking-wider uppercase mt-0.5">
+          <span className="text-[10px] font-mono text-[#c9a76d] tracking-wider uppercase mt-0.5">
             ანიმეს ორბიტა • Collectibles
           </span>
         </div>

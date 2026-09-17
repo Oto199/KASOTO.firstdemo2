@@ -1,6 +1,6 @@
 {
   "name": "Kasoto",
-  "description": "Futuristic anime figure store & catalog based in Tbilisi, Georgia with authentic JJK, Naruto, HxH, One Piece, and JoJo collectibles.",
+  "description": "Futuristic anime figure store & catalog based in Tbilisi, Georgia with authentic Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, One Piece, and JoJo figures across Chibi, Standard (14-16cm), and Masterlise (18-25+cm) scales.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

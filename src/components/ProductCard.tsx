@@ -30,6 +30,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const character = lang === 'ka' ? product.characterKa : product.characterEn;
 
   const isChibiMinifigure = product.figureType === 'minifigure' || !product.figureType;
+  const isStandard = product.figureType === 'standard';
+  const isMasterlise = product.figureType === 'masterlise';
   const originalPrice = product.originalPrice || (isChibiMinifigure ? 15 : undefined);
   const currentPrice = product.price || (isChibiMinifigure ? 12 : 12);
   const hasDiscount = originalPrice && originalPrice > currentPrice;
@@ -47,7 +49,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.3 }}
-      className="group relative bg-cyber-card border border-cyber-subtle hover:border-amber-400/60 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_25px_rgba(245,158,11,0.2)] flex flex-col justify-between"
+      className="group relative bg-cyber-card border border-cyber-subtle hover:border-rose-500/60 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_25px_rgba(225,29,72,0.25)] flex flex-col justify-between"
     >
       {/* Top Banner Badges */}
       <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
@@ -55,7 +57,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Franchise Tag */}
           <span
             className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase rounded-md backdrop-blur-md shadow-md text-white border border-white/10"
-            style={{ backgroundColor: `${franchise?.badgeColor || '#d946ef'}dd` }}
+            style={{ backgroundColor: `${franchise?.badgeColor || '#e11d48'}dd` }}
           >
             {franchise ? (lang === 'ka' ? franchise.titleKa : franchise.titleEn) : product.animeSeries}
           </span>
@@ -63,25 +65,37 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Dual Photo Indicator Badge */}
           {hasSecondaryImage && (
             <span
-              className="px-2 py-0.5 text-[10px] font-mono font-bold bg-slate-900/90 text-cyan-300 border border-cyan-500/40 rounded-md shadow-md backdrop-blur-md flex items-center gap-1"
+              className="px-2 py-0.5 text-[10px] font-mono font-bold bg-slate-900/90 text-rose-300 border border-rose-500/40 rounded-md shadow-md backdrop-blur-md flex items-center gap-1"
               title={t('მაუსის გადატარებით გამოჩნდება მე-2 ფოტო', 'Hover to see back/alternate view')}
             >
-              <Layers className="w-3 h-3 text-cyan-400" />
+              <Layers className="w-3 h-3 text-rose-400" />
               <span>2 {t('ფოტო', 'PHOTOS')}</span>
             </span>
           )}
 
-          {/* Back to School Sale Badge */}
+          {/* Back to School Sale Badge - High-visibility yellow on vibrant red badge */}
           {hasDiscount && (
-            <span className="px-2 py-0.5 text-[10px] font-mono font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 rounded-md shadow-lg flex items-center gap-1">
-              <Sparkles className="w-3 h-3" />
-              -20% BTS SALE
+            <span className="px-2.5 py-0.5 text-[10px] font-mono font-black bg-[#dc2626] text-[#fef08a] rounded-md shadow-[0_0_12px_rgba(220,38,38,0.75)] border border-red-400/50 flex items-center gap-1 tracking-wider uppercase">
+              <Sparkles className="w-3 h-3 text-[#fef08a]" />
+              -20% SALE
+            </span>
+          )}
+
+          {/* Scale Type Pill */}
+          {isStandard && (
+            <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 rounded-md shadow-md backdrop-blur-md">
+              STANDARD (14-16cm)
+            </span>
+          )}
+          {isMasterlise && (
+            <span className="px-2 py-0.5 text-[10px] font-mono font-black bg-purple-950/90 text-purple-200 border border-purple-400/50 rounded-md shadow-[0_0_10px_rgba(168,85,247,0.3)] backdrop-blur-md">
+              MASTERLISE (18+cm)
             </span>
           )}
 
           {/* Limited Edition Badge */}
           {product.isLimitedEdition && !hasDiscount && (
-            <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-neon-magenta text-slate-950 rounded-md shadow-lg flex items-center gap-1">
+            <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-[#c9a76d] text-slate-950 rounded-md shadow-lg flex items-center gap-1">
               <Sparkles className="w-3 h-3" />
               LIMITED
             </span>
@@ -170,8 +184,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Height & Material Specs Overlay Pills */}
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono pointer-events-none z-10">
-          <span className="px-2 py-0.5 bg-black/70 backdrop-blur-md text-cyan-300 border border-cyan-500/30 rounded-md">
-            ⚡ {product.heightCm} CM {isChibiMinifigure && '• CHIBI'}
+          <span className="px-2 py-0.5 bg-black/70 backdrop-blur-md text-cyan-300 border border-cyan-500/30 rounded-md font-bold">
+            ⚡ {product.heightCm} CM {isChibiMinifigure ? '• CHIBI' : isStandard ? '• STANDARD' : isMasterlise ? '• MASTERLISE' : ''}
           </span>
           <span className="px-2 py-0.5 bg-black/70 backdrop-blur-md text-slate-300 border border-slate-700 rounded-md">
             {product.material}
@@ -185,7 +199,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="text-[11px] font-mono text-slate-400 mb-1 flex items-center justify-between">
             <span>{character}</span>
             {hasDiscount && (
-              <span className="text-[10px] text-amber-400 font-mono font-bold">
+              <span className="text-[10px] text-rose-400 font-mono font-bold">
                 {t('🎒 სასკოლო ფასი', '🎒 School Sale')}
               </span>
             )}
@@ -193,48 +207,50 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           <h4
             onClick={() => onQuickView(product)}
-            className="text-base font-bold text-white hover:text-amber-400 transition-colors line-clamp-1 cursor-pointer mb-2"
+            className="text-base font-bold text-white hover:text-rose-400 transition-colors line-clamp-1 cursor-pointer mb-2"
           >
             {title}
           </h4>
         </div>
 
-        {/* Price & Action Row */}
+        {/* Price & Action Row - Enriched with enlarged bold numerals and vibrant red badge */}
         <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between mt-2">
           <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+            <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400 mb-0.5">
               <span>{t('ფასი', 'Price')}</span>
               {hasDiscount && (
-                <span className="line-through text-slate-500 font-normal">
+                <span className="line-through text-slate-400 font-bold text-xs">
                   ₾{originalPrice}
                 </span>
               )}
             </div>
-            <div className="text-xl font-black text-white flex items-baseline gap-1 font-mono">
-              <span className="text-amber-400 font-bold">₾</span>
-              <span className="text-white">{currentPrice}</span>
+            <div className="flex items-baseline gap-1.5 font-mono">
+              <span className="text-red-400 font-bold text-sm">₾</span>
+              <span className="text-2xl font-black text-white tracking-tight">{currentPrice}</span>
               {hasDiscount && (
-                <span className="text-[10px] text-amber-400 font-bold bg-amber-400/10 px-1.5 py-0.5 rounded border border-amber-400/30 ml-1">
-                  12 GEL
+                <span className="px-1.5 py-0.5 bg-[#dc2626] text-[#fef08a] font-black text-[9px] font-mono rounded border border-red-400/40 shadow-sm ml-1 tracking-wider uppercase">
+                  -20% SALE
                 </span>
               )}
             </div>
           </div>
 
           <div className="flex items-center gap-1.5">
-            {/* Quick View */}
+            {/* Quick View - Balanced reduced visual weight */}
             <button
+              id={`quickview-${product.id}`}
               onClick={() => onQuickView(product)}
-              className="p-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition-colors"
+              className="p-2.5 bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white rounded-xl border border-slate-700/60 transition-colors cursor-pointer"
               title={t('დეტალურად ნახვა', 'Quick View')}
             >
               <Eye className="w-4 h-4" />
             </button>
 
-            {/* Direct Order / Add to Bag */}
+            {/* Direct Order / Add to Bag - Solid neon crimson */}
             <button
+              id={`order-${product.id}`}
               onClick={() => onDirectOrder(product)}
-              className="px-3.5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition-all active:scale-95"
+              className="px-3.5 py-2.5 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black rounded-xl text-xs flex items-center gap-1.5 shadow-[0_0_16px_rgba(255,0,85,0.45)] hover:shadow-[0_0_24px_rgba(255,0,85,0.7)] transition-all active:scale-95 cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>{t('შეკვეთა', 'Order')}</span>

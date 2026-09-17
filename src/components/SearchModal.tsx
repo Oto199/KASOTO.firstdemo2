@@ -105,7 +105,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               <Filter className="w-3 h-3 text-neon-magenta" />
               {t('სწრაფი ფილტრი:', 'Quick Category:')}
             </span>
-            {(['jjk', 'naruto', 'hxh', 'onepiece', 'jojo'] as AnimeSeries[]).map((s) => {
+            {(Object.keys(FRANCHISES) as AnimeSeries[]).map((s) => {
               const meta = FRANCHISES[s];
               return (
                 <button

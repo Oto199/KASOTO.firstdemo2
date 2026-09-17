@@ -54,6 +54,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const description = lang === 'ka' ? product.descriptionKa : product.descriptionEn;
 
   const isChibiMinifigure = product.figureType === 'minifigure' || !product.figureType;
+  const isStandard = product.figureType === 'standard';
+  const isMasterlise = product.figureType === 'masterlise';
   const originalPrice = product.originalPrice || (isChibiMinifigure ? 15 : undefined);
   const currentPrice = product.price || (isChibiMinifigure ? 12 : 12);
   const hasDiscount = originalPrice && originalPrice > currentPrice;
@@ -78,15 +80,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-4xl bg-cyber-card border border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden my-auto"
+          className="relative w-full max-w-4xl bg-cyber-card border border-rose-500/40 rounded-2xl shadow-2xl overflow-hidden my-auto"
         >
           {/* Top Neon Border Bar */}
-          <div className="h-1 bg-gradient-to-r from-amber-400 via-rose-500 to-cyan-400 animate-cyber-glow" />
+          <div className="h-1 bg-gradient-to-r from-rose-600 via-[#e11d48] to-[#c9a76d] animate-cyber-glow" />
 
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-20 p-2 text-slate-400 hover:text-white bg-slate-900/80 rounded-full border border-slate-700 backdrop-blur-md transition-colors"
+            className="absolute top-4 right-4 z-20 p-2 text-slate-400 hover:text-white bg-slate-900/80 rounded-full border border-slate-700 backdrop-blur-md transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -104,14 +106,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     className="w-full h-full object-cover object-center transition-all duration-300"
                   />
                   {hasDiscount && (
-                    <div className="absolute top-3 left-3 px-3 py-1 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-mono font-black rounded-lg shadow-lg flex items-center gap-1.5 animate-pulse">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      🎒 BTS SALE (-20%)
+                    <div className="absolute top-3 left-3 px-3 py-1.5 bg-[#dc2626] text-[#fef08a] text-xs font-mono font-black rounded-lg shadow-[0_0_16px_rgba(220,38,38,0.8)] border border-red-400/50 flex items-center gap-1.5 tracking-wider uppercase animate-pulse">
+                      <Sparkles className="w-3.5 h-3.5 text-[#fef08a]" />
+                      -20% SALE
                     </div>
                   )}
 
                   {product.isLimitedEdition && !hasDiscount && (
-                    <div className="absolute top-3 left-3 px-3 py-1 bg-neon-magenta text-slate-950 text-xs font-mono font-bold rounded-lg shadow-lg flex items-center gap-1.5">
+                    <div className="absolute top-3 left-3 px-3 py-1 bg-[#c9a76d] text-slate-950 text-xs font-mono font-bold rounded-lg shadow-lg flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       LIMITED EDITION
                     </div>
@@ -119,7 +121,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                   <button
                     onClick={() => toggleWishlist(product.id)}
-                    className={`absolute top-3 right-3 p-2.5 rounded-full border backdrop-blur-md transition-all ${
+                    className={`absolute top-3 right-3 p-2.5 rounded-full border backdrop-blur-md transition-all cursor-pointer ${
                       favorited
                         ? 'bg-rose-500/20 border-rose-500 text-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.4)]'
                         : 'bg-black/50 border-slate-700 text-slate-300 hover:text-white'
@@ -136,9 +138,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       <button
                         key={idx}
                         onClick={() => setSelectedImage(img)}
-                        className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                        className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
                           activeImage === img
-                            ? 'border-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.4)]'
+                            ? 'border-rose-400 shadow-[0_0_10px_rgba(225,29,72,0.4)]'
                             : 'border-slate-800 opacity-60 hover:opacity-100'
                         }`}
                       >
@@ -161,7 +163,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
                     <span
                       className="px-3 py-1 text-xs font-mono font-bold uppercase rounded-md text-white border border-white/10"
-                      style={{ backgroundColor: franchise?.badgeColor || '#d946ef' }}
+                      style={{ backgroundColor: franchise?.badgeColor || '#e11d48' }}
                     >
                       {franchise ? (lang === 'ka' ? franchise.titleKa : franchise.titleEn) : product.animeSeries}
                     </span>
@@ -169,40 +171,50 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       ID: {product.authenticityCode || product.id}
                     </span>
                     {isChibiMinifigure && (
-                      <span className="px-2 py-0.5 bg-amber-400/10 text-amber-300 border border-amber-400/30 rounded text-[11px] font-mono font-bold">
-                        CHIBI MINI FIGURE
+                      <span className="px-2 py-0.5 bg-rose-500/15 text-rose-300 border border-rose-500/30 rounded text-[11px] font-mono font-bold">
+                        CHIBI MINI (7-10 CM)
+                      </span>
+                    )}
+                    {isStandard && (
+                      <span className="px-2 py-0.5 bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 rounded text-[11px] font-mono font-bold">
+                        STANDARD SCALE (14-16 CM)
+                      </span>
+                    )}
+                    {isMasterlise && (
+                      <span className="px-2 py-0.5 bg-purple-500/20 text-purple-300 border border-purple-500/40 rounded text-[11px] font-mono font-bold shadow-[0_0_10px_rgba(168,85,247,0.3)]">
+                        MASTERLISE GRAND SCALE (18-25+ CM)
                       </span>
                     )}
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2 font-brand">
                     {title}
                   </h2>
 
-                  <div className="text-sm font-mono text-cyan-400 mb-4 flex items-center gap-2">
+                  <div className="text-sm font-mono text-rose-300 mb-4 flex items-center gap-2">
                     <span>{character}</span>
                     <span className="text-slate-600">•</span>
                     <span className="text-slate-300">{product.material}</span>
                   </div>
 
                   {/* Price */}
-                  <div className="mb-6 p-4 bg-slate-900/80 border border-amber-500/30 rounded-2xl flex items-center justify-between">
+                  <div className="mb-6 p-4 bg-slate-900/80 border border-rose-500/30 rounded-2xl flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-mono text-slate-400 flex items-center gap-2">
+                      <div className="text-xs font-mono text-slate-400 flex items-center gap-2 mb-0.5">
                         <span>{t('ფასი', 'Price')}</span>
                         {hasDiscount && (
-                          <span className="line-through text-slate-500 text-sm">
+                          <span className="line-through text-slate-400 text-sm sm:text-base font-bold">
                             ₾{originalPrice}
                           </span>
                         )}
                       </div>
-                      <div className="text-3xl font-black text-amber-300 font-mono flex items-baseline gap-1.5">
-                        <span className="text-amber-400">₾</span>
-                        <span>{currentPrice}</span>
+                      <div className="flex items-baseline gap-1.5 font-mono">
+                        <span className="text-red-400 font-bold text-xl">₾</span>
+                        <span className="text-3xl sm:text-4xl font-black text-white tracking-tight">{currentPrice}</span>
                         <span className="text-xs text-slate-400 font-normal">GEL</span>
                         {hasDiscount && (
-                          <span className="text-xs font-bold text-rose-400 bg-rose-500/20 px-2 py-0.5 rounded border border-rose-500/30 ml-2">
-                            {t('🎒 სასკოლო ფასი (-20%)', '🎒 School Sale (-20%)')}
+                          <span className="px-2.5 py-0.5 bg-[#dc2626] text-[#fef08a] text-xs font-mono font-black rounded-md shadow-[0_0_12px_rgba(220,38,38,0.7)] border border-red-400/40 tracking-wider uppercase ml-2">
+                            -20% SALE
                           </span>
                         )}
                       </div>
@@ -230,14 +242,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                     <div className="flex justify-between py-1 border-b border-slate-800/60">
                       <span className="text-slate-400 flex items-center gap-1.5">
-                        <Ruler className="w-3.5 h-3.5 text-neon-cyan" />
+                        <Ruler className="w-3.5 h-3.5 text-rose-400" />
                         {t('სიმაღლე', 'Height')}:
                       </span>
                       <div className="flex items-center gap-2">
                         <span className="text-white font-bold">{product.heightCm} CM</span>
                         <button
                           onClick={onOpenScaleGuide}
-                          className="text-[10px] text-neon-cyan hover:underline"
+                          className="text-[10px] text-rose-300 hover:underline cursor-pointer"
                         >
                           ({t('ზომების გიდი', 'Scale Guide')})
                         </button>
@@ -246,7 +258,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                     <div className="flex justify-between py-1 border-b border-slate-800/60">
                       <span className="text-slate-400">{t('სტილი / მასშტაბი', 'Style / Scale')}:</span>
-                      <span className="text-amber-300 font-bold">{product.scale || 'Chibi Style'}</span>
+                      <span className="text-rose-300 font-bold">{product.scale || 'Chibi Style'}</span>
                     </div>
 
                     <div className="flex justify-between py-1 border-b border-slate-800/60">
@@ -256,7 +268,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                     <div className="flex justify-between py-1">
                       <span className="text-slate-400">{t('ხარისხის გარანტია', 'Quality Inspection')}:</span>
-                      <span className="text-cyan-400 font-bold flex items-center gap-1">
+                      <span className="text-[#c9a76d] font-bold flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         {t('შემოწმებული დეტალიზაცია', 'Quality Inspected')}
                       </span>
@@ -264,39 +276,45 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </div>
                 </div>
 
-                {/* Direct Action Buttons */}
+                {/* Direct Action Buttons - Strengthened CTA Hierarchy */}
                 <div className="space-y-3">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {/* Primary Action Button: Solid neon crimson padding, pure white typography, glowing elevation */}
                     <button
+                      id="modal-primary-instagram-btn"
                       onClick={() => {
                         onClose();
                         onOpenDirectOrder(product);
                       }}
-                      className="py-3 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition-all"
+                      className="py-3.5 px-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase tracking-wider rounded-xl text-xs flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(255,0,85,0.65)] hover:shadow-[0_0_35px_rgba(255,0,85,0.9)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
                     >
-                      <Instagram className="w-4 h-4" />
-                      <span>Instagram DM</span>
+                      <Instagram className="w-4 h-4 text-white" />
+                      <span className="text-white font-black">Instagram DM</span>
                     </button>
 
+                    {/* Secondary Action Button: Balanced reduced visual weight */}
                     <button
+                      id="modal-secondary-messenger-btn"
                       onClick={() => {
                         onClose();
                         onOpenDirectOrder(product);
                       }}
-                      className="py-3 px-4 bg-gradient-to-r from-neon-cyan to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-neon-cyan/25 transition-all"
+                      className="py-3.5 px-4 bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-xs font-semibold rounded-xl flex items-center justify-center gap-2 border border-slate-700/70 hover:border-slate-500 shadow-none transition-all cursor-pointer"
                     >
-                      <Send className="w-4 h-4" />
+                      <Send className="w-4 h-4 text-slate-400" />
                       <span>Messenger</span>
                     </button>
                   </div>
 
+                  {/* Secondary Action: Add to Bag with balanced reduced visual weight */}
                   <button
+                    id="modal-secondary-add-to-bag-btn"
                     onClick={() => {
                       addToCart(product);
                     }}
-                    className="w-full py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-sm border border-slate-700 flex items-center justify-center gap-2 transition-colors"
+                    className="w-full py-3.5 bg-slate-900/60 hover:bg-slate-800/90 text-slate-200 hover:text-white font-mono text-xs sm:text-sm font-medium rounded-xl border border-slate-700/60 hover:border-slate-500 flex items-center justify-center gap-2 shadow-none transition-all cursor-pointer"
                   >
-                    <ShoppingBag className="w-4 h-4 text-neon-cyan" />
+                    <ShoppingBag className="w-4 h-4 text-slate-400" />
                     <span>{t('კალათაში დამატება', 'Add to Bag')}</span>
                   </button>
 
@@ -312,7 +330,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {relatedProducts.length > 0 && (
               <div className="pt-8 border-t border-slate-800">
                 <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-neon-magenta" />
+                  <Sparkles className="w-4 h-4 text-rose-400" />
                   <span>
                     {t(
                       `მეტი ფიგურა ${franchise ? (lang === 'ka' ? franchise.titleKa : franchise.titleEn) : ''}-დან`,
@@ -326,7 +344,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     <div
                       key={rel.id}
                       onClick={() => onSelectProduct(rel)}
-                      className="bg-slate-900/60 border border-slate-800 hover:border-amber-400/50 p-3 rounded-xl cursor-pointer transition-all flex items-center gap-3 group"
+                      className="bg-slate-900/60 border border-slate-800 hover:border-rose-400/50 p-3 rounded-xl cursor-pointer transition-all flex items-center gap-3 group"
                     >
                       <SafeImage
                         src={rel.imageFront}
@@ -335,10 +353,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         className="w-16 h-16 object-cover rounded-lg bg-black shrink-0 group-hover:scale-105 transition-transform"
                       />
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-white line-clamp-1 group-hover:text-amber-400 transition-colors">
+                        <div className="text-xs font-bold text-white line-clamp-1 group-hover:text-rose-400 transition-colors">
                           {lang === 'ka' ? rel.titleKa : rel.titleEn}
                         </div>
-                        <div className="text-[11px] font-mono text-amber-400 font-bold">
+                        <div className="text-[11px] font-mono text-rose-300 font-bold">
                           {rel.heightCm}cm • ₾{rel.price}
                         </div>
                       </div>

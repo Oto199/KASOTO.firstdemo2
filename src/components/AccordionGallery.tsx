@@ -300,7 +300,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                 0{i + 1}
               </span>
               {item.badge && (
-                <span className="px-2.5 py-1 rounded-md bg-amber-400/90 text-slate-950 text-[10px] font-mono font-black shadow-md uppercase">
+                <span className="px-2.5 py-1 rounded-md bg-gradient-to-r from-rose-600 to-[#e11d48] text-white text-[10px] font-mono font-black shadow-md uppercase">
                   {item.badge}
                 </span>
               )}
@@ -316,12 +316,12 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                 />
                 <div className="flex flex-col min-w-0 flex-1">
                   {item.subtitle && (
-                    <span className="text-[11px] font-mono text-cyan-300 tracking-wider font-semibold uppercase">
+                    <span className="text-[11px] font-mono text-rose-300 tracking-wider font-semibold uppercase">
                       {item.subtitle}
                     </span>
                   )}
                   <span
-                    className="ag-panel__text"
+                    className="ag-panel__text font-brand"
                     ref={(el: HTMLSpanElement | null) => {
                       textRefs.current[i] = el;
                     }}
@@ -331,7 +331,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                 </div>
                 {/* Mobile direct navigation arrow button */}
                 {isActive && (
-                  <span className="sm:hidden px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-mono font-black flex items-center gap-1 shadow-md shrink-0">
+                  <span className="sm:hidden px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-[#e11d48] text-white text-xs font-mono font-black flex items-center gap-1 shadow-md shrink-0">
                     <span>ნახვა</span>
                     <span>→</span>
                   </span>

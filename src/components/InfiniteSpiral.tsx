@@ -308,11 +308,43 @@ export const InfiniteSpiral: React.FC<InfiniteSpiralProps> = ({
                 }}
               />
 
-              {/* Price / Character Tag */}
+              {/* Floating Top Badge: Sale or Height */}
+              {item.hasDiscount ? (
+                <div className="infinite-spiral__top-badge infinite-spiral__top-badge--sale">
+                  SALE
+                </div>
+              ) : item.heightCm ? (
+                <div className="infinite-spiral__top-badge">
+                  {item.heightCm}cm
+                </div>
+              ) : null}
+
+              {/* Redesigned Bottom Overlay: Character Name & Clear Price Tag */}
               {(item.label || item.character || item.price) && (
-                <div className="infinite-spiral__label">
-                  <span>{item.label || item.character}</span>
-                  {item.price && <span className="ml-1 text-amber-400 font-black">₾{item.price}</span>}
+                <div className="infinite-spiral__bottom-bar">
+                  {(item.label || item.character) && (
+                    <div className="infinite-spiral__character-name">
+                      {item.label || item.character}
+                    </div>
+                  )}
+                  {item.price && (
+                    <div className="infinite-spiral__price-row">
+                      {item.hasDiscount && item.originalPrice && (
+                        <span className="infinite-spiral__price-old">
+                          ₾{item.originalPrice}
+                        </span>
+                      )}
+                      <span className="infinite-spiral__price-current">
+                        <span className="infinite-spiral__currency-symbol">₾</span>
+                        {item.price}
+                      </span>
+                      {item.hasDiscount ? (
+                        <span className="infinite-spiral__sale-tag">-20%</span>
+                      ) : (
+                        <span className="infinite-spiral__currency-label">GEL</span>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </Card>

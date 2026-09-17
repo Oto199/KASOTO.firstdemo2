@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'admin', labelKa: 'ადმინი', labelEn: 'Admin' },
   ];
 
-  const franchises: AnimeSeries[] = ['jjk', 'naruto', 'hxh', 'onepiece', 'jojo'];
+  const franchises = Object.keys(FRANCHISES) as AnimeSeries[];
 
   return (
     <header className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-white/10">
