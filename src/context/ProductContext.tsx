@@ -25,6 +25,8 @@ interface ProductContextType {
   updateProduct: (product: Product) => Promise<void>;
   deleteProduct: (id: string) => Promise<void>;
   resetToDefaultData: () => Promise<void>;
+  restoreBackup: (products: Product[]) => Promise<void>;
+  syncRecoveredProducts: (recovered: Product[]) => Promise<{ success: number; failed: number }>;
   addArticle: (article: Omit<Article, 'id'>) => Article;
   updateArticle: (article: Article) => void;
   deleteArticle: (id: string) => void;
@@ -80,32 +82,36 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
 
   let imageFront = raw.imageFront;
   
+  // A custom photo uploaded by the user via dropzone/file dialog (Base64 data URL, blob, or valid custom link)
+  const isCustomUploadedFront =
+    typeof imageFront === 'string' &&
+    (imageFront.startsWith('data:image/') ||
+      imageFront.startsWith('blob:') ||
+      (imageFront.startsWith('http') && !imageFront.includes('1579783902614')));
+
   // Check if image is the corrupt legacy franchise banner that was accidentally duplicated to all products
   const isCorruptedBanner =
     typeof imageFront === 'string' &&
     (imageFront.includes('/images/franchises/') || imageFront.includes('_banner.jpg'));
 
-  // If image is missing, empty, obsolete 404, or legacy corrupted franchise banner, heal with distinct character photo
-  if (
-    !imageFront ||
-    typeof imageFront !== 'string' ||
-    imageFront.trim() === '' ||
-    imageFront.includes('1579783902614') ||
-    isCorruptedBanner
-  ) {
+  // Only heal with fallback if image is totally missing or legacy corrupted banner AND NOT a custom user upload
+  if (!isCustomUploadedFront && (!imageFront || typeof imageFront !== 'string' || imageFront.trim() === '' || isCorruptedBanner)) {
     imageFront = fallback.imageFront;
     needsDbSync = true;
   }
 
   let imageBack = raw.imageBack;
+  const isCustomUploadedBack =
+    typeof imageBack === 'string' &&
+    (imageBack.startsWith('data:image/') ||
+      imageBack.startsWith('blob:') ||
+      (imageBack.startsWith('http') && !imageBack.includes('1579783902614')));
+
   const isBackCorruptedBanner =
     typeof imageBack === 'string' &&
     (imageBack.includes('/images/franchises/') || imageBack.includes('_banner.jpg'));
 
-  if (
-    typeof imageBack === 'string' &&
-    (imageBack.includes('1579783902614') || isBackCorruptedBanner)
-  ) {
+  if (!isCustomUploadedBack && typeof imageBack === 'string' && isBackCorruptedBanner) {
     imageBack = fallback.imageBack || '';
     needsDbSync = true;
   }
@@ -117,38 +123,51 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
       ? fallback.imageBack
       : '';
 
-  const isChibi = raw.figureType === 'minifigure' || !raw.figureType;
-  const expectedPrice = isChibi ? 12 : (raw.price || 12);
-  const expectedOriginalPrice = isChibi ? 15 : raw.originalPrice;
+  const isPopUpScale =
+    raw.id === 'fig-dan-01' || // Momo Ayase
+    raw.id === 'fig-csm-01' || // Denji
+    raw.id === 'fig-csm-03' || // Makima
+    raw.id === 'fig-ds-03' || // Zenitsu Agatsuma
+    raw.id === 'fig-ds-01' || // Tanjiro Kamado
+    raw.id === 'fig-dn-03' || // Light Yagami
+    (raw.figureType === 'standard' && (raw.titleKa?.includes('Pop Up') || fallback.scale?.includes('Pop Up')));
 
-  if (raw.price !== expectedPrice || raw.originalPrice !== expectedOriginalPrice) {
-    needsDbSync = true;
-  }
+  const isChibi = !isPopUpScale && (raw.figureType === 'minifigure' || (!raw.figureType && fallback.figureType === 'minifigure'));
+  
+  // Respect user-edited prices if explicitly provided, else fallback to standard defaults
+  const expectedPrice = typeof raw.price === 'number' && raw.price > 0 ? raw.price : (isChibi ? 12 : isPopUpScale ? 29 : 12);
+  const expectedOriginalPrice = typeof raw.originalPrice === 'number' && raw.originalPrice > 0 ? raw.originalPrice : (isChibi ? 15 : isPopUpScale ? 35 : raw.originalPrice);
+
+  // Preserve user-customized titles and descriptions
+  const titleKa = raw.titleKa && typeof raw.titleKa === 'string' && raw.titleKa.trim() !== '' ? raw.titleKa : fallback.titleKa;
+  const titleEn = raw.titleEn && typeof raw.titleEn === 'string' && raw.titleEn.trim() !== '' ? raw.titleEn : fallback.titleEn;
+  const descriptionKa = raw.descriptionKa && typeof raw.descriptionKa === 'string' && raw.descriptionKa.trim() !== '' ? raw.descriptionKa : fallback.descriptionKa;
+  const descriptionEn = raw.descriptionEn && typeof raw.descriptionEn === 'string' && raw.descriptionEn.trim() !== '' ? raw.descriptionEn : fallback.descriptionEn;
 
   const product: Product = {
     ...raw,
     id: raw.id || fallback.id,
-    titleKa: raw.titleKa || fallback.titleKa,
-    titleEn: raw.titleEn || fallback.titleEn,
+    titleKa,
+    titleEn,
     animeSeries: raw.animeSeries || fallback.animeSeries,
     characterKa: raw.characterKa || fallback.characterKa,
     characterEn: raw.characterEn || fallback.characterEn,
     heightCm: raw.heightCm || fallback.heightCm,
-    scale: raw.scale || (isChibi ? 'Chibi Style' : fallback.scale),
+    scale: raw.scale || (isPopUpScale ? (fallback.scale || 'Pop Up Scale') : (isChibi ? 'Chibi Style' : fallback.scale)),
     material: raw.material || 'PVC/ABS',
     price: expectedPrice,
     originalPrice: expectedOriginalPrice,
-    onSale: isChibi ? true : !!raw.onSale,
+    onSale: isChibi || isPopUpScale ? true : !!raw.onSale,
     imageFront,
     imageBack: sanitizedImageBack,
-    detailImages: raw.detailImages || fallback.detailImages || [],
+    detailImages: Array.isArray(raw.detailImages) ? raw.detailImages : (fallback.detailImages || []),
     isFeatured: raw.isFeatured !== undefined ? raw.isFeatured : fallback.isFeatured,
     isLimitedEdition: raw.isLimitedEdition !== undefined ? raw.isLimitedEdition : fallback.isLimitedEdition,
     inStock: raw.inStock !== undefined ? raw.inStock : true,
     manufacturer: raw.manufacturer || fallback.manufacturer || 'Bandai Spirits',
-    figureType: isChibi ? 'minifigure' : raw.figureType,
-    descriptionKa: raw.descriptionKa || fallback.descriptionKa,
-    descriptionEn: raw.descriptionEn || fallback.descriptionEn,
+    figureType: raw.figureType || (isPopUpScale ? 'standard' : (isChibi ? 'minifigure' : 'minifigure')),
+    descriptionKa,
+    descriptionEn,
   };
 
   return { product, needsDbSync };
@@ -374,6 +393,62 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
     }
   };
 
+  /**
+   * Restore products from a user backup file, applying to local state and persisting to Firestore
+   */
+  const restoreBackup = async (importedProducts: Product[]): Promise<void> => {
+    if (!Array.isArray(importedProducts) || importedProducts.length === 0) {
+      throw new Error('No valid products to restore.');
+    }
+
+    const sanitizedList = importedProducts.map((p) => sanitizeProduct(p).product);
+    setProducts(sanitizedList);
+    saveProductsToLocalStore(sanitizedList);
+
+    // Commit to Firestore in chunks of up to 400 docs
+    const CHUNK_SIZE = 400;
+    for (let i = 0; i < sanitizedList.length; i += CHUNK_SIZE) {
+      const chunk = sanitizedList.slice(i, i + CHUNK_SIZE);
+      const batch = writeBatch(db);
+      chunk.forEach((p) => {
+        batch.set(doc(db, 'products', p.id), cleanProductForFirestore(p), { merge: true });
+      });
+      await batch.commit();
+    }
+  };
+
+  /**
+   * Push recovered products discovered from local device cache up to Firestore
+   */
+  const syncRecoveredProducts = async (
+    recovered: Product[]
+  ): Promise<{ success: number; failed: number }> => {
+    let success = 0;
+    let failed = 0;
+
+    const currentMap = new Map(products.map((p) => [p.id, p]));
+    for (const item of recovered) {
+      currentMap.set(item.id, sanitizeProduct(item).product);
+    }
+    const merged = Array.from(currentMap.values());
+    setProducts(merged);
+    saveProductsToLocalStore(merged);
+
+    // Sync recovered items to Firestore individually so single failures don't block others
+    for (const item of recovered) {
+      try {
+        const clean = cleanProductForFirestore(sanitizeProduct(item).product);
+        await setDoc(doc(db, 'products', item.id), clean, { merge: true });
+        success++;
+      } catch (err) {
+        console.warn(`Failed to sync recovered product ${item.id} to Firestore:`, err);
+        failed++;
+      }
+    }
+
+    return { success, failed };
+  };
+
   // Article Actions (Firestore Database linked)
   const addArticle = (articleData: Omit<Article, 'id'>): Article => {
     const newId = `art-${Date.now().toString().slice(-4)}`;
@@ -450,6 +525,8 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
         updateProduct,
         deleteProduct,
         resetToDefaultData,
+        restoreBackup,
+        syncRecoveredProducts,
         addArticle,
         updateArticle,
         deleteArticle,

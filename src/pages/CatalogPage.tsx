@@ -288,7 +288,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                       : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
                   }`}
                 >
-                  {t('სტანდარტი (14-16 სმ)', 'Standard (14-16 cm)')}
+                  {t('Pop Up Scale (14-16 სმ)', 'Pop Up Scale (14-16 cm)')}
                 </button>
                 <button
                   onClick={() => setFilters({ ...filters, figureType: 'masterlise' })}

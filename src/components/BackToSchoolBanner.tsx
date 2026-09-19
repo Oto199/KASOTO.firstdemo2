@@ -79,21 +79,24 @@ export const BackToSchoolBanner: React.FC<BackToSchoolBannerProps> = ({ onExplor
             {t('სასკოლო აქცია', 'BACK TO SCHOOL SALE')}
           </span>
 
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
-            <span>
-              {t(
-                'ყველა ჩიბი/მინი ფიგურა',
-                'All Chibi Anime Figures'
-              )}
-            </span>
-            <div className="flex items-center gap-2 px-2.5 py-1 bg-black/70 border border-red-500/40 rounded-xl font-mono shadow-inner">
-              <span className="line-through text-slate-400 font-bold text-xs sm:text-sm">₾15</span>
-              <ArrowRight className="w-3.5 h-3.5 text-red-400" />
-              <span className="text-white font-black text-base sm:text-lg tracking-tight">₾12</span>
-              <span className="px-2 py-0.5 bg-[#dc2626] text-[#fef08a] font-black text-[11px] rounded-md shadow-[0_0_10px_rgba(220,38,38,0.7)] border border-red-400/40 tracking-wide uppercase">
-                -20% SALE
-              </span>
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white flex-wrap">
+            <div className="flex items-center gap-1.5 px-2 py-1 bg-black/70 border border-red-500/40 rounded-xl font-mono shadow-inner">
+              <span className="text-slate-300 text-[11px] font-sans font-semibold">{t('მინი:', 'Mini:')}</span>
+              <span className="line-through text-slate-400 font-bold text-xs">₾15</span>
+              <ArrowRight className="w-3 h-3 text-red-400" />
+              <span className="text-white font-black text-sm tracking-tight">₾12</span>
             </div>
+
+            <div className="flex items-center gap-1.5 px-2 py-1 bg-black/70 border border-cyan-500/40 rounded-xl font-mono shadow-inner">
+              <span className="text-cyan-300 text-[11px] font-sans font-semibold">{t('Pop Up Scale:', 'Pop Up Scale:')}</span>
+              <span className="line-through text-slate-400 font-bold text-xs">₾35</span>
+              <ArrowRight className="w-3 h-3 text-cyan-400" />
+              <span className="text-white font-black text-sm tracking-tight">₾29</span>
+            </div>
+
+            <span className="px-2 py-0.5 bg-[#dc2626] text-[#fef08a] font-black text-[10px] rounded-md shadow-[0_0_10px_rgba(220,38,38,0.7)] border border-red-400/40 tracking-wide uppercase">
+              SALE
+            </span>
           </div>
         </div>
 

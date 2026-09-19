@@ -11,11 +11,11 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 }
 
 const FALLBACK_SERIES_IMAGES: Record<string, string> = {
-  jojo: '/images/franchises/jojo_banner.jpg',
-  jjk: '/images/franchises/jjk_banner.jpg',
-  hxh: '/images/franchises/hxh_banner.jpg',
-  onepiece: '/images/franchises/onepiece_banner.jpg',
-  naruto: '/images/franchises/naruto_banner.jpg',
+  jojo: '/images/jojo_banner_1789475567841.jpg',
+  jjk: '/images/jjk_banner_1789475504626.png',
+  hxh: '/images/hxh_banner_1789475538945.jpg',
+  onepiece: '/images/onepiece_banner_1789475552696.jpg',
+  naruto: '/images/naruto_banner_1789475524340.jpg',
   demonslayer: '/images/franchises/demonslayer_banner.jpg',
   deathnote: '/images/franchises/deathnote_banner.jpg',
   dandadan: '/images/franchises/dandadan_banner.jpg',

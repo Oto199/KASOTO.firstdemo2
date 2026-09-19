@@ -41,6 +41,20 @@
         "tags": { "type": "array", "items": { "type": "string" } }
       },
       "required": ["id", "titleKa", "titleEn", "contentKa", "contentEn"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "User message sent to administration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "contact": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "contact", "message", "createdAt"]
     }
   }
 }

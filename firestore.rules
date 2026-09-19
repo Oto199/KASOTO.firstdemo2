@@ -7,6 +7,9 @@ service cloud.firestore {
     match /articles/{articleId} {
       allow read, write: if true;
     }
+    match /messages/{messageId} {
+      allow read, write: if true;
+    }
     match /test/{testId} {
       allow read: if true;
     }

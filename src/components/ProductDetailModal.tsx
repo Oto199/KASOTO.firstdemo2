@@ -59,6 +59,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const originalPrice = product.originalPrice || (isChibiMinifigure ? 15 : undefined);
   const currentPrice = product.price || (isChibiMinifigure ? 12 : 12);
   const hasDiscount = originalPrice && originalPrice > currentPrice;
+  const discountPct = originalPrice && hasDiscount ? Math.round(((originalPrice - currentPrice) / originalPrice) * 100) : 0;
 
   const allImages = [
     product.imageFront,
@@ -177,7 +178,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     )}
                     {isStandard && (
                       <span className="px-2 py-0.5 bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 rounded text-[11px] font-mono font-bold">
-                        STANDARD SCALE (14-16 CM)
+                        POP UP SCALE (14-16 CM)
                       </span>
                     )}
                     {isMasterlise && (
@@ -214,7 +215,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         <span className="text-xs text-slate-400 font-normal">GEL</span>
                         {hasDiscount && (
                           <span className="px-2.5 py-0.5 bg-[#dc2626] text-[#fef08a] text-xs font-mono font-black rounded-md shadow-[0_0_12px_rgba(220,38,38,0.7)] border border-red-400/40 tracking-wider uppercase ml-2">
-                            -20% SALE
+                            -{discountPct}% SALE
                           </span>
                         )}
                       </div>

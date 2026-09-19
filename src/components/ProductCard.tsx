@@ -35,6 +35,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const originalPrice = product.originalPrice || (isChibiMinifigure ? 15 : undefined);
   const currentPrice = product.price || (isChibiMinifigure ? 12 : 12);
   const hasDiscount = originalPrice && originalPrice > currentPrice;
+  const discountPct = originalPrice && hasDiscount ? Math.round(((originalPrice - currentPrice) / originalPrice) * 100) : 0;
 
   // Check if a valid secondary image exists
   const hasSecondaryImage = Boolean(
@@ -77,14 +78,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {hasDiscount && (
             <span className="px-2.5 py-0.5 text-[10px] font-mono font-black bg-[#dc2626] text-[#fef08a] rounded-md shadow-[0_0_12px_rgba(220,38,38,0.75)] border border-red-400/50 flex items-center gap-1 tracking-wider uppercase">
               <Sparkles className="w-3 h-3 text-[#fef08a]" />
-              -20% SALE
+              -{discountPct}% SALE
             </span>
           )}
 
           {/* Scale Type Pill */}
           {isStandard && (
             <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 rounded-md shadow-md backdrop-blur-md">
-              STANDARD (14-16cm)
+              POP UP (14-16cm)
             </span>
           )}
           {isMasterlise && (
@@ -229,7 +230,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <span className="text-2xl font-black text-white tracking-tight">{currentPrice}</span>
               {hasDiscount && (
                 <span className="px-1.5 py-0.5 bg-[#dc2626] text-[#fef08a] font-black text-[9px] font-mono rounded border border-red-400/40 shadow-sm ml-1 tracking-wider uppercase">
-                  -20% SALE
+                  -{discountPct}% SALE
                 </span>
               )}
             </div>

@@ -81,3 +81,12 @@ export interface DirectOrderInfo {
   deliveryZone: 'tbilisi-express' | 'tbilisi-pickup' | 'georgia-post';
   notes?: string;
 }
+
+export interface AdminMessage {
+  id: string;
+  name: string;
+  contact: string;
+  message: string;
+  createdAt: string;
+  status?: 'unread' | 'read' | 'replied';
+}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Plus,
@@ -16,14 +16,33 @@ import {
   ShieldCheck,
   X,
   Save,
+  MessageSquare,
+  Instagram,
+  Clock,
+  User,
+  ExternalLink,
+  Database,
+  Download,
+  UploadCloud,
+  RefreshCw,
+  HardDrive,
+  Search,
+  FileUp,
 } from 'lucide-react';
+import { collection, onSnapshot, doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { db } from '../lib/firebase';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
-import { Product, AnimeSeries, Article, FigureType } from '../types';
+import { Product, AnimeSeries, Article, FigureType, AdminMessage } from '../types';
 import { FRANCHISES, FIGURE_TYPES } from '../data/initialData';
 import { KasotoLogo } from '../components/KasotoLogo';
 import { ImageDropzone } from '../components/ImageDropzone';
 import { SafeImage } from '../components/SafeImage';
+import {
+  scanDeviceForRecoverableProducts,
+  exportProductsBackupFile,
+  parseBackupFile,
+} from '../lib/storageCache';
 
 const ADMIN_PASSWORD = 'ISET>FREEUNI';
 
@@ -36,6 +55,8 @@ export const AdminPage: React.FC = () => {
     updateProduct,
     deleteProduct,
     resetToDefaultData,
+    restoreBackup,
+    syncRecoveredProducts,
     addArticle,
     updateArticle,
     deleteArticle,
@@ -46,7 +67,88 @@ export const AdminPage: React.FC = () => {
   });
   const [passcode, setPasscode] = useState('');
   const [showPasscode, setShowPasscode] = useState(false);
-  const [activeTab, setActiveTab] = useState<'products' | 'new-product' | 'articles' | 'new-article'>('products');
+  const [activeTab, setActiveTab] = useState<'products' | 'new-product' | 'articles' | 'new-article' | 'messages' | 'backup-recovery'>('products');
+
+  // Recovery & Backup states
+  const [isScanningDevice, setIsScanningDevice] = useState(false);
+  const [recoveredScanResults, setRecoveredScanResults] = useState<{
+    recoveredProducts: Product[];
+    sourcesFound: string[];
+  } | null>(null);
+  const [isSyncingRecovered, setIsSyncingRecovered] = useState(false);
+  const [isRestoringBackup, setIsRestoringBackup] = useState(false);
+  const [backupFileSelected, setBackupFileSelected] = useState<File | null>(null);
+  const [parsedBackupCount, setParsedBackupCount] = useState<number | null>(null);
+  const [parsedBackupProducts, setParsedBackupProducts] = useState<Product[] | null>(null);
+  const [isSavingProduct, setIsSavingProduct] = useState(false);
+  const [saveProductError, setSaveProductError] = useState<string | null>(null);
+
+  const [messages, setMessages] = useState<AdminMessage[]>([]);
+  const [loadingMessages, setLoadingMessages] = useState(false);
+
+  useEffect(() => {
+    if (!isUnlocked) return;
+    setLoadingMessages(true);
+    try {
+      const unsub = onSnapshot(
+        collection(db, 'messages'),
+        (snap) => {
+          const list: AdminMessage[] = [];
+          snap.forEach((docSnap) => {
+            list.push({ id: docSnap.id, ...(docSnap.data() as Omit<AdminMessage, 'id'>) });
+          });
+          const local: AdminMessage[] = JSON.parse(localStorage.getItem('kasoto_saved_messages') || '[]');
+          const combined = [...list];
+          for (const loc of local) {
+            if (!combined.some((m) => m.id === loc.id)) {
+              combined.push(loc);
+            }
+          }
+          combined.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+          setMessages(combined);
+          setLoadingMessages(false);
+        },
+        (err) => {
+          console.warn('Firestore messages listener notice:', err);
+          const local: AdminMessage[] = JSON.parse(localStorage.getItem('kasoto_saved_messages') || '[]');
+          setMessages(local);
+          setLoadingMessages(false);
+        }
+      );
+      return () => unsub();
+    } catch (err) {
+      console.warn('Firestore listener fallback:', err);
+      const local: AdminMessage[] = JSON.parse(localStorage.getItem('kasoto_saved_messages') || '[]');
+      setMessages(local);
+      setLoadingMessages(false);
+    }
+  }, [isUnlocked]);
+
+  const handleToggleMessageStatus = async (msgId: string, currentStatus?: string) => {
+    const nextStatus = currentStatus === 'read' ? 'unread' : 'read';
+    try {
+      await updateDoc(doc(db, 'messages', msgId), { status: nextStatus });
+    } catch {
+      // Local fallback
+    }
+    const updated = messages.map((m) => (m.id === msgId ? { ...m, status: nextStatus as 'read' | 'unread' } : m));
+    setMessages(updated);
+    localStorage.setItem('kasoto_saved_messages', JSON.stringify(updated));
+  };
+
+  const handleDeleteMessage = async (msgId: string) => {
+    if (!confirm(t('დარწმუნებული ხართ, რომ გსურთ ამ შეტყობინების წაშლა?', 'Delete this inquiry message?'))) return;
+    try {
+      await deleteDoc(doc(db, 'messages', msgId));
+    } catch {
+      // Local fallback
+    }
+    const updated = messages.filter((m) => m.id !== msgId);
+    setMessages(updated);
+    localStorage.setItem('kasoto_saved_messages', JSON.stringify(updated));
+    setStatusMsg(t('შეტყობინება წარმატებით წაიშალა', 'Message deleted successfully'));
+    setTimeout(() => setStatusMsg(''), 3000);
+  };
 
   // Edit states
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -152,22 +254,94 @@ export const AdminPage: React.FC = () => {
   const handleSaveProductEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingProduct) return;
+    setIsSavingProduct(true);
+    setSaveProductError(null);
+
     const sanitizedProductToSave: Product = {
       ...editingProduct,
       imageBack: typeof editingProduct.imageBack === 'string' ? editingProduct.imageBack : '',
     };
 
-    // 1. Immediately close the modal dialog so the window closes on clicking "შენახვა"
-    setEditingProduct(null);
-    setStatusMsg(t('ფიგურის მონაცემები & ფოტო წარმატებით განახლდა!', 'Figure data & photo updated successfully!'));
-
-    // 2. Persist optimistic state and sync with Firestore in background
     try {
       await updateProduct(sanitizedProductToSave);
-    } catch (err) {
+      setIsSavingProduct(false);
+      setEditingProduct(null);
+      setStatusMsg(t('ფიგურის მონაცემები & ფოტო წარმატებით შეინახა ღრუბელში (Firestore Live)!', 'Figure data & photo successfully saved to Cloud Firestore!'));
+      setTimeout(() => setStatusMsg(''), 5000);
+    } catch (err: any) {
       console.error('Error saving figure changes:', err);
+      setIsSavingProduct(false);
+      setSaveProductError(t('შეცდომა ღრუბელში შენახვისას: ' + (err?.message || 'გადაამოწმეთ ინტერნეტი ან ფოტოს ზომა'), 'Cloud save error: ' + (err?.message || 'Check network or image size')));
     }
-    setTimeout(() => setStatusMsg(''), 5000);
+  };
+
+  const handleScanDevice = async () => {
+    setIsScanningDevice(true);
+    try {
+      const results = await scanDeviceForRecoverableProducts();
+      setRecoveredScanResults(results);
+    } catch (err) {
+      console.error('Error scanning device for lost photos:', err);
+    } finally {
+      setIsScanningDevice(false);
+    }
+  };
+
+  const handleSyncRecoveredToCloud = async () => {
+    if (!recoveredScanResults || recoveredScanResults.recoveredProducts.length === 0) return;
+    setIsSyncingRecovered(true);
+    try {
+      const res = await syncRecoveredProducts(recoveredScanResults.recoveredProducts);
+      setStatusMsg(
+        t(
+          `წარმატებით აღდგა და აიტვირთა ${res.success} ფიგურა ღრუბელში!`,
+          `Successfully recovered and synced ${res.success} products to Cloud!`
+        )
+      );
+      setTimeout(() => setStatusMsg(''), 6000);
+    } catch (err: any) {
+      console.error('Error syncing recovered products to cloud:', err);
+      alert(t('შეცდომა ღრუბელში ატვირთვისას: ', 'Error syncing to cloud: ') + (err?.message || ''));
+    } finally {
+      setIsSyncingRecovered(false);
+    }
+  };
+
+  const handleBackupFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBackupFileSelected(file);
+    try {
+      const parsed = await parseBackupFile(file);
+      setParsedBackupProducts(parsed);
+      setParsedBackupCount(parsed.length);
+    } catch (err: any) {
+      alert(t('არასწორი ფაილი: ', 'Invalid backup file: ') + (err?.message || ''));
+      setBackupFileSelected(null);
+      setParsedBackupProducts(null);
+      setParsedBackupCount(null);
+    }
+  };
+
+  const handleApplyRestoreBackup = async () => {
+    if (!parsedBackupProducts || parsedBackupProducts.length === 0) return;
+    if (!confirm(t(`ნამდვილად გსურთ ${parsedBackupProducts.length} ფიგურის აღდგენა სარეზერვო ასლიდან?`, `Are you sure you want to restore ${parsedBackupProducts.length} products from backup?`))) {
+      return;
+    }
+    setIsRestoringBackup(true);
+    try {
+      await restoreBackup(parsedBackupProducts);
+      setStatusMsg(t('სარეზერვო ასლი წარმატებით აღდგა და სინქრონიზდა ღრუბელთან!', 'Backup successfully restored and synced to cloud!'));
+      setBackupFileSelected(null);
+      setParsedBackupProducts(null);
+      setParsedBackupCount(null);
+      setTimeout(() => setStatusMsg(''), 6000);
+    } catch (err: any) {
+      console.error('Error restoring backup:', err);
+      alert(t('აღდგენის შეცდომა: ', 'Restore error: ') + (err?.message || ''));
+    } finally {
+      setIsRestoringBackup(false);
+    }
   };
 
   const handleCreateArticle = (e: React.FormEvent) => {
@@ -295,15 +469,47 @@ export const AdminPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => {
-              if (confirm(t('დარწმუნებული ხართ, რომ გსურთ საწყისი ფიგურების აღდგენა?', 'Reset dataset back to factory defaults?'))) {
+              exportProductsBackupFile(products);
+              setStatusMsg(t('სრული სარეზერვო ასლი (JSON) წარმატებით ჩამოიტვირთა!', 'Full backup JSON file downloaded successfully!'));
+              setTimeout(() => setStatusMsg(''), 5000);
+            }}
+            className="px-3.5 py-2 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 rounded-xl border border-emerald-500/40 text-xs font-mono flex items-center gap-1.5 transition-colors"
+            title={t('ყველა ფიგურისა და ფოტოს შენახვა JSON ფაილად', 'Export all products & photos as backup file')}
+          >
+            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            <span>{t('სარეზერვო ასლი (JSON)', 'Export Backup')}</span>
+          </button>
+
+          <button
+            onClick={() => {
+              if (
+                confirm(
+                  t(
+                    'გაფრთხილება: საწყის მონაცემებზე დაბრუნება წაშლის ყველა ატვირთულ ფოტოს. გსურთ ჯერ ჩამოტვირთოთ სარეზერვო ასლი?',
+                    'Warning: Resetting to defaults will overwrite all custom uploaded photos. Download a backup first?'
+                  )
+                )
+              ) {
+                exportProductsBackupFile(products);
+              }
+              if (
+                confirm(
+                  t(
+                    'ნამდვილად გსურთ ქარხნულ მონაცემებზე გადატვირთვა?',
+                    'Are you sure you want to reset Firestore database back to factory defaults?'
+                  )
+                )
+              ) {
                 resetToDefaultData();
                 setStatusMsg(t('მონაცემები აღდგა საწყის მდგომარეობაში!', 'Dataset reset to defaults!'));
+                setTimeout(() => setStatusMsg(''), 5000);
               }
             }}
             className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-rose-400 rounded-xl border border-slate-800 text-xs font-mono flex items-center gap-1.5 transition-colors"
+            title={t('მონაცემების გადატვირთვა საწყის მდგომარეობაში', 'Reset dataset back to factory defaults')}
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>{t('საწყისი მონაცემები', 'Reset Factory Data')}</span>
+            <span>{t('საწყისი მონაცემები', 'Reset Defaults')}</span>
           </button>
 
           <button
@@ -351,6 +557,18 @@ export const AdminPage: React.FC = () => {
         </button>
 
         <button
+          onClick={() => setActiveTab('backup-recovery')}
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors ${
+            activeTab === 'backup-recovery'
+              ? 'bg-amber-400 text-slate-950 font-black shadow-lg shadow-amber-400/20'
+              : 'text-amber-300 hover:text-white bg-amber-950/20 border border-amber-500/30'
+          }`}
+        >
+          <Database className="w-4 h-4 text-amber-400" />
+          <span>{t('სარეზერვო ასლი & აღდგენა', 'Backup & Recovery')}</span>
+        </button>
+
+        <button
           onClick={() => setActiveTab('articles')}
           className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors ${
             activeTab === 'articles'
@@ -372,6 +590,23 @@ export const AdminPage: React.FC = () => {
         >
           <Plus className="w-4 h-4" />
           <span>{t('ახალი სტატია', 'Publish Article')}</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('messages')}
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors relative ${
+            activeTab === 'messages'
+              ? 'bg-gradient-to-r from-brand-crimson to-brand-rose text-white font-black glow-rose'
+              : 'text-slate-400 hover:text-white bg-[#11111a] border border-white/5'
+          }`}
+        >
+          <MessageSquare className="w-4 h-4" />
+          <span>{t('შეტყობინებები', 'Inquiries')} ({messages.length})</span>
+          {messages.filter((m) => m.status !== 'read').length > 0 && (
+            <span className="px-1.5 py-0.5 bg-rose-500 text-white font-bold text-[10px] rounded-full leading-none">
+              {messages.filter((m) => m.status !== 'read').length}
+            </span>
+          )}
         </button>
       </div>
 
@@ -819,6 +1054,406 @@ export const AdminPage: React.FC = () => {
         </form>
       )}
 
+      {/* TAB 5: MESSAGES / INQUIRIES FROM ABOUT US FORM */}
+      {activeTab === 'messages' && (
+        <div className="bg-[#11111a] border border-white/10 rounded-3xl overflow-hidden space-y-4">
+          <div className="p-4 sm:p-5 bg-slate-950/80 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-black font-mono uppercase text-white flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-brand-rose" />
+                <span>{t('ადმინისტრაციასთან შემოსული შეტყობინებები', 'Direct Messages to Administration')}</span>
+                <span className="px-2 py-0.5 rounded-full bg-brand-crimson/20 text-brand-rose border border-brand-crimson/30 text-xs font-bold font-mono">
+                  {messages.length}
+                </span>
+              </h3>
+              <p className="text-xs text-slate-400 font-sans mt-0.5">
+                {t(
+                  'About Us გვერდის ფორმიდან გაგზავნილი შეტყობინებები და სასურველი ფიგურების მოთხოვნები.',
+                  'Inquiries and figure requests submitted by customers via About Us form.'
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-4 sm:p-6">
+            {messages.length === 0 ? (
+              <div className="py-16 text-center space-y-3">
+                <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 text-slate-500 mx-auto flex items-center justify-center">
+                  <MessageSquare className="w-7 h-7" />
+                </div>
+                <h4 className="text-sm font-bold text-slate-300 font-mono">
+                  {t('შეტყობინებები ჯერ არ არის', 'No messages yet')}
+                </h4>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto font-sans">
+                  {t(
+                    'მომხმარებლის მიერ About Us გვერდზე შევსებული ფორმები ავტომატურად შეინახება და გამოჩნდება აქ.',
+                    'When customers fill out the inquiry form on About Us, messages will appear here.'
+                  )}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {messages.map((msg) => {
+                  const isUnread = msg.status !== 'read';
+                  return (
+                    <div
+                      key={msg.id}
+                      className={`p-5 rounded-2xl border transition-all ${
+                        isUnread
+                          ? 'bg-cyber-card border-brand-crimson/40 shadow-lg shadow-rose-950/20'
+                          : 'bg-[#0f0c14] border-white/5 opacity-90'
+                      }`}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/5">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                              isUnread
+                                ? 'bg-brand-crimson/20 text-brand-rose border border-brand-crimson/40 glow-rose'
+                                : 'bg-slate-800 text-slate-400'
+                            }`}
+                          >
+                            <User className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="font-bold text-white text-sm font-sans">{msg.name}</span>
+                              {isUnread && (
+                                <span className="px-2 py-0.5 rounded-full bg-brand-crimson/20 text-brand-rose border border-brand-crimson/40 text-[10px] font-mono font-bold uppercase">
+                                  {t('ახალი', 'NEW')}
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-brand-rose font-mono mt-0.5">
+                              <Instagram className="w-3.5 h-3.5" />
+                              <span>{msg.contact}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{msg.createdAt ? new Date(msg.createdAt).toLocaleString() : ''}</span>
+                        </div>
+                      </div>
+
+                      {/* Message Content */}
+                      <div className="py-3">
+                        <div className="text-[11px] font-mono font-bold text-slate-400 uppercase mb-1">
+                          {t('შეტყობინება / მოთხოვნილი ფიგურა:', 'Inquiry / Desired Figure:')}
+                        </div>
+                        <p className="bg-cyber-darker border border-white/10 rounded-xl p-3.5 text-sm text-slate-200 font-sans whitespace-pre-wrap leading-relaxed">
+                          {msg.message}
+                        </p>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs font-mono">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleMessageStatus(msg.id, msg.status)}
+                            className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                              isUnread
+                                ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-white/10'
+                                : 'bg-brand-crimson/20 text-brand-rose border-brand-crimson/40 hover:bg-brand-crimson/30'
+                            }`}
+                          >
+                            {isUnread ? t('წაკითხულად მონიშვნა', 'Mark as Read') : t('წაუკითხავად მონიშვნა', 'Mark as Unread')}
+                          </button>
+
+                          <a
+                            href="https://instagram.com/kasoto.shop/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white border border-rose-500/30 transition-colors"
+                          >
+                            <Instagram className="w-3.5 h-3.5" />
+                            <span>{t('Instagram DM', 'Instagram DM')}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteMessage(msg.id)}
+                          className="px-3 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/40 transition-colors flex items-center gap-1.5"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>{t('წაშლა', 'Delete')}</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: BACKUP & RECOVERY CENTER */}
+      {activeTab === 'backup-recovery' && (
+        <div className="space-y-6">
+          {/* Header & Architecture Card */}
+          <div className="bg-[#11111a] border border-amber-500/30 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6 shadow-[0_0_40px_rgba(245,158,11,0.08)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="p-3 bg-amber-500/20 text-amber-400 rounded-2xl border border-amber-500/40">
+                  <Database className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-black font-mono uppercase text-white tracking-wide">
+                    {t('სარეზერვო ასლი & მონაცემთა აღდგენა', 'Backup & Data Recovery Center')}
+                  </h3>
+                  <p className="text-slate-400 text-xs font-sans mt-0.5">
+                    {t(
+                      'გაიგეთ სად ინახება ფაილები, აღადგინეთ დაკარგული ფოტოები და შეინახეთ კატალოგის ასლი.',
+                      'Learn where files are stored, scan your device for overwritten photos, and manage backups.'
+                    )}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={() => {
+                  exportProductsBackupFile(products);
+                  setStatusMsg(t('სარეზერვო ასლი წარმატებით ჩამოიტვირთა!', 'Backup file downloaded!'));
+                  setTimeout(() => setStatusMsg(''), 5000);
+                }}
+                className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase flex items-center gap-2 shadow-lg shadow-amber-400/20 transition-all cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>{t('სრული ასლის ჩამოტვირთვა (JSON)', 'Download Full Backup')}</span>
+              </button>
+            </div>
+
+            {/* Educational / Explanatory Blocks */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-slate-950/80 border border-white/5 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-amber-400 font-bold">
+                  <HardDrive className="w-4 h-4 text-[#00e5ff]" />
+                  <span>{t('1. სად ინახება ფაილები?', '1. Where files are stored?')}</span>
+                </div>
+                <p className="text-slate-300 font-sans text-xs leading-relaxed">
+                  {t(
+                    'როდესაც Drag & Drop-ით აგდებთ ფოტოს, ის გარდაიქმნება ოპტიმიზებულ WebP ფორმატში და ინახება Google Cloud Firestore-ის ცენტრალურ ბაზაში (products კოლექციაში). ამიტომ მონაცემები ხელმისაწვდომია ნებისმიერი მოწყობილობიდან.',
+                    'When you drag & drop photos, they are optimized into WebP format and saved directly to the central Google Cloud Firestore database (products collection), making them accessible from any device.'
+                  )}
+                </p>
+              </div>
+
+              <div className="bg-slate-950/80 border border-white/5 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-rose-400 font-bold">
+                  <AlertCircle className="w-4 h-4 text-rose-400" />
+                  <span>{t('2. რატომ მოხდა გადაწერა?', '2. Why did overwrites happen?')}</span>
+                </div>
+                <p className="text-slate-300 font-sans text-xs leading-relaxed">
+                  {t(
+                    'თუ ერთ მოწყობილობაზე ატვირთეთ ფოტო, ხოლო მეორე მოწყობილობაზე საიტი ადრე იყო გახსნილი და იქიდან დააჭირეთ რედაქტირებას, მეორე მოწყობილობის ძველმა მონაცემებმა გადააწერა ღრუბელი. ასევე "საწყისი მონაცემები"-ს დაჭერისას.',
+                    'If you uploaded photos on Device A, but Device B had the page open from before and saved an edit, Device B sent older data to the cloud. Also, clicking Reset Factory Data resets the database.'
+                  )}
+                </p>
+              </div>
+
+              <div className="bg-slate-950/80 border border-white/5 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-emerald-400 font-bold">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <span>{t('3. როგორ დავიცვათ?', '3. Protection active')}</span>
+                </div>
+                <p className="text-slate-300 font-sans text-xs leading-relaxed">
+                  {t(
+                    'დამატებულია დაცვა: ატვირთული ფოტოები აღარასდროს გადაიწერება ავტომატური სინქრონიზაციით. რეგულარულად ჩამოტვირთეთ სარეზერვო JSON ასლი, ხოლო დაკარგვის შემთხვევაში გამოიყენეთ ქვემოთ მოცემული სკანერი!',
+                    'Protection active: custom uploaded photos will never be overwritten by automatic fallbacks. Regularly download a JSON backup, and use the device scanner below to recover any lost images.'
+                  )}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* TOOL 1: DEVICE SCANNER & LOST FILE RECOVERY */}
+          <div className="bg-[#11111a] border border-cyan-500/30 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <div className="flex items-center gap-2 text-[#00e5ff] font-bold">
+                  <Search className="w-5 h-5" />
+                  <h4 className="text-sm font-black uppercase tracking-wide">
+                    {t('დაკარგული ფოტოების ძიება ამ მოწყობილობაზე', 'Scan This Device for Lost Uploaded Photos')}
+                  </h4>
+                </div>
+                <p className="text-slate-400 text-xs font-sans mt-1">
+                  {t(
+                    'თუ ფაილები ატვირთეთ სწორედ ამ ტელეფონიდან ან კომპიუტერიდან, ბრაუზერის მეხსიერებაში (IndexedDB / LocalStorage) ისინი შესაძლოა ისევ ინახება!',
+                    'If you dragged/uploaded photos using this specific phone or computer, browser storage (IndexedDB/LocalStorage) likely still contains them!'
+                  )}
+                </p>
+              </div>
+
+              <button
+                onClick={handleScanDevice}
+                disabled={isScanningDevice}
+                className="px-5 py-2.5 bg-gradient-to-r from-[#00e5ff] to-cyan-500 hover:from-cyan-400 hover:to-cyan-500 text-slate-950 font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
+              >
+                <RefreshCw className={`w-4 h-4 ${isScanningDevice ? 'animate-spin' : ''}`} />
+                <span>{isScanningDevice ? t('მიმდინარეობს სკანირება...', 'Scanning Device...') : t('ამ მოწყობილობის სკანირება', 'Scan This Device')}</span>
+              </button>
+            </div>
+
+            {recoveredScanResults && (
+              <div className="space-y-4 pt-2">
+                <div className="p-4 bg-cyan-950/40 border border-cyan-500/40 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="text-cyan-300 font-bold text-sm">
+                      {t(
+                        `ამ მოწყობილობაზე ნაპოვნია ${recoveredScanResults.recoveredProducts.length} ფიგურა და ფოტო!`,
+                        `Found ${recoveredScanResults.recoveredProducts.length} products & photos in this device's storage!`
+                      )}
+                    </div>
+                    <div className="text-slate-400 text-xs mt-0.5">
+                      {t('წყაროები: ', 'Sources: ')} {recoveredScanResults.sourcesFound.join(', ')}
+                    </div>
+                  </div>
+
+                  {recoveredScanResults.recoveredProducts.length > 0 && (
+                    <button
+                      onClick={handleSyncRecoveredToCloud}
+                      disabled={isSyncingRecovered}
+                      className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                    >
+                      <UploadCloud className={`w-4 h-4 ${isSyncingRecovered ? 'animate-bounce' : ''}`} />
+                      <span>
+                        {isSyncingRecovered
+                          ? t('იტვირთება ღრუბელში...', 'Syncing to Cloud...')
+                          : t('ღრუბელში ატვირთვა & აღდგენა (Sync to Cloud)', 'Sync Recovered Photos to Cloud')}
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                {/* Recovered Items Preview Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-96 overflow-y-auto p-1">
+                  {recoveredScanResults.recoveredProducts.map((p) => (
+                    <div
+                      key={p.id}
+                      className="bg-slate-950 border border-white/10 rounded-2xl p-3 flex items-center gap-3"
+                    >
+                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-900 flex-shrink-0 border border-white/10 relative">
+                        {p.imageFront ? (
+                          <img
+                            src={p.imageFront}
+                            alt={p.characterKa}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-slate-600">
+                            <Package className="w-6 h-6" />
+                          </div>
+                        )}
+                        {p.imageFront?.startsWith('data:image/') && (
+                          <span className="absolute bottom-0 inset-x-0 bg-emerald-500 text-slate-950 text-[8px] font-black text-center leading-tight">
+                            CUSTOM
+                          </span>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-white text-xs truncate">
+                          {p.characterKa || p.titleKa || p.id}
+                        </div>
+                        <div className="text-[10px] text-slate-400 truncate">
+                          {p.animeSeries} • {p.price} ₾
+                        </div>
+                        <div className="text-[9px] text-[#00e5ff] font-mono mt-0.5">
+                          {p.imageFront?.startsWith('data:image/') ? 'Custom Photo' : 'Default Asset'}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* TOOL 2: IMPORT / RESTORE BACKUP */}
+          <div className="bg-[#11111a] border border-white/10 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6">
+            <div className="pb-4 border-b border-white/10">
+              <div className="flex items-center gap-2 text-amber-400 font-bold">
+                <FileUp className="w-5 h-5" />
+                <h4 className="text-sm font-black uppercase tracking-wide">
+                  {t('სარეზერვო ასლის იმპორტი / აღდგენა (Restore Backup File)', 'Restore Backup from JSON File')}
+                </h4>
+              </div>
+              <p className="text-slate-400 text-xs font-sans mt-1">
+                {t(
+                  'თუ ადრე ჩამოტვირთული გაქვთ სარეზერვო JSON ასლი, ატვირთეთ ის აქ და მთელი კატალოგი ყველა ფოტოთი აღდგება.',
+                  'If you downloaded a JSON backup earlier, upload it here to restore all figures and photos to the cloud.'
+                )}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div className="space-y-3">
+                <label className="block border-2 border-dashed border-white/20 hover:border-amber-400/60 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-950/50">
+                  <FileUp className="w-8 h-8 text-amber-400 mx-auto mb-2" />
+                  <span className="font-bold text-slate-200 block text-xs">
+                    {backupFileSelected
+                      ? backupFileSelected.name
+                      : t('დააჭირეთ ან ჩააგდეთ სარეზერვო .json ფაილი', 'Click or drop backup .json file here')}
+                  </span>
+                  <span className="text-[10px] text-slate-500 block mt-1">
+                    {t('მხარდაჭერილია kasoto-catalog-backup-*.json', 'Supported: kasoto-catalog-backup-*.json')}
+                  </span>
+                  <input
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={handleBackupFileChange}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="space-y-4">
+                {parsedBackupCount !== null ? (
+                  <div className="p-4 bg-amber-950/40 border border-amber-500/40 rounded-2xl space-y-3">
+                    <div className="text-amber-300 font-bold">
+                      {t(
+                        `ფაილში აღმოჩენილია ${parsedBackupCount} ფიგურა და ფოტო.`,
+                        `Backup file verified: contains ${parsedBackupCount} figures.`
+                      )}
+                    </div>
+                    <p className="text-slate-300 font-sans text-xs">
+                      {t(
+                        'დააჭირეთ ქვემოთ მოცემულ ღილაკს, რათა მონაცემები აღდგეს და აიტვირთოს Google Cloud Firestore-ში.',
+                        'Click below to restore this data and push it live to Google Cloud Firestore.'
+                      )}
+                    </p>
+                    <button
+                      onClick={handleApplyRestoreBackup}
+                      disabled={isRestoringBackup}
+                      className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl uppercase flex items-center justify-center gap-2 shadow-lg shadow-amber-400/20 transition-all disabled:opacity-50 cursor-pointer"
+                    >
+                      <UploadCloud className={`w-4 h-4 ${isRestoringBackup ? 'animate-bounce' : ''}`} />
+                      <span>
+                        {isRestoringBackup
+                          ? t('აღდგენა მიმდინარეობს...', 'Restoring Catalog...')
+                          : t('სარეზერვო ასლის აღდგენა & შენახვა', 'Apply Backup & Sync to Cloud')}
+                      </span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="p-4 bg-slate-950 border border-white/5 rounded-2xl text-slate-400 text-xs font-sans leading-relaxed">
+                    💡{' '}
+                    {t(
+                      'რჩევა: სარეზერვო JSON ფაილის ჩამოტვირთვა შეგიძლიათ ზედა მარჯვენა ღილაკიდან ("სარეზერვო ასლი (JSON)") ნებისმიერ დროს, როცა ახალ ფოტოებს ატვირთავთ.',
+                      'Tip: You can download a backup JSON file anytime using the top-bar button ("Export Backup") whenever you add or edit photos.'
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* MODAL 1: EDIT PRODUCT DIALOG */}
       <AnimatePresence>
         {editingProduct && (
@@ -1026,20 +1661,41 @@ export const AdminPage: React.FC = () => {
                   </div>
                 </div>
 
+                {saveProductError && (
+                  <div className="p-3 bg-rose-950/80 border border-rose-500/50 rounded-xl text-rose-300 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+                    <span>{saveProductError}</span>
+                  </div>
+                )}
+
                 <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
                   <button
                     type="button"
-                    onClick={() => setEditingProduct(null)}
-                    className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl border border-slate-700 font-bold"
+                    disabled={isSavingProduct}
+                    onClick={() => {
+                      setSaveProductError(null);
+                      setEditingProduct(null);
+                    }}
+                    className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl border border-slate-700 font-bold disabled:opacity-50"
                   >
                     {t('გაუქმება', 'Cancel')}
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-[#00e5ff] text-slate-950 font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-[#00e5ff]/20"
+                    disabled={isSavingProduct}
+                    className="px-6 py-2.5 bg-[#00e5ff] hover:bg-cyan-300 text-slate-950 font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-[#00e5ff]/20 disabled:opacity-60 cursor-pointer"
                   >
-                    <Save className="w-4 h-4" />
-                    <span>{t('შენახვა', 'Save Changes')}</span>
+                    {isSavingProduct ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>{t('ინახება ღრუბელში...', 'Syncing to Cloud...')}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Save className="w-4 h-4" />
+                        <span>{t('შენახვა & ღრუბელში გაშვება', 'Save & Sync Live')}</span>
+                      </>
+                    )}
                   </button>
                 </div>
               </form>
