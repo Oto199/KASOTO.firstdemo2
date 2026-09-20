@@ -52,9 +52,9 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
             src={meta.bannerImage}
             alt=""
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-25 blur-xs"
+            className="w-full h-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/65 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full space-y-4">
