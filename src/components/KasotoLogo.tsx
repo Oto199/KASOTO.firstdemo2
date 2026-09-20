@@ -5,6 +5,7 @@ interface KasotoLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'full' | 'compact' | 'icon';
   showSubtitle?: boolean;
+  textColor?: 'dark' | 'light';
 }
 
 export const KasotoLogo: React.FC<KasotoLogoProps> = ({
@@ -12,6 +13,7 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
   size = 'md',
   variant = 'compact',
   showSubtitle = true,
+  textColor = 'dark',
 }) => {
   // Dimensions mapping for the circular logo
   const sizeClasses = {
@@ -23,7 +25,7 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
 
   const circleLogo = (
     <div
-      className={`relative shrink-0 ${sizeClasses[size]} rounded-full overflow-hidden border border-rose-400/30 ring-2 ring-[#e11d48]/40 shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-transform duration-300 group-hover:scale-105 bg-[#0b090e]`}
+      className={`relative shrink-0 ${sizeClasses[size]} rounded-full overflow-hidden border border-rose-400/40 ring-2 ring-[#e11d48]/40 shadow-[0_0_15px_rgba(225,29,72,0.25)] transition-transform duration-300 group-hover:scale-105 bg-slate-900`}
     >
       <img
         src="/kasoto-logo.png"
@@ -48,6 +50,8 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
     );
   }
 
+  const isLightText = textColor === 'light';
+
   return (
     <div className={`flex items-center gap-3 group ${className}`}>
       {/* Exact Circular Logo */}
@@ -57,14 +61,14 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
       {showSubtitle && (
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-1.5">
-            <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-white font-brand leading-none">
+            <span className={`text-xl sm:text-2xl font-black italic tracking-tighter font-brand leading-none ${isLightText ? 'text-white' : 'text-slate-950'}`}>
               KASOTO
             </span>
-            <span className="px-1.5 py-0.5 text-[9px] font-mono font-black bg-gradient-to-r from-rose-600 via-rose-500 to-crimson-600 bg-[#e11d48] text-white rounded uppercase shadow-sm">
+            <span className="px-1.5 py-0.5 text-[9px] font-mono font-black bg-[#e11d48] text-white rounded uppercase shadow-sm">
               Tbilisi
             </span>
           </div>
-          <span className="text-[10px] font-mono text-[#c9a76d] tracking-wider uppercase mt-0.5">
+          <span className={`text-[10px] font-mono tracking-wider uppercase mt-0.5 ${isLightText ? 'text-[#c9a76d]' : 'text-[#9a7836] font-bold'}`}>
             ანიმეს ორბიტა • Collectibles
           </span>
         </div>

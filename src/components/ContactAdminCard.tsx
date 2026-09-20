@@ -88,25 +88,25 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
 
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl bg-cyber-card border border-white/10 hover:border-brand-crimson/30 shadow-2xl p-6 sm:p-8 transition-all backdrop-blur-sm ${className}`}
+      className={`relative overflow-hidden rounded-3xl bg-white border border-slate-300 hover:border-slate-800 shadow-xl p-6 sm:p-8 transition-all ${className}`}
     >
-      {/* Top Cyber Accent Glow Line */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-crimson via-brand-rose to-brand-gold animate-cyber-glow" />
+      {/* Top Accent Line */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500" />
 
       {/* Ambient background brand glows */}
-      <div className="absolute -top-24 -right-24 w-60 h-60 bg-brand-crimson/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-60 h-60 bg-rose-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
       {sent ? (
         <div className="py-8 text-center space-y-4 animate-fadeIn relative z-10">
-          <div className="w-16 h-16 rounded-2xl bg-brand-crimson/20 text-brand-rose mx-auto flex items-center justify-center border border-brand-crimson/40 shadow-lg glow-rose">
+          <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 mx-auto flex items-center justify-center border border-rose-300 shadow-sm">
             <CheckCircle className="w-8 h-8" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="text-xl sm:text-2xl font-black text-white font-brand tracking-wide">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-brand tracking-wide">
               {t('შეტყობინება წარმატებით გაიგზავნა!', 'Message Sent Successfully!')}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
               {t(
                 'ადმინისტრაცია მალე განიხილავს თქვენს მოთხოვნას და დაგიკავშირდებათ მითითებულ საკონტაქტოზე.',
                 'Our team will review your inquiry and reach out to you shortly via your provided contact.'
@@ -118,7 +118,7 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
             <button
               type="button"
               onClick={() => setSent(false)}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-white text-xs font-bold font-mono border border-white/10 transition-colors"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold font-mono border border-slate-300 hover:border-slate-800 transition-colors cursor-pointer"
             >
               {t('ახალი შეტყობინების გაგზავნა', 'Send Another Message')}
             </button>
@@ -126,7 +126,7 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
               href="https://instagram.com/kasoto.shop/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-bold font-mono shadow-md glow-rose transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white text-xs font-bold font-mono shadow-md transition-all"
             >
               <Instagram className="w-3.5 h-3.5" />
               <span>{t('პირდაპირ Instagram-ზე', 'Direct on Instagram')}</span>
@@ -138,17 +138,17 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
           {/* Header */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <div className="p-2 bg-brand-crimson/20 rounded-xl border border-brand-crimson/40 text-brand-rose">
+              <div className="p-2 bg-rose-50 rounded-xl border border-rose-300 text-rose-600">
                 <MessageSquare className="w-4 h-4" />
               </div>
-              <span className="text-xs font-mono font-bold text-brand-rose uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-rose-600 uppercase tracking-wider">
                 {t('პირდაპირი კავშირი • KASOTO DESK', 'DIRECT CONTACT • KASOTO DESK')}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug font-brand">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug font-brand">
               {t('შეტყობინების გაგზავნა ადმინისტრაციასთან', 'Send Message to Administration')}
             </h2>
-            <p className="text-xs text-slate-400 font-sans leading-relaxed">
+            <p className="text-xs text-slate-600 font-sans leading-relaxed">
               {t(
                 'გსურთ კონკრეტული ანიმეს ფიგურის შეკვეთა ან გაქვთ შეკითხვა? მოგვწერეთ პირდაპირ.',
                 'Looking for a specific anime figure or have a question? Send us a message directly.'
@@ -157,8 +157,8 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
           </div>
 
           {/* Quick Notice */}
-          <div className="p-3 rounded-xl bg-slate-900/80 border border-white/10 flex items-center gap-2.5 text-xs text-slate-300">
-            <ShieldCheck className="w-4 h-4 text-brand-gold shrink-0" />
+          <div className="p-3 rounded-xl bg-slate-50 border border-slate-300 flex items-center gap-2.5 text-xs text-slate-700">
+            <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
             <span>
               {t(
                 'პასუხი Instagram/Facebook-ზე ან ტელეფონზე მოგივათ უმოკლეს დროში.',
@@ -168,15 +168,15 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
           </div>
 
           {error && (
-            <div className="p-3 bg-rose-950/40 border border-rose-500/40 rounded-xl text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+            <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-rose-600 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Field 1: Name */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono font-bold text-slate-300 tracking-wide uppercase">
+            <label className="block text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
               {t('სახელი', 'Name')}
             </label>
             <input
@@ -184,13 +184,13 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={t('თქვენი სახელი...', 'Your name...')}
-              className="w-full bg-cyber-darker border border-white/10 focus:border-brand-crimson focus:ring-1 focus:ring-brand-crimson/40 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm outline-none transition-all"
+              className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none transition-all font-sans"
             />
           </div>
 
           {/* Field 2: Instagram / Facebook / Contact */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono font-bold text-slate-300 tracking-wide uppercase">
+            <label className="block text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
               {t(
                 'INSTAGRAM / FACEBOOK პროფილი ან საკონტაქტო',
                 'INSTAGRAM / FACEBOOK profile or contact'
@@ -201,13 +201,13 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder={t('@username ან პროფილი / ტელეფონი', '@username or profile / phone')}
-              className="w-full bg-cyber-darker border border-white/10 focus:border-brand-crimson focus:ring-1 focus:ring-brand-crimson/40 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm outline-none transition-all"
+              className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none transition-all font-sans"
             />
           </div>
 
           {/* Field 3: Message / Desired Figure */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono font-bold text-slate-300 tracking-wide uppercase">
+            <label className="block text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
               {t('შეტყობინება / სასურველი ფიგურა', 'Message / Desired Figure or Request')}
             </label>
             <textarea
@@ -218,7 +218,7 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
                 'რომელი ანიმეს ან პერსონაჟის ფიგურა გსურთ? (ან ნებისმიერი შეკითხვა)...',
                 'Which anime or character figure are you looking for? (or any question)...'
               )}
-              className="w-full bg-cyber-darker border border-white/10 focus:border-brand-crimson focus:ring-1 focus:ring-brand-crimson/40 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 text-sm outline-none resize-none transition-all"
+              className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none resize-none transition-all font-sans"
             />
           </div>
 
@@ -226,7 +226,7 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-crimson via-brand-rose to-brand-crimson hover:from-rose-600 hover:to-rose-500 active:scale-[0.99] text-white font-mono font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-rose-950/50 glow-rose transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed uppercase tracking-wider"
+            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-rose-600 hover:from-rose-500 hover:to-rose-600 active:scale-[0.99] text-white font-mono font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-md shadow-rose-500/20 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed uppercase tracking-wider"
           >
             {loading ? (
               <>

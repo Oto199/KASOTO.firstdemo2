@@ -47,9 +47,9 @@ const DEFAULT_ITEMS: AccordionGalleryItem[] = [
 export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
   items = DEFAULT_ITEMS,
   defaultIndex = 2,
-  accentColor = '#ffffff',
-  overlayColor = '#060010',
-  textColor = '#ffffff',
+  accentColor = '#e11d48',
+  overlayColor = '#ffffff',
+  textColor = '#0f172a',
   height = 460,
   gap = 10,
   radius = 16,
@@ -296,7 +296,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
 
             {/* Custom Top Badges for Anime Universe identification */}
             <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between pointer-events-none">
-              <span className="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-slate-300">
+              <span className="px-2.5 py-1 rounded-md bg-white border border-slate-300 text-[10px] font-mono font-black text-slate-900 shadow-xs">
                 0{i + 1}
               </span>
               {item.badge && (

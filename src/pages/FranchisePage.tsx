@@ -46,21 +46,21 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
   return (
     <div className="space-y-12 pb-16">
       {/* Franchise Hero Banner */}
-      <section className="relative min-h-[360px] bg-cyber-darker border-b border-slate-800 overflow-hidden flex items-end p-6 sm:p-12">
+      <section className="relative min-h-[340px] bg-slate-100 border-b border-slate-300 overflow-hidden flex items-end p-6 sm:p-12">
         <div className="absolute inset-0">
           <img
             src={meta.bannerImage}
             alt=""
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-30 blur-xs"
+            className="w-full h-full object-cover opacity-25 blur-xs"
           />
-          <div className={`absolute inset-0 bg-gradient-to-t ${meta.bgGradient}`} />
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full space-y-4">
           <button
             onClick={() => onNavigate('catalog')}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700 text-xs font-mono text-slate-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-slate-800 text-xs font-mono text-slate-800 hover:text-slate-950 shadow-xs transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t('კატალოგში დაბრუნება', 'Back to Catalog')}</span>
@@ -68,25 +68,25 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
 
           <div className="flex items-center gap-3 flex-wrap">
             <span
-              className="px-3.5 py-1 text-xs font-mono font-bold uppercase rounded-lg text-white shadow-lg"
+              className="px-3.5 py-1 text-xs font-mono font-bold uppercase rounded-lg text-white shadow-sm"
               style={{ backgroundColor: meta.badgeColor }}
             >
               {meta.japaneseTitle}
             </span>
-            <span className="text-xs font-mono text-cyan-400 font-bold">
+            <span className="text-xs font-mono text-cyan-700 font-bold">
               OFFICIAL JAPANESE LICENSE
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight uppercase">
             {lang === 'ka' ? meta.titleKa : meta.titleEn}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
             {lang === 'ka' ? meta.descriptionKa : meta.descriptionEn}
           </p>
 
-          <div className="pt-2 flex items-center gap-4 text-xs font-mono text-slate-400">
+          <div className="pt-2 flex items-center gap-4 text-xs font-mono text-slate-500">
             <span>{seriesProducts.length} {t('ორიგინალი ფიგურა მარაგში', 'Authentic figures in stock')}</span>
             <span>•</span>
             <span>Tbilisi Hub Express</span>
@@ -98,13 +98,13 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Character Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 font-mono text-xs">
-          <span className="text-slate-400 shrink-0 font-bold mr-1">{t('პერსონაჟი:', 'Character:')}</span>
+          <span className="text-slate-600 shrink-0 font-bold mr-1">{t('პერსონაჟი:', 'Character:')}</span>
           <button
             onClick={() => setSelectedCharacter('all')}
-            className={`px-3.5 py-2 rounded-xl border transition-all shrink-0 ${
+            className={`px-3.5 py-2 rounded-xl border transition-all shrink-0 cursor-pointer ${
               selectedCharacter === 'all'
-                ? 'bg-neon-magenta/20 border-neon-magenta text-neon-magenta font-bold'
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                ? 'bg-rose-50 border-rose-400 text-rose-600 font-bold shadow-xs'
+                : 'bg-white border-slate-300 text-slate-700 hover:text-slate-900 hover:border-slate-800'
             }`}
           >
             {t('ყველა', 'All')} ({seriesProducts.length})
@@ -113,10 +113,10 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
             <button
               key={char}
               onClick={() => setSelectedCharacter(char)}
-              className={`px-3.5 py-2 rounded-xl border transition-all shrink-0 ${
+              className={`px-3.5 py-2 rounded-xl border transition-all shrink-0 cursor-pointer ${
                 selectedCharacter === char
-                  ? 'bg-neon-cyan/20 border-neon-cyan text-neon-cyan font-bold'
-                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                  ? 'bg-cyan-50 border-cyan-400 text-cyan-700 font-bold shadow-xs'
+                  : 'bg-white border-slate-300 text-slate-700 hover:text-slate-900 hover:border-slate-800'
               }`}
             >
               {char}

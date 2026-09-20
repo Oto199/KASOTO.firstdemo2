@@ -67,34 +67,34 @@ export const BackToSchoolBanner: React.FC<BackToSchoolBannerProps> = ({ onExplor
   }, []);
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-r from-rose-950/70 via-purple-950/70 to-slate-950/80 border-y border-rose-500/30 backdrop-blur-xl shadow-[0_0_30px_rgba(225,29,72,0.2)] z-20">
+    <div className="relative overflow-hidden bg-gradient-to-r from-rose-50 via-purple-50/70 to-pink-50 border-y border-rose-200/80 shadow-xs z-20">
       {/* Animated glow bar */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-rose-500 via-[#e11d48] to-[#c9a76d] animate-pulse" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left Side: Campaign Badge & Title */}
         <div className="flex items-center gap-3 flex-wrap justify-center md:justify-start">
-          <span className="px-3 py-1 bg-[#dc2626] text-[#fef08a] font-black text-xs font-mono uppercase rounded-full shadow-[0_0_15px_rgba(220,38,38,0.7)] border border-red-400/50 flex items-center gap-1.5 animate-pulse tracking-wide">
+          <span className="px-3 py-1 bg-[#dc2626] text-[#fef08a] font-black text-xs font-mono uppercase rounded-full shadow-xs border border-red-500/50 flex items-center gap-1.5 animate-pulse tracking-wide">
             <Sparkles className="w-3.5 h-3.5 text-[#fef08a]" />
             {t('სასკოლო აქცია', 'BACK TO SCHOOL SALE')}
           </span>
 
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white flex-wrap">
-            <div className="flex items-center gap-1.5 px-2 py-1 bg-black/70 border border-red-500/40 rounded-xl font-mono shadow-inner">
-              <span className="text-slate-300 text-[11px] font-sans font-semibold">{t('მინი:', 'Mini:')}</span>
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 flex-wrap">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-rose-200 rounded-xl font-mono shadow-xs">
+              <span className="text-slate-600 text-[11px] font-sans font-semibold">{t('მინი:', 'Mini:')}</span>
               <span className="line-through text-slate-400 font-bold text-xs">₾15</span>
-              <ArrowRight className="w-3 h-3 text-red-400" />
-              <span className="text-white font-black text-sm tracking-tight">₾12</span>
+              <ArrowRight className="w-3 h-3 text-red-500" />
+              <span className="text-rose-600 font-black text-sm tracking-tight">₾12</span>
             </div>
 
-            <div className="flex items-center gap-1.5 px-2 py-1 bg-black/70 border border-cyan-500/40 rounded-xl font-mono shadow-inner">
-              <span className="text-cyan-300 text-[11px] font-sans font-semibold">{t('Pop Up Scale:', 'Pop Up Scale:')}</span>
+            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-rose-200 rounded-xl font-mono shadow-xs">
+              <span className="text-slate-600 text-[11px] font-sans font-semibold">{t('Pop Up Scale:', 'Pop Up Scale:')}</span>
               <span className="line-through text-slate-400 font-bold text-xs">₾35</span>
-              <ArrowRight className="w-3 h-3 text-cyan-400" />
-              <span className="text-white font-black text-sm tracking-tight">₾29</span>
+              <ArrowRight className="w-3 h-3 text-rose-500" />
+              <span className="text-rose-600 font-black text-sm tracking-tight">₾29</span>
             </div>
 
-            <span className="px-2 py-0.5 bg-[#dc2626] text-[#fef08a] font-black text-[10px] rounded-md shadow-[0_0_10px_rgba(220,38,38,0.7)] border border-red-400/40 tracking-wide uppercase">
+            <span className="px-2 py-0.5 bg-[#dc2626] text-[#fef08a] font-black text-[10px] rounded-md shadow-xs border border-red-500 tracking-wide uppercase">
               SALE
             </span>
           </div>
@@ -102,32 +102,32 @@ export const BackToSchoolBanner: React.FC<BackToSchoolBannerProps> = ({ onExplor
 
         {/* Right Side: October Cooldown Countdown Clock & CTA */}
         <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
-          <div className="flex items-center gap-1.5 text-slate-300 text-xs font-mono">
-            <Clock className="w-3.5 h-3.5 text-rose-400 animate-spin" style={{ animationDuration: '8s' }} />
-            <span className="text-[11px] text-slate-400 uppercase hidden sm:inline">
+          <div className="flex items-center gap-1.5 text-slate-700 text-xs font-mono">
+            <Clock className="w-3.5 h-3.5 text-rose-600 animate-spin" style={{ animationDuration: '8s' }} />
+            <span className="text-[11px] text-slate-500 uppercase font-bold hidden sm:inline">
               {t('აქციის ვადა:', 'Time Left:')}
             </span>
             
             {/* Countdown Boxes */}
             <div className="flex items-center gap-1 font-mono font-black text-xs">
-              <div className="px-2 py-1 bg-black/80 border border-rose-500/40 rounded-md text-rose-300 flex flex-col items-center min-w-[34px]">
+              <div className="px-2 py-1 bg-white border border-rose-200 rounded-md text-rose-600 flex flex-col items-center min-w-[34px] shadow-xs">
                 <span>{String(timeLeft.days).padStart(2, '0')}</span>
-                <span className="text-[8px] font-normal text-slate-400 -mt-1">{t('დღე', 'd')}</span>
+                <span className="text-[8px] font-normal text-slate-500 -mt-1">{t('დღე', 'd')}</span>
               </div>
-              <span className="text-rose-400 font-bold">:</span>
-              <div className="px-2 py-1 bg-black/80 border border-rose-500/40 rounded-md text-rose-300 flex flex-col items-center min-w-[34px]">
+              <span className="text-rose-500 font-bold">:</span>
+              <div className="px-2 py-1 bg-white border border-rose-200 rounded-md text-rose-600 flex flex-col items-center min-w-[34px] shadow-xs">
                 <span>{String(timeLeft.hours).padStart(2, '0')}</span>
-                <span className="text-[8px] font-normal text-slate-400 -mt-1">{t('სთ', 'h')}</span>
+                <span className="text-[8px] font-normal text-slate-500 -mt-1">{t('სთ', 'h')}</span>
               </div>
-              <span className="text-rose-400 font-bold">:</span>
-              <div className="px-2 py-1 bg-black/80 border border-rose-500/40 rounded-md text-rose-300 flex flex-col items-center min-w-[34px]">
+              <span className="text-rose-500 font-bold">:</span>
+              <div className="px-2 py-1 bg-white border border-rose-200 rounded-md text-rose-600 flex flex-col items-center min-w-[34px] shadow-xs">
                 <span>{String(timeLeft.minutes).padStart(2, '0')}</span>
-                <span className="text-[8px] font-normal text-slate-400 -mt-1">{t('წთ', 'm')}</span>
+                <span className="text-[8px] font-normal text-slate-500 -mt-1">{t('წთ', 'm')}</span>
               </div>
-              <span className="text-rose-400 font-bold">:</span>
-              <div className="px-2 py-1 bg-black/80 border border-rose-500/40 rounded-md text-[#c9a76d] flex flex-col items-center min-w-[34px]">
+              <span className="text-rose-500 font-bold">:</span>
+              <div className="px-2 py-1 bg-white border border-rose-200 rounded-md text-[#9a7836] flex flex-col items-center min-w-[34px] shadow-xs">
                 <span>{String(timeLeft.seconds).padStart(2, '0')}</span>
-                <span className="text-[8px] font-normal text-slate-400 -mt-1">{t('წმ', 's')}</span>
+                <span className="text-[8px] font-normal text-slate-500 -mt-1">{t('წმ', 's')}</span>
               </div>
             </div>
           </div>
@@ -136,7 +136,7 @@ export const BackToSchoolBanner: React.FC<BackToSchoolBannerProps> = ({ onExplor
             <button
               id="banner-shop-sale-btn"
               onClick={onExploreSale}
-              className="px-4 py-2 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black text-xs uppercase font-mono rounded-lg shadow-[0_0_20px_rgba(255,0,85,0.6)] hover:shadow-[0_0_28px_rgba(255,0,85,0.85)] transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black text-xs uppercase font-mono rounded-lg shadow-sm hover:shadow transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
             >
               <span>{t('აქციის ფიგურები', 'Shop Sale')}</span>
               <ArrowRight className="w-3.5 h-3.5 text-white" />

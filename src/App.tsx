@@ -84,7 +84,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-cyber-obsidian text-slate-100 flex flex-col justify-between selection:bg-rose-500 selection:text-white font-sans">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-rose-500 selection:text-white font-sans">
       <Navbar
         currentTab={currentTab}
         onNavigate={handleNavigate}

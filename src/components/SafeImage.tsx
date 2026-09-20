@@ -43,24 +43,24 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   if (!src || src.trim() === '' || hasError || src.includes('1579783902614')) {
     return (
       <div
-        className={`w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800/80 p-4 text-center select-none relative overflow-hidden ${className}`}
+        className={`w-full h-full flex flex-col items-center justify-center bg-slate-100 border border-slate-300 p-4 text-center select-none relative overflow-hidden ${className}`}
       >
         <div
           className="absolute inset-0 opacity-15 pointer-events-none"
           style={{
-            backgroundImage: `radial-gradient(circle at center, ${franchise?.badgeColor || '#00e5ff'} 0%, transparent 70%)`,
+            backgroundImage: `radial-gradient(circle at center, ${franchise?.badgeColor || '#e11d48'} 0%, transparent 70%)`,
           }}
         />
         <div
-          className="w-14 h-14 rounded-2xl flex items-center justify-center font-black text-xl mb-2 shadow-lg border border-white/20 text-white"
-          style={{ backgroundColor: franchise?.badgeColor || '#d946ef' }}
+          className="w-14 h-14 rounded-2xl flex items-center justify-center font-black text-xl mb-2 shadow-md border border-black/25 text-white"
+          style={{ backgroundColor: franchise?.badgeColor || '#e11d48' }}
         >
           {characterName ? characterName.slice(0, 2).toUpperCase() : (alt ? alt.slice(0, 2).toUpperCase() : 'KT')}
         </div>
-        <div className="text-xs font-bold text-white tracking-wide truncate max-w-full px-2">
+        <div className="text-xs font-bold text-slate-900 tracking-wide truncate max-w-full px-2">
           {characterName || alt || 'Kasoto Collectible'}
         </div>
-        <div className="text-[10px] font-mono text-cyan-400 mt-0.5 uppercase">
+        <div className="text-[10px] font-mono text-rose-600 font-bold mt-0.5 uppercase">
           {franchise ? (franchise.titleEn || animeSeries) : animeSeries} • Mini Figure
         </div>
       </div>

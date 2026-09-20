@@ -46,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const franchises = Object.keys(FRANCHISES) as AnimeSeries[];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0a0a0f]/90 backdrop-blur-md border-b border-white/10">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-300 shadow-xs">
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
@@ -54,17 +54,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => onNavigate('home')}
           className="cursor-pointer group hover:opacity-90 transition-opacity"
         >
-          <KasotoLogo size="md" variant="compact" showSubtitle={true} />
+          <KasotoLogo size="md" variant="compact" showSubtitle={true} textColor="dark" />
         </div>
 
         {/* Desktop Nav Links */}
         <nav className="hidden lg:flex items-center gap-1">
           <button
             onClick={() => onNavigate('home')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'home'
-                ? 'text-neon-cyan bg-cyan-950/40 border border-cyan-500/30'
-                : 'text-slate-300 hover:text-white hover:bg-slate-900'
+                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
             {t('მთავარი', 'Home')}
@@ -72,10 +72,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => onNavigate('catalog')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'catalog'
-                ? 'text-neon-cyan bg-cyan-950/40 border border-cyan-500/30'
-                : 'text-slate-300 hover:text-white hover:bg-slate-900'
+                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
             {t('კატალოგი', 'Catalog')}
@@ -85,10 +85,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="relative">
             <button
               onClick={() => setFranchiseMenuOpen(!franchiseMenuOpen)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono flex items-center gap-1.5 transition-colors ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono flex items-center gap-1.5 transition-colors cursor-pointer ${
                 currentTab === 'series'
-                  ? 'text-neon-magenta bg-purple-950/40 border border-purple-500/30'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-900'
+                  ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                  : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
               }`}
             >
               <span>{t('ფრენჩაიზები', 'Franchises')}</span>
@@ -97,10 +97,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {franchiseMenuOpen && (
               <div
-                className="absolute top-full left-0 mt-2 w-56 bg-cyber-card border border-slate-800 rounded-2xl p-2 shadow-2xl z-50 backdrop-blur-xl"
+                className="absolute top-full left-0 mt-2 w-56 bg-white border border-slate-300 rounded-2xl p-2 shadow-xl z-50 backdrop-blur-xl"
                 onMouseLeave={() => setFranchiseMenuOpen(false)}
               >
-                <div className="text-[10px] font-mono text-slate-500 uppercase px-2 py-1">
+                <div className="text-[10px] font-mono text-slate-500 uppercase px-2 py-1 font-bold">
                   {t('ანიმეს სამყაროები', 'Anime Universes')}
                 </div>
                 {franchises.map((s) => {
@@ -112,11 +112,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setFranchiseMenuOpen(false);
                         onNavigate('series', s);
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:bg-slate-900 flex items-center justify-between group transition-colors"
+                      className="w-full text-left px-3 py-2 rounded-xl text-xs font-mono text-slate-700 hover:text-slate-950 hover:bg-slate-50 flex items-center justify-between group transition-colors cursor-pointer"
                     >
                       <span>{lang === 'ka' ? meta.titleKa : meta.titleEn}</span>
                       <span
-                        className="w-2 h-2 rounded-full"
+                        className="w-2.5 h-2.5 rounded-full"
                         style={{ backgroundColor: meta.badgeColor }}
                       />
                     </button>
@@ -128,10 +128,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => onNavigate('journal')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'journal'
-                ? 'text-neon-cyan bg-cyan-950/40 border border-cyan-500/30'
-                : 'text-slate-300 hover:text-white hover:bg-slate-900'
+                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
             {t('ჟურნალი', 'Journal')}
@@ -139,10 +139,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => onNavigate('about')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'about'
-                ? 'text-neon-cyan bg-cyan-950/40 border border-cyan-500/30'
-                : 'text-slate-300 hover:text-white hover:bg-slate-900'
+                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
             {t('ჩვენს შესახებ', 'About & Delivery')}
@@ -164,12 +164,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Instant Search Button */}
           <button
             onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3 py-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 rounded-xl border border-slate-800 text-xs font-mono transition-colors"
+            className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl border border-slate-300 text-xs font-mono transition-colors cursor-pointer"
             title="Search (/)"
           >
-            <Search className="w-4 h-4 text-neon-cyan" />
-            <span className="hidden sm:inline">{t('ძებნა', 'Search')}</span>
-            <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-slate-800 border border-slate-700 text-slate-400 rounded">
+            <Search className="w-4 h-4 text-rose-600" />
+            <span className="hidden sm:inline font-bold">{t('ძებნა', 'Search')}</span>
+            <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-white border border-slate-300 text-slate-700 rounded font-bold">
               /
             </kbd>
           </button>
@@ -177,12 +177,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Wishlist Icon */}
           <button
             onClick={() => onNavigate('catalog', 'wishlist')}
-            className="relative p-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl border border-slate-800 transition-colors"
+            className="relative p-2 bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-rose-600 rounded-xl border border-slate-300 transition-colors cursor-pointer"
             title={t('სურვილების სია', 'Wishlist')}
           >
-            <Heart className="w-4 h-4 text-rose-400" />
+            <Heart className="w-4 h-4 text-rose-600" />
             {wishlist.length > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center font-mono">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center font-mono shadow-xs">
                 {wishlist.length}
               </span>
             )}
@@ -191,12 +191,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Order Bag Button */}
           <button
             onClick={onOpenCart}
-            className="relative flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-neon-magenta/20 to-neon-cyan/20 border border-neon-magenta/40 hover:border-neon-magenta text-white font-mono text-xs font-bold rounded-xl shadow-md transition-all active:scale-95"
+            className="relative flex items-center gap-2 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-600 font-mono text-xs font-bold rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
           >
-            <ShoppingBag className="w-4 h-4 text-neon-magenta" />
-            <span className="hidden sm:inline">₾</span>
+            <ShoppingBag className="w-4 h-4 text-rose-600" />
+            <span className="hidden sm:inline font-black">₾</span>
             {cartCount > 0 && (
-              <span className="px-1.5 py-0.5 text-[10px] bg-neon-magenta text-slate-950 font-black rounded-md">
+              <span className="px-1.5 py-0.5 text-[10px] bg-[#e11d48] text-white font-black rounded-md shadow-xs">
                 {cartCount}
               </span>
             )}
@@ -205,17 +205,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Bilingual Switcher (KA / EN) */}
           <button
             onClick={toggleLang}
-            className="px-2.5 py-1.5 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl text-xs font-mono font-bold text-slate-200 flex items-center gap-1.5 transition-colors"
+            className="px-2.5 py-1.5 bg-slate-100 border border-slate-300 hover:bg-slate-200 rounded-xl text-xs font-mono font-bold text-slate-800 flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Toggle Language Georgian / English"
           >
-            <Globe className="w-3.5 h-3.5 text-cyan-400" />
+            <Globe className="w-3.5 h-3.5 text-slate-700" />
             <span className="uppercase">{lang}</span>
           </button>
 
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-300 bg-slate-900 border border-slate-800 rounded-xl"
+            className="lg:hidden p-2 text-slate-800 bg-slate-100 border border-slate-300 rounded-xl cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -224,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-cyber-card border-b border-slate-800 px-4 py-4 space-y-3 font-mono text-xs">
+        <div className="lg:hidden bg-white border-b border-slate-300 px-4 py-4 space-y-3 font-mono text-xs shadow-lg">
           {navLinks.filter((link) => link.id !== 'admin').map((link) => (
             <button
               key={link.id}
@@ -232,10 +232,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileMenuOpen(false);
                 onNavigate(link.id);
               }}
-              className={`w-full text-left py-2.5 px-3 rounded-xl font-bold flex items-center justify-between ${
+              className={`w-full text-left py-2.5 px-3 rounded-xl font-bold flex items-center justify-between cursor-pointer ${
                 currentTab === link.id
-                  ? 'bg-neon-magenta/20 text-neon-magenta border border-neon-magenta/30'
-                  : 'text-slate-300 hover:bg-slate-900'
+                  ? 'bg-rose-50 text-rose-600 border border-rose-300'
+                  : 'text-slate-700 hover:bg-slate-50'
               }`}
             >
               <span>{lang === 'ka' ? link.labelKa : link.labelEn}</span>
@@ -255,8 +255,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             &nbsp;
           </button>
 
-          <div className="pt-2 border-t border-slate-800">
-            <div className="text-[10px] font-mono text-slate-500 uppercase mb-2">
+          <div className="pt-2 border-t border-slate-300">
+            <div className="text-[10px] font-mono text-slate-500 uppercase mb-2 font-bold">
               {t('ფრენჩაიზების ჰაბი', 'Franchise Hubs')}
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -269,7 +269,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setMobileMenuOpen(false);
                       onNavigate('series', s);
                     }}
-                    className="p-2 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 text-left line-clamp-1"
+                    className="p-2 rounded-lg bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-300 text-left line-clamp-1 cursor-pointer font-bold"
                   >
                     {lang === 'ka' ? meta.titleKa : meta.titleEn}
                   </button>

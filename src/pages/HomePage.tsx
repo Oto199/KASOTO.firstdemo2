@@ -129,9 +129,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="space-y-20 sm:space-y-28 pb-20 relative overflow-hidden">
-      {/* Ambient Cyber Grid & Radial Glows */}
-      <div className="absolute inset-0 bg-micro-grid opacity-15 pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-purple-900/20 via-cyan-950/10 to-transparent blur-[140px] pointer-events-none -z-10" />
+      {/* Ambient Radial Glows */}
+      <div className="absolute inset-0 bg-micro-grid opacity-5 pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-rose-100/40 via-purple-100/30 to-transparent blur-[140px] pointer-events-none -z-10" />
 
       {/* =========================================================
           SECTION 1 — HERO WITH 3D INFINITE SPIRAL
@@ -149,20 +149,20 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="lg:col-span-5 space-y-6 text-left"
           >
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500/15 to-purple-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono font-bold tracking-wider uppercase backdrop-blur-md shadow-[0_0_15px_rgba(225,29,72,0.2)]">
-              <Sparkles className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-300 text-rose-600 text-xs font-mono font-bold tracking-wider uppercase backdrop-blur-md shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
               <span>{t('ყველაფერი ანიმეს ორბიტაზე.', 'Everything in Anime Orbit.')}</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black italic tracking-tight text-white leading-[1.14] font-brand">
-              <span className="bg-gradient-to-r from-white via-rose-100 to-rose-300 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(225,29,72,0.4)]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black italic tracking-tight text-slate-900 leading-[1.14] font-brand">
+              <span className="bg-gradient-to-r from-slate-950 via-slate-900 to-rose-600 bg-clip-text text-transparent">
                 {t('შენი საყვარელი პერსონაჟები ერთ კოლექციაში.', 'Your Favorite Characters in One Collection.')}
               </span>
             </h1>
 
             {/* Supporting Description */}
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl font-sans">
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl font-sans">
               {t(
                 'გადაახვიე, აღმოაჩინე და იპოვე შენი შემდეგი ფავორიტი. Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, JoJo, One Piece და სხვა.',
                 'Scroll, discover, and find your next favorite. Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, JoJo, One Piece, and more.'
@@ -171,60 +171,60 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Interactive Control & Gesture Hints */}
             <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[11px]">
-              <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 flex flex-col items-center text-center gap-1">
-                <span className="text-rose-400 text-base">🖱️</span>
-                <span className="font-bold text-white text-[10px] uppercase">
+              <div className="p-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 flex flex-col items-center text-center gap-1 shadow-xs">
+                <span className="text-rose-500 text-base">🖱️</span>
+                <span className="font-bold text-slate-900 text-[10px] uppercase">
                   {t('გაასრიალე', 'Drag / Swipe')}
                 </span>
-                <span className="text-[9px] text-slate-400">
+                <span className="text-[9px] text-slate-500">
                   {t('თავისუფალი ბრუნვა', 'Free rotation')}
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 flex flex-col items-center text-center gap-1">
-                <span className="text-rose-300 text-base">📜</span>
-                <span className="font-bold text-white text-[10px] uppercase">
+              <div className="p-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 flex flex-col items-center text-center gap-1 shadow-xs">
+                <span className="text-purple-600 text-base">📜</span>
+                <span className="font-bold text-slate-900 text-[10px] uppercase">
                   {t('სქროლით მართვა', 'Scroll Spin')}
                 </span>
-                <span className="text-[9px] text-slate-400">
+                <span className="text-[9px] text-slate-500">
                   {t('გვერდის გადახვევა', 'Page scroll sync')}
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 flex flex-col items-center text-center gap-1">
-                <span className="text-[#c9a76d] text-base">🔍</span>
-                <span className="font-bold text-white text-[10px] uppercase">
+              <div className="p-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 flex flex-col items-center text-center gap-1 shadow-xs">
+                <span className="text-amber-600 text-base">🔍</span>
+                <span className="font-bold text-slate-900 text-[10px] uppercase">
                   {t('დააკლიკე', 'Click Card')}
                 </span>
-                <span className="text-[9px] text-slate-400">
+                <span className="text-[9px] text-slate-500">
                   {t('მყისიერი დეტალები', 'Quick view / buy')}
                 </span>
               </div>
             </div>
 
-            {/* Value Callout: Chibi Sale with Optimized Urgency Tags & Enlarged Numerals */}
-            <div className="inline-flex flex-wrap items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-[#120e18]/95 border border-red-500/40 shadow-xl backdrop-blur-md">
-              <span className="px-2.5 py-1 rounded-md bg-[#dc2626] text-[#fef08a] font-black text-xs uppercase font-mono shadow-[0_0_14px_rgba(220,38,38,0.75)] border border-red-400/50 tracking-wider">
+            {/* Value Callout: Chibi Sale with High-Contrast Light Styling */}
+            <div className="inline-flex flex-wrap items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-rose-50/80 border border-rose-300 shadow-xs backdrop-blur-md">
+              <span className="px-2.5 py-1 rounded-md bg-[#dc2626] text-[#fef08a] font-black text-xs uppercase font-mono shadow-xs border border-red-500 tracking-wider">
                 -20% SALE
               </span>
-              <span className="text-xs font-mono text-slate-300 font-semibold">
+              <span className="text-xs font-mono text-slate-700 font-semibold">
                 {t('სასკოლო აქცია: ჩიბი ფიგურები', 'Chibi Minifigures Sale')}:
               </span>
               <div className="flex items-center gap-2 font-mono">
                 <span className="line-through text-slate-400 font-bold text-sm sm:text-base">₾15</span>
-                <span className="text-red-400 font-bold">→</span>
-                <span className="text-white font-black text-2xl sm:text-3xl tracking-tight drop-shadow-sm">
-                  ₾12<span className="text-xs text-slate-300 font-semibold ml-1">GEL</span>
+                <span className="text-rose-500 font-bold">→</span>
+                <span className="text-slate-950 font-black text-2xl sm:text-3xl tracking-tight">
+                  ₾12<span className="text-xs text-slate-500 font-semibold ml-1">GEL</span>
                 </span>
               </div>
             </div>
 
-            {/* Primary & Secondary CTAs - Strengthened CTA Hierarchy */}
+            {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 id="hero-see-figures-btn"
                 onClick={() => onNavigate('catalog')}
-                className="px-8 py-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-[0_0_28px_rgba(255,0,85,0.65),0_10px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_0_42px_rgba(255,0,85,0.9),0_14px_28px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer"
+                className="px-8 py-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer"
               >
                 <span className="font-black tracking-wide text-white">{t('ფიგურების ნახვა', 'See Figures')}</span>
                 <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
@@ -240,25 +240,25 @@ export const HomePage: React.FC<HomePageProps> = ({
                     onNavigate('series', 'jjk');
                   }
                 }}
-                className="px-5 py-3.5 bg-slate-900/60 hover:bg-slate-800/80 text-slate-300 hover:text-white font-mono text-xs sm:text-sm font-medium rounded-full border border-slate-700/60 hover:border-slate-500 transition-all flex items-center gap-2 cursor-pointer shadow-none backdrop-blur-sm"
+                className="px-5 py-3.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-slate-950 font-mono text-xs sm:text-sm font-semibold rounded-full border border-slate-300 hover:border-slate-800 transition-all flex items-center gap-2 cursor-pointer shadow-xs"
               >
-                <Compass className="w-4 h-4 text-slate-400 group-hover:text-slate-200" />
+                <Compass className="w-4 h-4 text-slate-600 group-hover:text-slate-900" />
                 <span>{t('კოლექციების ნახვა', 'Browse Universes')}</span>
               </button>
             </div>
 
             {/* Micro-Trust Signals */}
-            <div className="pt-3 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-400 border-t border-white/5">
+            <div className="pt-3 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-600 border-t border-slate-300">
               <div className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-rose-400" />
+                <Truck className="w-4 h-4 text-rose-500" />
                 <span>{t('სწრაფი მიწოდება თბილისში', 'Fast Tbilisi Delivery')}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>{t('უსაფრთხო შეფუთვა', 'Safe Packaging')}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Star className="w-4 h-4 text-[#c9a76d] fill-[#c9a76d]" />
+                <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
                 <span>{t('100% ხარისხი', 'Premium Quality')}</span>
               </div>
             </div>
@@ -273,23 +273,23 @@ export const HomePage: React.FC<HomePageProps> = ({
           >
             {/* Cinematic Radial Backlight Aura */}
             <div
-              className="absolute inset-0 rounded-3xl blur-3xl opacity-40 -z-10 transition-colors duration-700 pointer-events-none"
+              className="absolute inset-0 rounded-3xl blur-3xl opacity-30 -z-10 transition-colors duration-700 pointer-events-none"
               style={{
-                background: `radial-gradient(circle, #e11d48 0%, rgba(13,13,20,0) 70%)`,
+                background: `radial-gradient(circle, #f43f5e 0%, rgba(255,255,255,0) 70%)`,
               }}
             />
 
             {/* Outer Stage Container */}
-            <div className="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] rounded-3xl bg-[#0c0c14]/95 border border-white/10 hover:border-rose-500/40 shadow-2xl backdrop-blur-xl overflow-hidden flex flex-col justify-between p-3 sm:p-4 transition-all duration-300">
+            <div className="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] rounded-3xl bg-slate-50/90 border-2 border-slate-800 hover:border-rose-500 shadow-xl backdrop-blur-xl overflow-hidden flex flex-col justify-between p-3 sm:p-4 transition-all duration-300">
               
               {/* Top Navigation & Controls Bar */}
-              <div className="relative z-20 flex items-center justify-between gap-2 px-3 py-2 bg-black/50 backdrop-blur-md rounded-2xl border border-white/10">
+              <div className="relative z-20 flex items-center justify-between gap-2 px-3.5 py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 shadow-xs">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shadow-[0_0_8px_rgba(225,29,72,0.8)]" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-300">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shadow-xs" />
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-600">
                     {t('ანიმეს ორბიტა', 'ANIME ORBIT')}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-300 bg-white/10 px-2.5 py-0.5 rounded-md font-bold">
+                  <span className="text-[10px] font-mono text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-md font-bold border border-slate-300">
                     {products.length} {t('ფიგურა', 'Figures')}
                   </span>
                 </div>
@@ -298,10 +298,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setSpiralDirection((prev) => (prev === 'up' ? 'down' : 'up'))}
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-rose-400 text-slate-200 hover:text-rose-300 text-[11px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer shadow-sm active:scale-95"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-slate-900 text-slate-800 hover:text-rose-600 text-[11px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs active:scale-95"
                     title={t('მიმართულების შეცვლა (ზემოთ/ქვემოთ)', 'Toggle spin direction')}
                   >
-                    <RotateCw className="w-3 h-3 text-rose-400" />
+                    <RotateCw className="w-3 h-3 text-rose-500" />
                     <span>{spiralDirection === 'up' ? '↑ UP' : '↓ DOWN'}</span>
                   </button>
 
@@ -311,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         prev === 'all' ? 'drag' : prev === 'drag' ? 'scroll' : prev === 'scroll' ? 'auto' : 'all'
                       )
                     }
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-rose-400 text-rose-300 text-[11px] font-mono font-bold transition-all cursor-pointer shadow-sm active:scale-95 hidden sm:inline-flex"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-slate-900 text-rose-600 text-[11px] font-mono font-bold transition-all cursor-pointer shadow-xs active:scale-95 hidden sm:inline-flex"
                     title={t('მოძრაობის რეჟიმი', 'Change interaction mode')}
                   >
                     MODE: {spiralAnimationMode.toUpperCase()}
@@ -344,12 +344,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               {/* Floating Bottom Prompt Bar */}
-              <div className="relative z-20 flex items-center justify-between gap-2 px-3 py-2 bg-black/60 backdrop-blur-md rounded-2xl border border-white/10 text-[11px] font-mono text-slate-300">
+              <div className="relative z-20 flex items-center justify-between gap-2 px-3.5 py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 text-[11px] font-mono text-slate-700 shadow-xs">
                 <div className="flex items-center gap-2">
-                  <span className="text-rose-400 font-bold">✦</span>
+                  <span className="text-rose-500 font-bold">✦</span>
                   <span>{t('გაასრიალე მაუსით • გადაახვიე • დააკლიკე ნებისმიერ ფიგურას', 'Drag with cursor • Scroll page • Click any figure to view')}</span>
                 </div>
-                <span className="text-rose-300 font-bold text-[10px] hidden sm:inline-block px-2 py-0.5 rounded bg-rose-950/40 border border-rose-500/20">
+                <span className="text-rose-600 font-bold text-[10px] hidden sm:inline-block px-2 py-0.5 rounded bg-rose-50 border border-rose-300">
                   {t('დაყოვნება = პაუზა', 'Hover to pause')}
                 </span>
               </div>
@@ -366,14 +366,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-rose-400 uppercase tracking-widest mb-1.5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-rose-600 uppercase tracking-widest mb-1.5">
               <Flame className="w-3.5 h-3.5 text-rose-500" />
               <span>{t('ფანების ფავორიტები', 'FAN FAVORITES')}</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black italic text-white uppercase tracking-tight font-brand">
+            <h2 className="text-2xl sm:text-4xl font-black italic text-slate-900 uppercase tracking-tight font-brand">
               {t('ყველაზე მოთხოვნადი ფიგურები', 'Trending Collectibles')}
             </h2>
-            <p className="text-xs sm:text-sm font-sans text-slate-400 mt-1 max-w-lg">
+            <p className="text-xs sm:text-sm font-sans text-slate-600 mt-1 max-w-lg">
               {t(
                 'კოლექციონერების ყველაზე პოპულარული არჩევანი — დეტალური მინი ფიგურები უმაღლესი შეფასებებით.',
                 'The most popular collector picks — high quality mini figures with standout detail.'
@@ -387,8 +387,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => setTrendingSeries('all')}
               className={`px-4 py-2 rounded-full border transition-all shrink-0 cursor-pointer ${
                 trendingSeries === 'all'
-                  ? 'bg-gradient-to-r from-rose-600 to-[#e11d48] text-white font-black border-rose-500 shadow-[0_0_15px_rgba(225,29,72,0.35)]'
-                  : 'bg-[#11111a] border-white/10 text-slate-400 hover:text-white hover:border-slate-600'
+                  ? 'bg-gradient-to-r from-rose-600 to-[#e11d48] text-white font-black border-rose-500 shadow-sm'
+                  : 'bg-white border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-800 shadow-xs'
               }`}
             >
               {t('ყველა', 'All')}
@@ -399,8 +399,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => setTrendingSeries(s)}
                 className={`px-4 py-2 rounded-full border transition-all shrink-0 cursor-pointer ${
                   trendingSeries === s
-                    ? 'bg-rose-500/20 text-rose-300 font-black border-rose-500 shadow-[0_0_15px_rgba(225,29,72,0.25)]'
-                    : 'bg-[#11111a] border-white/10 text-slate-400 hover:text-white hover:border-slate-600'
+                    ? 'bg-rose-50 text-rose-600 font-black border-rose-400 shadow-xs'
+                    : 'bg-white border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-800 shadow-xs'
                 }`}
               >
                 {FRANCHISES[s].titleEn}
@@ -425,7 +425,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mt-12 text-center">
           <button
             onClick={() => onNavigate('catalog')}
-            className="px-8 py-3.5 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-rose-600 hover:to-[#e11d48] text-white font-mono font-bold rounded-full border border-slate-700 hover:border-rose-500 transition-all text-xs sm:text-sm inline-flex items-center gap-2 uppercase tracking-wider shadow-lg cursor-pointer"
+            className="px-8 py-3.5 bg-slate-900 hover:bg-rose-600 text-white font-mono font-bold rounded-full border border-slate-800 hover:border-rose-500 transition-all text-xs sm:text-sm inline-flex items-center gap-2 uppercase tracking-wider shadow-md cursor-pointer"
           >
             <span>{t('სრული კატალოგის ნახვა (20+ ფიგურა)', 'View Full Catalog (20+ Figures)')}</span>
             <ArrowRight className="w-4 h-4" />
@@ -441,14 +441,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section id="shop-by-anime" className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 uppercase tracking-widest mb-1.5">
-              <Compass className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-600 uppercase tracking-widest mb-1.5">
+              <Compass className="w-3.5 h-3.5 text-cyan-600" />
               <span>{t('ანიმეს სამყაროები', 'EXPLORE UNIVERSES')}</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black italic text-white uppercase tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black italic text-slate-900 uppercase tracking-tight">
               {t('აირჩიე შენი ანიმე', 'Shop By Anime')}
             </h2>
-            <p className="text-xs sm:text-sm font-sans text-slate-400 mt-1 max-w-lg">
+            <p className="text-xs sm:text-sm font-sans text-slate-600 mt-1 max-w-lg">
               {t(
                 'გადადი შენი საყვარელი ანიმეს გვერდზე და აღმოაჩინე პერსონაჟების სრული შემადგენლობა.',
                 'Dive into your favorite anime universe and explore all available character figures.'
@@ -458,7 +458,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <button
             onClick={() => onNavigate('series', 'jjk')}
-            className="text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1 self-start sm:self-auto cursor-pointer"
+            className="text-xs font-mono font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 self-start sm:self-auto cursor-pointer"
           >
             <span>{t('ყველა ფრენჩაიზი', 'All Franchises')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -474,9 +474,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             height={460}
             gap={12}
             radius={24}
-            accentColor="#f59e0b"
-            overlayColor="#07070d"
-            textColor="#ffffff"
+            accentColor="#e11d48"
+            overlayColor="#ffffff"
+            textColor="#0f172a"
             trigger="hover"
             tilt={7}
             parallax={0.5}
@@ -494,21 +494,21 @@ export const HomePage: React.FC<HomePageProps> = ({
           Fresh collectible drop excitement with carousel browsing.
           ========================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="bg-gradient-to-b from-[#11111a] to-[#0a0a0f] border border-white/10 rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div className="bg-slate-50 border border-slate-300 rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-xs">
           {/* Subtle Ambient Drop Glow */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-fuchsia-600/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-purple-100/60 rounded-full blur-3xl pointer-events-none" />
 
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-300 text-xs font-mono font-bold tracking-wider uppercase mb-2">
-                <Zap className="w-3 h-3 text-fuchsia-400" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-300 text-purple-700 text-xs font-mono font-bold tracking-wider uppercase mb-2">
+                <Zap className="w-3 h-3 text-purple-600" />
                 <span>NEW ARRIVALS • NEW DROP</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black italic text-white uppercase tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black italic text-slate-900 uppercase tracking-tight">
                 {t('ახალი შემოსული ფიგურები', 'Fresh Collectible Drop')}
               </h2>
-              <p className="text-xs sm:text-sm font-sans text-slate-400 mt-1 max-w-lg">
+              <p className="text-xs sm:text-sm font-sans text-slate-600 mt-1 max-w-lg">
                 {t(
                   'ახლად დამატებული ჩიბი და ლიმიტირებული ფიგურები. მოასწარი შენი საყვარელი პერსონაჟის შეკვეთა.',
                   'Newly added chibi figures & limited edition collectibles. Grab your favorites while in stock.'
@@ -521,7 +521,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 onClick={() => setArrivalsIndex((prev) => Math.max(0, prev - 1))}
                 disabled={arrivalsIndex === 0}
-                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-fuchsia-400 text-slate-300 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+                className="p-2.5 rounded-xl bg-white border border-slate-300 hover:border-slate-800 text-slate-700 hover:text-slate-950 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer shadow-xs"
                 title={t('წინა', 'Previous')}
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -533,7 +533,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   )
                 }
                 disabled={arrivalsIndex >= Math.max(0, newArrivals.length - 4)}
-                className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-fuchsia-400 text-slate-300 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+                className="p-2.5 rounded-xl bg-white border border-slate-300 hover:border-slate-800 text-slate-700 hover:text-slate-950 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer shadow-xs"
                 title={t('შემდეგი', 'Next')}
               >
                 <ChevronRight className="w-4 h-4" />
@@ -562,14 +562,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           ========================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-rose-400 uppercase tracking-widest mb-2">
-            <Star className="w-3.5 h-3.5 fill-[#c9a76d] text-[#c9a76d]" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-rose-600 uppercase tracking-widest mb-2">
+            <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
             <span>{t('სანდოობა & ხარისხი', 'WHY CHOOSE KASOTO')}</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black italic text-white uppercase tracking-tight font-brand">
+          <h2 className="text-2xl sm:text-4xl font-black italic text-slate-900 uppercase tracking-tight font-brand">
             {t('რატომ ირჩევენ KASOTO-ს?', 'Crafted for Anime Fans')}
           </h2>
-          <p className="text-xs sm:text-sm font-sans text-slate-400 mt-2">
+          <p className="text-xs sm:text-sm font-sans text-slate-600 mt-2">
             {t(
               'ჩვენთვის ანიმე უბრალო ჰობი არ არის. ჩვენ ვქმნით საიმედო სივრცეს ქართველი კოლექციონერებისთვის.',
               'Anime isn’t just merchandise to us. We build a trustworthy, premium hub for Georgian collectors.'
@@ -582,23 +582,23 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Point 1 */}
           <motion.div
             whileHover={{ y: -4 }}
-            className="bg-[#11111a] border border-white/10 hover:border-rose-500/50 rounded-3xl p-6 transition-all shadow-lg flex flex-col justify-between"
+            className="bg-white border border-slate-300 hover:border-slate-900 rounded-3xl p-6 transition-all shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-300 flex items-center justify-center text-rose-500 mb-5">
                 <Sparkles className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-black text-white uppercase tracking-tight mb-2">
+              <h3 className="text-base font-black text-slate-900 uppercase tracking-tight mb-2">
                 {t('შერჩეული კოლექცია', 'Curated Collection')}
               </h3>
-              <p className="text-xs font-sans text-slate-400 leading-relaxed">
+              <p className="text-xs font-sans text-slate-600 leading-relaxed">
                 {t(
                   'ყველა ფიგურა გადის ხარისხის შემოწმებას. ზუსტი ფერები, პრემიუმ PVC/ABS მასალა და ავთენტური დეტალები.',
                   'Every figure undergoes quality inspection. Vibrant colors, durable PVC/ABS material, and authentic character sculpts.'
                 )}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] font-mono text-rose-400 font-bold">
+            <div className="mt-4 pt-3 border-t border-slate-200 text-[11px] font-mono text-rose-600 font-bold">
               ✓ Verified Quality
             </div>
           </motion.div>
@@ -606,23 +606,23 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Point 2 */}
           <motion.div
             whileHover={{ y: -4 }}
-            className="bg-[#11111a] border border-white/10 hover:border-rose-400/50 rounded-3xl p-6 transition-all shadow-lg flex flex-col justify-between"
+            className="bg-white border border-slate-300 hover:border-slate-900 rounded-3xl p-6 transition-all shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-300 flex items-center justify-center text-rose-500 mb-5">
                 <Truck className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-black text-white uppercase tracking-tight mb-2">
+              <h3 className="text-base font-black text-slate-900 uppercase tracking-tight mb-2">
                 {t('სწრაფი მიწოდება თბილისში', 'Fast Tbilisi Delivery')}
               </h3>
-              <p className="text-xs font-sans text-slate-400 leading-relaxed">
+              <p className="text-xs font-sans text-slate-600 leading-relaxed">
                 {t(
                   'არანაირი კვირეობით ლოდინი საზღვარგარეთიდან. ფიგურები უკვე თბილისშია და მოგეწოდებათ უმოკლეს ვადაში.',
                   'No waiting weeks for international postage. Items are in Tbilisi ready for immediate handoff or door delivery.'
                 )}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] font-mono text-rose-400 font-bold">
+            <div className="mt-4 pt-3 border-t border-slate-200 text-[11px] font-mono text-rose-600 font-bold">
               ✓ Fast Handoff
             </div>
           </motion.div>
@@ -630,23 +630,23 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Point 3 */}
           <motion.div
             whileHover={{ y: -4 }}
-            className="bg-[#11111a] border border-white/10 hover:border-emerald-400/50 rounded-3xl p-6 transition-all shadow-lg flex flex-col justify-between"
+            className="bg-white border border-slate-300 hover:border-slate-900 rounded-3xl p-6 transition-all shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-600 mb-5">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-black text-white uppercase tracking-tight mb-2">
+              <h3 className="text-base font-black text-slate-900 uppercase tracking-tight mb-2">
                 {t('უსაფრთხო შეფუთვა', 'Collector Packaging')}
               </h3>
-              <p className="text-xs font-sans text-slate-400 leading-relaxed">
+              <p className="text-xs font-sans text-slate-600 leading-relaxed">
                 {t(
                   'ვიცით, რამდენად ძვირფასია ფიგურის ყუთი და მდგომარეობა. ყველა ნივთი მყარად და დაცულად იფუთება.',
                   'Collectors care about undamaged boxes. Every item is padded and packaged safely for zero transit damage.'
                 )}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] font-mono text-emerald-400 font-bold">
+            <div className="mt-4 pt-3 border-t border-slate-200 text-[11px] font-mono text-emerald-600 font-bold">
               ✓ Damage-Free Guarantee
             </div>
           </motion.div>
@@ -654,23 +654,23 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Point 4 */}
           <motion.div
             whileHover={{ y: -4 }}
-            className="bg-[#11111a] border border-white/10 hover:border-[#c9a76d]/50 rounded-3xl p-6 transition-all shadow-lg flex flex-col justify-between"
+            className="bg-white border border-slate-300 hover:border-slate-900 rounded-3xl p-6 transition-all shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#c9a76d]/10 border border-[#c9a76d]/30 flex items-center justify-center text-[#c9a76d] mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-center text-amber-600 mb-5">
                 <Heart className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-black text-white uppercase tracking-tight mb-2">
+              <h3 className="text-base font-black text-slate-900 uppercase tracking-tight mb-2">
                 {t('ანიმე ფანებისთვის შექმნილი', 'Built by Anime Fans')}
               </h3>
-              <p className="text-xs font-sans text-slate-400 leading-relaxed">
+              <p className="text-xs font-sans text-slate-600 leading-relaxed">
                 {t(
                   'ჩვენ ვიცით თითოეული სამყაროს ამბავი. შეგვიძლია გირჩიოთ სასურველი პერსონაჟი შენთვის ან საჩუქრად.',
                   'We live and breathe these anime worlds. We are always ready to help you pick the ideal collectible or gift.'
                 )}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] font-mono text-[#c9a76d] font-bold">
+            <div className="mt-4 pt-3 border-t border-slate-200 text-[11px] font-mono text-amber-700 font-bold">
               ✓ Fan Community
             </div>
           </motion.div>
@@ -683,22 +683,22 @@ export const HomePage: React.FC<HomePageProps> = ({
           Clean, powerful, cinematic closer.
           ========================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#170e1a] via-[#1a1128] to-[#14121a] border border-rose-500/30 p-8 sm:p-14 text-center shadow-2xl">
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-pink-50 via-rose-50 to-purple-50 border border-rose-300 p-8 sm:p-14 text-center shadow-xs">
           {/* Ambient Lighting Particles */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-rose-600/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute inset-0 bg-bento-grid opacity-10 pointer-events-none" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-rose-200/40 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 bg-bento-grid opacity-5 pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-rose-300 text-xs font-mono font-bold tracking-wider uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-rose-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-rose-300 text-rose-600 text-xs font-mono font-bold tracking-wider uppercase shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-rose-500" />
               <span>START YOUR COLLECTION</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-black italic text-white uppercase tracking-tight leading-tight font-brand">
+            <h2 className="text-3xl sm:text-5xl font-black italic text-slate-900 uppercase tracking-tight leading-tight font-brand">
               {t('იპოვე შენი შემდეგი ფავორიტი.', 'Find Your Next Favorite.')}
             </h2>
 
-            <p className="text-xs sm:text-base font-sans text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-base font-sans text-slate-600 leading-relaxed">
               {t(
                 'ათეულობით პერსონაჟი შენი საყვარელი ანიმეებიდან გელოდება. შეარჩიე შენი ფავორიტი და შეავსე შენი თარო დღესვე.',
                 'Dozens of characters from iconic anime series await. Pick your favorite and upgrade your shelf today.'
@@ -709,7 +709,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 id="bottom-see-figures-btn"
                 onClick={() => onNavigate('catalog')}
-                className="px-8 py-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-[0_0_28px_rgba(255,0,85,0.65),0_10px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_0_42px_rgba(255,0,85,0.9),0_14px_28px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer"
+                className="px-8 py-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer"
               >
                 <span className="font-black tracking-wide text-white">{t('ყველა ფიგურის ნახვა', 'See Figures')}</span>
                 <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
@@ -718,7 +718,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 id="bottom-terms-btn"
                 onClick={() => onNavigate('about')}
-                className="px-5 py-3.5 bg-slate-900/60 hover:bg-slate-800/80 text-slate-300 hover:text-white font-mono text-xs sm:text-sm font-medium rounded-full border border-slate-700/60 hover:border-slate-500 transition-all cursor-pointer shadow-none backdrop-blur-sm"
+                className="px-5 py-3.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-slate-950 font-mono text-xs sm:text-sm font-semibold rounded-full border border-slate-300 hover:border-slate-800 transition-all cursor-pointer shadow-xs"
               >
                 {t('მიწოდების პირობები', 'Delivery & Terms')}
               </button>

@@ -2,6 +2,8 @@
 
 @layer base {
   body {
+    background-color: #ffffff;
+    color: #0f172a;
     font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
@@ -16,19 +18,19 @@
 }
 
 @layer utilities {
-  /* Kasoto Dark Aesthetic Base */
+  /* Kasoto Clean Light Aesthetic Base */
   .bg-cyber-obsidian {
-    background-color: #0b090e;
+    background-color: #ffffff;
   }
   .bg-cyber-card {
-    background-color: #120e18;
+    background-color: #ffffff;
   }
   .bg-cyber-darker {
-    background-color: #070509;
+    background-color: #f8fafc;
   }
   .bg-bento-grid {
-    background-image: linear-gradient(#e11d48 1px, transparent 1px), linear-gradient(90deg, #e11d48 1px, transparent 1px);
-    background-size: 40px 40px;
+    background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
   /* Logo-Derived Brand Accents: Crimson, Rose & Antique Gold */
@@ -39,7 +41,7 @@
     color: #f43f5e;
   }
   .text-brand-gold {
-    color: #c9a76d;
+    color: #9a7836;
   }
   .bg-brand-crimson {
     background-color: #e11d48;
@@ -51,83 +53,82 @@
     background-color: #c9a76d;
   }
 
-  /* Neon Accents (Compatible with existing classes) */
+  /* Neon Accents adapted for high contrast readability */
   .text-neon-magenta {
-    color: #f43f5e;
-  }
-  .text-neon-cyan {
     color: #e11d48;
   }
+  .text-neon-cyan {
+    color: #0284c7;
+  }
   .bg-neon-magenta {
-    background-color: #f43f5e;
+    background-color: #e11d48;
   }
   .bg-neon-cyan {
-    background-color: #e11d48;
+    background-color: #0284c7;
   }
 
   /* Glow Effects aligned with logo crimson & rose */
   .glow-crimson {
-    box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.25);
   }
   .glow-rose {
-    box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.25);
   }
   .glow-gold {
-    box-shadow: 0 0 20px rgba(201, 167, 109, 0.35);
+    box-shadow: 0 0 20px rgba(201, 167, 109, 0.25);
   }
   .glow-magenta {
-    box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.25);
   }
   .glow-cyan {
-    box-shadow: 0 0 20px rgba(244, 63, 94, 0.35);
+    box-shadow: 0 0 20px rgba(2, 132, 199, 0.2);
   }
   .glow-magenta-sm {
-    box-shadow: 0 0 10px rgba(225, 29, 72, 0.25);
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.15);
   }
   .glow-cyan-sm {
-    box-shadow: 0 0 10px rgba(244, 63, 94, 0.25);
+    box-shadow: 0 0 10px rgba(2, 132, 199, 0.15);
   }
   .glow-box-cyber {
-    box-shadow: 0 0 25px rgba(225, 29, 72, 0.2), 0 0 10px rgba(244, 63, 94, 0.15);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 0 15px rgba(225, 29, 72, 0.12);
   }
 
   /* Borders */
   .border-cyber-magenta {
-    border-color: rgba(225, 29, 72, 0.4);
+    border-color: rgba(225, 29, 72, 0.35);
   }
   .border-cyber-cyan {
-    border-color: rgba(244, 63, 94, 0.4);
+    border-color: rgba(2, 132, 199, 0.35);
   }
   .border-cyber-subtle {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: #e2e8f0;
   }
 
-  /* Micro Grid Background */
+  /* Micro Grid Background for clean white canvas */
   .bg-micro-grid {
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
     background-size: 24px 24px;
   }
   .bg-cyber-dots {
-    background-image: radial-gradient(rgba(0, 229, 255, 0.12) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(225, 29, 72, 0.1) 1px, transparent 1px);
     background-size: 16px 16px;
   }
 }
 
-/* Custom Cyber Scrollbar */
+/* Custom Clean Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #241d2c;
+  background: #cbd5e1;
   border-radius: 3px;
-  border: 1px solid rgba(225, 29, 72, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -137,10 +138,10 @@
 /* Cyber Pulse Keyframes aligned to Kasoto Logo Crimson & Rose */
 @keyframes cyberGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.6));
+    filter: drop-shadow(0 0 6px rgba(225, 29, 72, 0.4));
   }
   50% {
-    filter: drop-shadow(0 0 16px rgba(244, 63, 94, 0.8));
+    filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.6));
   }
 }
 

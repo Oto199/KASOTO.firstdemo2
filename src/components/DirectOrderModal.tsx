@@ -57,41 +57,41 @@ export const DirectOrderModal: React.FC<DirectOrderModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-xl bg-cyber-card border border-cyber-magenta/50 rounded-2xl p-6 shadow-2xl overflow-hidden"
+          className="relative w-full max-w-xl bg-white border border-slate-300 rounded-3xl p-6 shadow-2xl overflow-hidden"
         >
           {/* Neon Top Glow */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-neon-magenta via-neon-cyan to-neon-magenta animate-cyber-glow" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-600 via-[#e11d48] to-purple-600" />
 
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white bg-slate-800/60 rounded-full border border-slate-700 transition-colors"
+            className="absolute top-4 right-4 p-2 text-slate-600 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 rounded-full border border-slate-300 transition-colors cursor-pointer shadow-xs"
           >
             <X className="w-5 h-5" />
           </button>
 
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2.5 bg-neon-magenta/20 rounded-xl border border-neon-magenta/40 text-neon-magenta">
+            <div className="p-2.5 bg-rose-50 rounded-2xl border border-rose-300 text-rose-600 shadow-xs">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-white tracking-wide">
+              <h3 className="text-xl font-bold text-slate-900 tracking-wide font-brand">
                 {t('სწრაფი შეკვეთა • KASOTO', 'Direct Social Order • KASOTO')}
               </h3>
-              <p className="text-xs text-slate-400 font-mono">
+              <p className="text-xs text-slate-500 font-mono">
                 {t('თბილისი • Instagram & Messenger', 'Tbilisi Hub • Instagram & Messenger Direct')}
               </p>
             </div>
           </div>
 
           {/* Guarantee Badge */}
-          <div className="mb-5 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex items-center gap-3 text-xs text-emerald-300">
-            <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+          <div className="mb-5 p-3 rounded-2xl bg-emerald-50 border border-emerald-300 flex items-center gap-3 text-xs text-emerald-900 shadow-xs">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>
               {t(
                 'ანიმეს ფიგურების სწრაფი მიწოდება. გადახდა კურიერთან მიღებისას ან ჩარიცხვით.',
@@ -103,7 +103,7 @@ export const DirectOrderModal: React.FC<DirectOrderModalProps> = ({
           {/* Form */}
           <div className="space-y-4 mb-5 text-sm">
             <div>
-              <label className="block text-xs font-mono text-slate-300 mb-1">
+              <label className="block text-xs font-mono text-slate-700 font-semibold mb-1">
                 {t('თქვენი სახელი / ტელეფონი', 'Your Name / Phone Number')}
               </label>
               <input
@@ -111,12 +111,12 @@ export const DirectOrderModal: React.FC<DirectOrderModalProps> = ({
                 placeholder={t('მაგ: გიორგი 599-XX-XX-XX', 'e.g. Giorgi +995 599-XX-XX-XX')}
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="w-full bg-slate-900/90 border border-slate-700 focus:border-neon-cyan rounded-xl px-4 py-2.5 text-white placeholder:text-slate-600 outline-none transition-colors"
+                className="w-full bg-slate-50 border border-slate-300 focus:border-slate-900 rounded-xl px-4 py-2.5 text-slate-900 placeholder:text-slate-400 outline-none transition-colors shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-slate-300 mb-1">
+              <label className="block text-xs font-mono text-slate-700 font-semibold mb-1">
                 {t('მიწოდების მისამართი (თბილისი / რეგიონი)', 'Delivery Address (Tbilisi / Region)')}
               </label>
               <input
@@ -124,79 +124,79 @@ export const DirectOrderModal: React.FC<DirectOrderModalProps> = ({
                 placeholder={t('მაგ: საბურთალო, ვაჟა-ფშაველას 15, ბინა 4', 'e.g. Saburtalo, Vazha-Pshavela Ave 15, Apt 4')}
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full bg-slate-900/90 border border-slate-700 focus:border-neon-cyan rounded-xl px-4 py-2.5 text-white placeholder:text-slate-600 outline-none transition-colors"
+                className="w-full bg-slate-50 border border-slate-300 focus:border-slate-900 rounded-xl px-4 py-2.5 text-slate-900 placeholder:text-slate-400 outline-none transition-colors shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-slate-300 mb-1">
+              <label className="block text-xs font-mono text-slate-700 font-semibold mb-1">
                 {t('მიწოდების სერვისი', 'Delivery Method')}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setDeliveryType('tbilisi')}
-                  className={`px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all ${
+                  className={`px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer ${
                     deliveryType === 'tbilisi'
-                      ? 'bg-neon-cyan/20 border-neon-cyan text-neon-cyan shadow-[0_0_12px_rgba(0,229,255,0.3)]'
-                      : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700'
+                      ? 'bg-rose-50 border-rose-400 text-rose-700 shadow-xs'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-slate-800'
                   }`}
                 >
-                  <div className="font-bold">{t('მიწოდება თბილისში', 'Tbilisi Delivery')}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">{t('ნებისმიერ ლოკაციაზე (+7 ₾)', 'Any location (+7 ₾)')}</div>
+                  <div className="font-bold text-slate-900">{t('მიწოდება თბილისში', 'Tbilisi Delivery')}</div>
+                  <div className="text-[10px] text-slate-500 font-mono">{t('ნებისმიერ ლოკაციაზე (+7 ₾)', 'Any location (+7 ₾)')}</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setDeliveryType('post')}
-                  className={`px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all ${
+                  className={`px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer ${
                     deliveryType === 'post'
-                      ? 'bg-purple-900/30 border-purple-500 text-purple-300 shadow-[0_0_12px_rgba(168,85,247,0.3)]'
-                      : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700'
+                      ? 'bg-purple-50 border-purple-400 text-purple-700 shadow-xs'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-slate-800'
                   }`}
                 >
-                  <div className="font-bold">{t('საქართველოს ფოსტა', 'Georgia Post')}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">{t('რეგიონებში (+9 ₾)', 'Regions (+9 ₾)')}</div>
+                  <div className="font-bold text-slate-900">{t('საქართველოს ფოსტა', 'Georgia Post')}</div>
+                  <div className="text-[10px] text-slate-500 font-mono">{t('რეგიონებში (+9 ₾)', 'Regions (+9 ₾)')}</div>
                 </button>
               </div>
             </div>
           </div>
 
           {/* Generated Message Preview Box */}
-          <div className="mb-5 bg-slate-950/80 border border-slate-800 rounded-xl p-3 relative">
+          <div className="mb-5 bg-slate-50 border border-slate-300 rounded-2xl p-3.5 relative shadow-xs">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+              <span className="text-[11px] font-mono text-slate-600 uppercase tracking-wider font-semibold">
                 {t('ავტომატური ტექსტი სოციალურისთვის:', 'Auto-generated Social Order Text:')}
               </span>
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition-colors"
+                className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-white hover:bg-slate-100 text-slate-700 rounded-lg border border-slate-300 transition-colors shadow-xs cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-400 font-bold">{t('დაკოპირდა!', 'Copied!')}</span>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="text-emerald-700 font-bold">{t('დაკოპირდა!', 'Copied!')}</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>{t('დაკოპირება', 'Copy Text')}</span>
+                    <Copy className="w-3.5 h-3.5 text-rose-600" />
+                    <span className="font-semibold">{t('დაკოპირება', 'Copy Text')}</span>
                   </>
                 )}
               </button>
             </div>
-            <pre className="text-xs text-slate-300 font-mono whitespace-pre-wrap max-h-32 overflow-y-auto pr-2">
+            <pre className="text-xs text-slate-700 font-mono whitespace-pre-wrap max-h-32 overflow-y-auto pr-2">
               {generatedMessage}
             </pre>
           </div>
 
           {/* Total & Action Buttons */}
-          <div className="pt-2 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-2 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-mono text-slate-400">{t('სულ გადასახდელი:', 'Grand Total:')}</div>
-              <div className="text-2xl font-black text-white tracking-tight flex items-baseline gap-1">
+              <div className="text-xs font-mono text-slate-500">{t('სულ გადასახდელი:', 'Grand Total:')}</div>
+              <div className="text-2xl font-black text-slate-950 tracking-tight flex items-baseline gap-1">
                 <span>₾{grandTotal}</span>
-                <span className="text-xs font-normal text-slate-400">GEL</span>
+                <span className="text-xs font-semibold text-slate-500">GEL</span>
               </div>
             </div>
 
@@ -206,7 +206,7 @@ export const DirectOrderModal: React.FC<DirectOrderModalProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleCopy}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 text-white font-bold rounded-xl shadow-lg hover:shadow-pink-500/25 transition-all text-sm"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#ff0055] hover:bg-[#e6004c] text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all text-sm cursor-pointer"
               >
                 <Instagram className="w-4 h-4" />
                 <span>Instagram DM</span>
@@ -218,9 +218,9 @@ export const DirectOrderModal: React.FC<DirectOrderModalProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleCopy}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-bold rounded-xl shadow-lg hover:shadow-cyan-500/25 transition-all text-sm"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 hover:border-slate-800 font-bold rounded-xl shadow-xs transition-all text-sm cursor-pointer"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4 text-blue-600" />
                 <span>Messenger</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-70" />
               </a>

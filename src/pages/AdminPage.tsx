@@ -384,18 +384,18 @@ export const AdminPage: React.FC = () => {
   if (!isUnlocked) {
     return (
       <div className="max-w-md mx-auto py-20 px-4">
-        <div className="bg-[#11111a] border border-rose-500/30 shadow-[0_0_30px_rgba(225,29,72,0.15)] rounded-3xl p-8 text-center space-y-5">
-          <div className="w-16 h-16 bg-rose-500/10 text-rose-400 rounded-2xl mx-auto flex items-center justify-center border border-rose-500/30">
+        <div className="bg-white border border-slate-300 shadow-xl rounded-3xl p-8 text-center space-y-5">
+          <div className="w-16 h-16 bg-rose-50 text-rose-600 rounded-2xl mx-auto flex items-center justify-center border border-rose-300">
             <Lock className="w-8 h-8" />
           </div>
           
           <KasotoLogo size="md" variant="compact" className="justify-center py-1" />
           
           <div>
-            <h2 className="text-xl font-bold text-white font-mono uppercase tracking-tight">
+            <h2 className="text-xl font-bold text-slate-900 font-mono uppercase tracking-tight">
               {t('ადმინისტრატორის ავტორიზაცია', 'Admin Authentication')}
             </h2>
-            <p className="text-xs text-slate-400 font-mono mt-1">
+            <p className="text-xs text-slate-500 font-mono mt-1">
               {t('მონაცემთა ბაზის მართვისთვის შეიყვანეთ პაროლი', 'Enter administrator password to manage store & database')}
             </p>
           </div>
@@ -408,12 +408,12 @@ export const AdminPage: React.FC = () => {
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 autoFocus
-                className="w-full bg-slate-900/90 border border-slate-700 focus:border-rose-400 rounded-xl px-4 py-3 text-white font-mono text-center outline-none transition-all pr-10"
+                className="w-full bg-slate-50 border border-slate-300 focus:border-slate-900 focus:bg-white rounded-xl px-4 py-3 text-slate-900 font-mono text-center outline-none transition-all pr-10"
               />
               <button
                 type="button"
                 onClick={() => setShowPasscode(!showPasscode)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer"
                 title={showPasscode ? 'Hide password' : 'Show password'}
               >
                 <Eye className="w-4 h-4" />
@@ -421,22 +421,22 @@ export const AdminPage: React.FC = () => {
             </div>
 
             {statusMsg && (
-              <div className="p-2.5 bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs font-mono rounded-xl flex items-center justify-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+              <div className="p-2.5 bg-rose-50 border border-rose-300 text-rose-600 text-xs font-mono rounded-xl flex items-center justify-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
                 <span>{statusMsg}</span>
               </div>
             )}
 
             <button
               type="submit"
-              className="w-full py-3.5 bg-gradient-to-r from-rose-600 via-rose-500 to-[#e11d48] hover:from-rose-500 hover:to-rose-600 text-white font-black font-mono rounded-xl text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-rose-600 hover:bg-rose-500 text-white font-black font-mono rounded-xl text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Unlock className="w-4 h-4" />
               <span>{t('პანელში შესვლა', 'Unlock Admin Dashboard')}</span>
             </button>
           </form>
 
-          <div className="pt-2 text-[11px] font-mono text-slate-500 border-t border-slate-800">
+          <div className="pt-2 text-[11px] font-mono text-slate-500 border-t border-slate-200">
             🔒 {t('დაცულია Firebase Firestore & Session Security-ით', 'Protected by Firebase Firestore & Session Security')}
           </div>
         </div>
@@ -447,20 +447,20 @@ export const AdminPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* Admin Top Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-300">
         <div className="flex items-center gap-4">
           <KasotoLogo size="md" variant="compact" showSubtitle={false} />
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 bg-gradient-to-r from-rose-600 to-[#e11d48] text-white font-mono text-[10px] font-black rounded uppercase">
+              <span className="px-2.5 py-0.5 bg-rose-600 text-white font-mono text-[10px] font-black rounded uppercase">
                 ADMIN SECURE
               </span>
-              <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-mono text-emerald-600 flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 Firebase Firestore Live
               </span>
             </div>
-            <h1 className="text-2xl font-black text-white font-mono uppercase tracking-tight mt-1">
+            <h1 className="text-2xl font-black text-slate-900 font-mono uppercase tracking-tight mt-1">
               {t('Kasoto-ს მართვის პანელი', 'Kasoto Admin Manager')}
             </h1>
           </div>
@@ -473,10 +473,10 @@ export const AdminPage: React.FC = () => {
               setStatusMsg(t('სრული სარეზერვო ასლი (JSON) წარმატებით ჩამოიტვირთა!', 'Full backup JSON file downloaded successfully!'));
               setTimeout(() => setStatusMsg(''), 5000);
             }}
-            className="px-3.5 py-2 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 rounded-xl border border-emerald-500/40 text-xs font-mono flex items-center gap-1.5 transition-colors"
+            className="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl border border-emerald-300 text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
             title={t('ყველა ფიგურისა და ფოტოს შენახვა JSON ფაილად', 'Export all products & photos as backup file')}
           >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            <Download className="w-3.5 h-3.5 text-emerald-600" />
             <span>{t('სარეზერვო ასლი (JSON)', 'Export Backup')}</span>
           </button>
 
@@ -505,16 +505,16 @@ export const AdminPage: React.FC = () => {
                 setTimeout(() => setStatusMsg(''), 5000);
               }
             }}
-            className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-rose-400 rounded-xl border border-slate-800 text-xs font-mono flex items-center gap-1.5 transition-colors"
+            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-300 hover:border-slate-800 text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
             title={t('მონაცემების გადატვირთვა საწყის მდგომარეობაში', 'Reset dataset back to factory defaults')}
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
             <span>{t('საწყისი მონაცემები', 'Reset Defaults')}</span>
           </button>
 
           <button
             onClick={handleLock}
-            className="px-3.5 py-2 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 rounded-xl text-xs font-mono flex items-center gap-1.5 transition-colors"
+            className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-300 hover:border-rose-400 rounded-xl text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
             title={t('ადმინ პანელის ჩაკეტვა / გამოსვლა', 'Lock / Log out of Admin')}
           >
             <Lock className="w-3.5 h-3.5" />
@@ -524,20 +524,20 @@ export const AdminPage: React.FC = () => {
       </div>
 
       {statusMsg && (
-        <div className="p-3 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-mono text-xs rounded-xl flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-400" />
+        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs rounded-xl flex items-center gap-2 shadow-2xs">
+          <Check className="w-4 h-4 text-emerald-600" />
           <span>{statusMsg}</span>
         </div>
       )}
 
       {/* Admin Nav Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3 font-mono text-xs">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-300 pb-3 font-mono text-xs">
         <button
           onClick={() => setActiveTab('products')}
-          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors ${
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'products'
-              ? 'bg-[#d946ef] text-slate-950 font-black'
-              : 'text-slate-400 hover:text-white bg-[#11111a] border border-white/5'
+              ? 'bg-slate-900 text-white font-black shadow-sm'
+              : 'text-slate-700 hover:text-slate-900 hover:border-slate-800 bg-white border border-slate-300 shadow-2xs'
           }`}
         >
           <Package className="w-4 h-4" />
@@ -546,10 +546,10 @@ export const AdminPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('new-product')}
-          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors ${
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'new-product'
-              ? 'bg-[#00e5ff] text-slate-950 font-black'
-              : 'text-slate-400 hover:text-white bg-[#11111a] border border-white/5'
+              ? 'bg-cyan-600 text-white font-black shadow-sm'
+              : 'text-slate-700 hover:text-slate-900 hover:border-slate-800 bg-white border border-slate-300 shadow-2xs'
           }`}
         >
           <Plus className="w-4 h-4" />
@@ -558,22 +558,22 @@ export const AdminPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('backup-recovery')}
-          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors ${
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'backup-recovery'
-              ? 'bg-amber-400 text-slate-950 font-black shadow-lg shadow-amber-400/20'
-              : 'text-amber-300 hover:text-white bg-amber-950/20 border border-amber-500/30'
+              ? 'bg-amber-500 text-white font-black shadow-sm'
+              : 'text-amber-800 hover:text-amber-950 hover:border-amber-400 bg-amber-50/60 border border-amber-300 shadow-2xs'
           }`}
         >
-          <Database className="w-4 h-4 text-amber-400" />
+          <Database className="w-4 h-4" />
           <span>{t('სარეზერვო ასლი & აღდგენა', 'Backup & Recovery')}</span>
         </button>
 
         <button
           onClick={() => setActiveTab('articles')}
-          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors ${
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'articles'
-              ? 'bg-purple-600 text-white font-black'
-              : 'text-slate-400 hover:text-white bg-[#11111a] border border-white/5'
+              ? 'bg-purple-600 text-white font-black shadow-sm'
+              : 'text-slate-700 hover:text-slate-900 hover:border-slate-800 bg-white border border-slate-300 shadow-2xs'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -582,10 +582,10 @@ export const AdminPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('new-article')}
-          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors ${
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'new-article'
-              ? 'bg-purple-500 text-white font-black'
-              : 'text-slate-400 hover:text-white bg-[#11111a] border border-white/5'
+              ? 'bg-purple-500 text-white font-black shadow-sm'
+              : 'text-slate-700 hover:text-slate-900 hover:border-slate-800 bg-white border border-slate-300 shadow-2xs'
           }`}
         >
           <Plus className="w-4 h-4" />
@@ -594,10 +594,10 @@ export const AdminPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('messages')}
-          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors relative ${
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-colors cursor-pointer relative ${
             activeTab === 'messages'
-              ? 'bg-gradient-to-r from-brand-crimson to-brand-rose text-white font-black glow-rose'
-              : 'text-slate-400 hover:text-white bg-[#11111a] border border-white/5'
+              ? 'bg-rose-600 text-white font-black shadow-sm'
+              : 'text-slate-700 hover:text-slate-900 hover:border-slate-800 bg-white border border-slate-300 shadow-2xs'
           }`}
         >
           <MessageSquare className="w-4 h-4" />
@@ -612,20 +612,20 @@ export const AdminPage: React.FC = () => {
 
       {/* TAB 1: PRODUCT LIST TABLE WITH EDIT FUNCTION */}
       {activeTab === 'products' && (
-        <div className="bg-[#11111a] border border-white/10 rounded-3xl overflow-hidden">
-          <div className="p-4 bg-slate-950/80 border-b border-white/5 flex items-center justify-between">
-            <h3 className="text-sm font-black font-mono uppercase text-white flex items-center gap-2">
-              <Package className="w-4 h-4 text-[#00e5ff]" />
+        <div className="bg-white border border-slate-300 rounded-3xl overflow-hidden shadow-sm">
+          <div className="p-4 bg-slate-50 border-b border-slate-300 flex items-center justify-between">
+            <h3 className="text-sm font-black font-mono uppercase text-slate-900 flex items-center gap-2">
+              <Package className="w-4 h-4 text-cyan-600" />
               <span>{t('კატალოგის ფიგურები', 'Catalog Figures Collection')}</span>
             </h3>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-slate-500">
               {t('დააჭირეთ "რედაქტირება"-ს ცვლილებებისთვის', 'Click Edit to update details')}
             </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left font-mono text-xs text-slate-300">
-              <thead className="bg-slate-950 border-b border-white/10 text-slate-400 uppercase">
+            <table className="w-full text-left font-mono text-xs text-slate-700">
+              <thead className="bg-slate-50/80 border-b border-slate-300 text-slate-700 uppercase font-bold">
                 <tr>
                   <th className="p-3.5">Figure</th>
                   <th className="p-3.5">Franchise</th>
@@ -637,48 +637,48 @@ export const AdminPage: React.FC = () => {
                   <th className="p-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-slate-200">
                 {products.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-900/60 transition-colors">
+                  <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="p-3.5 flex items-center gap-3">
                       <div className="relative shrink-0">
                         <SafeImage
                           src={p.imageFront}
                           alt=""
                           animeSeries={p.animeSeries}
-                          className="w-12 h-12 object-cover rounded-xl bg-black border border-white/10"
+                          className="w-12 h-12 object-cover rounded-xl bg-slate-100 border border-slate-300"
                         />
                         {p.imageBack && p.imageBack.trim() !== '' && p.imageBack !== p.imageFront && (
                           <SafeImage
                             src={p.imageBack}
                             alt=""
                             animeSeries={p.animeSeries}
-                            className="w-6 h-6 object-cover rounded-lg bg-black border border-cyan-400 absolute -bottom-1 -right-1 shadow-md"
+                            className="w-6 h-6 object-cover rounded-lg bg-slate-100 border border-cyan-400 absolute -bottom-1 -right-1 shadow-md"
                             title="Hover / Second Photo"
                           />
                         )}
                       </div>
                       <div>
-                        <div className="font-bold text-white text-sm flex items-center gap-1.5">
+                        <div className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
                           <span>{lang === 'ka' ? p.titleKa : p.titleEn}</span>
                           {p.imageBack && p.imageBack.trim() !== '' && p.imageBack !== p.imageFront && (
-                            <span className="px-1.5 py-0.2 text-[9px] font-mono bg-cyan-950 text-cyan-400 border border-cyan-500/30 rounded">
+                            <span className="px-1.5 py-0.2 text-[9px] font-mono bg-cyan-50 text-cyan-700 border border-cyan-200 rounded">
                               2 Photos
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-slate-500">{p.id}</div>
+                        <div className="text-[10px] text-slate-400">{p.id}</div>
                       </div>
                     </td>
-                    <td className="p-3.5 uppercase text-[#00e5ff] font-bold">{p.animeSeries}</td>
+                    <td className="p-3.5 uppercase text-cyan-600 font-bold">{p.animeSeries}</td>
                     <td className="p-3.5">{lang === 'ka' ? p.characterKa : p.characterEn}</td>
                     <td className="p-3.5">{p.heightCm} CM</td>
-                    <td className="p-3.5 font-bold text-white text-sm">₾{p.price}</td>
+                    <td className="p-3.5 font-bold text-slate-900 text-sm">₾{p.price}</td>
                     <td className="p-3.5">
                       <button
                         onClick={() => updateProduct({ ...p, inStock: !p.inStock })}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${
-                          p.inStock ? 'bg-emerald-950 text-emerald-400 border border-emerald-600/40' : 'bg-rose-950 text-rose-400 border border-rose-600/40'
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider cursor-pointer ${
+                          p.inStock ? 'bg-emerald-50 text-emerald-700 border border-emerald-300' : 'bg-rose-50 text-rose-600 border border-rose-200'
                         }`}
                       >
                         {p.inStock ? 'IN STOCK' : 'OUT OF STOCK'}
@@ -687,8 +687,8 @@ export const AdminPage: React.FC = () => {
                     <td className="p-3.5">
                       <button
                         onClick={() => updateProduct({ ...p, isLimitedEdition: !p.isLimitedEdition })}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${
-                          p.isLimitedEdition ? 'bg-[#d946ef] text-slate-950' : 'bg-slate-800 text-slate-400'
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider cursor-pointer ${
+                          p.isLimitedEdition ? 'bg-purple-100 text-purple-700 border border-purple-200' : 'bg-slate-100 text-slate-500 border border-slate-200'
                         }`}
                       >
                         {p.isLimitedEdition ? 'LIMITED' : 'REGULAR'}
@@ -697,14 +697,14 @@ export const AdminPage: React.FC = () => {
                     <td className="p-3.5 text-right space-x-1">
                       <button
                         onClick={() => setEditingProduct({ ...p, imageBack: typeof p.imageBack === 'string' ? p.imageBack : '' })}
-                        className="p-2 bg-[#00e5ff]/10 hover:bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/30 rounded-xl transition-colors"
+                        className="p-2 bg-cyan-50 hover:bg-cyan-100 text-cyan-600 border border-cyan-200 rounded-xl transition-colors cursor-pointer"
                         title="Edit Figure"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => deleteProduct(p.id)}
-                        className="p-2 bg-rose-950/40 hover:bg-rose-900/60 text-rose-400 border border-rose-800/40 rounded-xl transition-colors"
+                        className="p-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl transition-colors cursor-pointer"
                         title="Delete Figure"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -720,43 +720,43 @@ export const AdminPage: React.FC = () => {
 
       {/* TAB 2: ADD NEW FIGURE FORM */}
       {activeTab === 'new-product' && (
-        <form onSubmit={handleCreateProduct} className="bg-[#11111a] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
-          <h3 className="text-xl font-black text-white font-mono uppercase italic tracking-tight flex items-center gap-2">
-            <Plus className="w-5 h-5 text-[#00e5ff]" />
+        <form onSubmit={handleCreateProduct} className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <h3 className="text-xl font-black text-slate-900 font-mono uppercase italic tracking-tight flex items-center gap-2">
+            <Plus className="w-5 h-5 text-cyan-600" />
             <span>{t('ახალი ანიმეს ფიგურის დამატების ფორმა', 'Add New Anime Collectible Figure Form')}</span>
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs font-mono">
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('სათაური ქართულად', 'Title Georgian *')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('სათაური ქართულად', 'Title Georgian *')}</label>
               <input
                 type="text"
                 required
                 placeholder="მაგ: სატორუ გოჯო (Hollow Purple)"
                 value={newProd.titleKa}
                 onChange={(e) => setNewProd({ ...newProd, titleKa: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none focus:border-[#00e5ff]"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-slate-900 outline-none focus:border-cyan-500"
               />
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('სათაური ინგლისურად', 'Title English *')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('სათაური ინგლისურად', 'Title English *')}</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Satoru Gojo (Hollow Purple Ver.)"
                 value={newProd.titleEn}
                 onChange={(e) => setNewProd({ ...newProd, titleEn: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none focus:border-[#00e5ff]"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-slate-900 outline-none focus:border-cyan-500"
               />
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('ფრენჩაიზი (Anime Series)', 'Franchise')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('ფრენჩაიზი (Anime Series)', 'Franchise')}</label>
               <select
                 value={newProd.animeSeries}
                 onChange={(e) => setNewProd({ ...newProd, animeSeries: e.target.value as AnimeSeries })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none font-bold text-[#00e5ff] uppercase"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-cyan-600 outline-none font-bold uppercase"
               >
                 {(Object.keys(FRANCHISES) as AnimeSeries[]).map((seriesKey) => (
                   <option key={seriesKey} value={seriesKey}>
@@ -767,51 +767,51 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('პერსონაჟის სახელი (KA / EN)', 'Character Name')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('პერსონაჟის სახელი (KA / EN)', 'Character Name')}</label>
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="text"
                   placeholder="ქართულად"
                   value={newProd.characterKa}
                   onChange={(e) => setNewProd({ ...newProd, characterKa: e.target.value })}
-                  className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white outline-none"
+                  className="bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-3 py-2.5 text-slate-900 outline-none"
                 />
                 <input
                   type="text"
                   placeholder="English"
                   value={newProd.characterEn}
                   onChange={(e) => setNewProd({ ...newProd, characterEn: e.target.value })}
-                  className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white outline-none"
+                  className="bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-3 py-2.5 text-slate-900 outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('სიმაღლე (CM)', 'Height in CM')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('სიმაღლე (CM)', 'Height in CM')}</label>
               <input
                 type="number"
                 value={newProd.heightCm}
                 onChange={(e) => setNewProd({ ...newProd, heightCm: Number(e.target.value) })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-slate-900 outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('ფასი GEL (₾)', 'Price in GEL ₾')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('ფასი GEL (₾)', 'Price in GEL ₾')}</label>
               <input
                 type="number"
                 value={newProd.price}
                 onChange={(e) => setNewProd({ ...newProd, price: Number(e.target.value) })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none font-bold text-[#00e5ff]"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-slate-900 outline-none font-bold text-cyan-600"
               />
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('მასალა', 'Material')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('მასალა', 'Material')}</label>
               <select
                 value={newProd.material}
                 onChange={(e) => setNewProd({ ...newProd, material: e.target.value as any })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-slate-900 outline-none"
               >
                 <option value="PVC/ABS">PVC/ABS</option>
                 <option value="PVC">PVC</option>
@@ -820,11 +820,11 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">{t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}</label>
               <select
                 value={newProd.figureType || 'minifigure'}
                 onChange={(e) => setNewProd({ ...newProd, figureType: e.target.value as FigureType })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white outline-none font-mono"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-slate-900 outline-none font-mono"
               >
                 <option value="minifigure">{t('მინი-ფიგურა / ჩიბი (7-10 სმ)', 'Mini Figure / Chibi (7-10 cm)')}</option>
                 <option value="standard">{t('სტანდარტული / Pop Up Scale (14-16 სმ)', 'Standard / Pop Up Scale (14-16 cm)')}</option>
@@ -848,61 +848,61 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              <label className="flex items-center gap-2.5 text-slate-300 cursor-pointer bg-slate-900/60 p-3 rounded-xl border border-white/5">
+              <label className="flex items-center gap-2.5 text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <input
                   type="checkbox"
                   checked={newProd.isLimitedEdition}
                   onChange={(e) => setNewProd({ ...newProd, isLimitedEdition: e.target.checked })}
-                  className="rounded accent-[#d946ef] w-4 h-4"
+                  className="rounded accent-purple-600 w-4 h-4"
                 />
-                <span>Limited Edition</span>
+                <span className="font-bold">Limited Edition</span>
               </label>
 
-              <label className="flex items-center gap-2.5 text-slate-300 cursor-pointer bg-slate-900/60 p-3 rounded-xl border border-white/5">
+              <label className="flex items-center gap-2.5 text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <input
                   type="checkbox"
                   checked={newProd.isFeatured}
                   onChange={(e) => setNewProd({ ...newProd, isFeatured: e.target.checked })}
-                  className="rounded accent-[#00e5ff] w-4 h-4"
+                  className="rounded accent-cyan-600 w-4 h-4"
                 />
-                <span>Featured on Home</span>
+                <span className="font-bold">Featured on Home</span>
               </label>
 
-              <label className="flex items-center gap-2.5 text-slate-300 cursor-pointer bg-slate-900/60 p-3 rounded-xl border border-white/5">
+              <label className="flex items-center gap-2.5 text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <input
                   type="checkbox"
                   checked={newProd.inStock}
                   onChange={(e) => setNewProd({ ...newProd, inStock: e.target.checked })}
-                  className="rounded accent-emerald-400 w-4 h-4"
+                  className="rounded accent-emerald-600 w-4 h-4"
                 />
-                <span>In Stock</span>
+                <span className="font-bold">In Stock</span>
               </label>
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-slate-300 mb-1 font-bold">{t('აღწერა ქართულად', 'Description Georgian')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('აღწერა ქართულად', 'Description Georgian')}</label>
               <textarea
                 rows={3}
                 value={newProd.descriptionKa}
                 onChange={(e) => setNewProd({ ...newProd, descriptionKa: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-slate-300 mb-1 font-bold">{t('აღწერა ინგლისურად', 'Description English')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('აღწერა ინგლისურად', 'Description English')}</label>
               <textarea
                 rows={3}
                 value={newProd.descriptionEn}
                 onChange={(e) => setNewProd({ ...newProd, descriptionEn: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full py-4 bg-gradient-to-r from-[#d946ef] to-[#00e5ff] text-slate-950 font-black font-mono rounded-xl uppercase tracking-wider text-sm shadow-lg shadow-[#d946ef]/25 hover:opacity-95 transition-opacity"
+            className="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white font-black font-mono rounded-xl uppercase tracking-wider text-sm shadow-md transition-opacity cursor-pointer"
           >
             {t('დამატება კატალოგში', 'Add Figure to Catalog')}
           </button>
@@ -911,30 +911,30 @@ export const AdminPage: React.FC = () => {
 
       {/* TAB 3: ARTICLES MANAGEMENT WITH EDIT FUNCTION */}
       {activeTab === 'articles' && (
-        <div className="bg-[#11111a] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4 font-mono text-xs">
-          <div className="flex items-center justify-between pb-4 border-b border-white/5">
-            <h3 className="text-lg font-black text-white uppercase italic flex items-center gap-2">
-              <FileText className="w-5 h-5 text-purple-400" />
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-4 font-mono text-xs shadow-sm">
+          <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+            <h3 className="text-lg font-black text-slate-900 uppercase italic flex items-center gap-2">
+              <FileText className="w-5 h-5 text-purple-600" />
               <span>{t('ჟურნალის სტატიები', 'Journal Articles')}</span>
             </h3>
-            <span className="text-slate-400 text-xs">{articles.length} {t('სტატია', 'articles')}</span>
+            <span className="text-slate-500 text-xs">{articles.length} {t('სტატია', 'articles')}</span>
           </div>
 
           <div className="space-y-3">
             {articles.map((art) => (
-              <div key={art.id} className="p-4 bg-slate-950 border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-purple-500/30 transition-colors">
+              <div key={art.id} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-purple-300 transition-colors">
                 <div className="flex items-center gap-4">
-                  <img src={art.imageUrl} alt="" className="w-16 h-12 object-cover rounded-xl bg-slate-900 border border-white/10 shrink-0" />
+                  <img src={art.imageUrl} alt="" className="w-16 h-12 object-cover rounded-xl bg-slate-100 border border-slate-200 shrink-0" />
                   <div>
-                    <div className="font-bold text-white text-sm line-clamp-1">{lang === 'ka' ? art.titleKa : art.titleEn}</div>
-                    <div className="text-slate-400 text-xs mt-0.5">{art.categoryEn} • {art.date} • {art.readTime}</div>
+                    <div className="font-bold text-slate-900 text-sm line-clamp-1">{lang === 'ka' ? art.titleKa : art.titleEn}</div>
+                    <div className="text-slate-500 text-xs mt-0.5">{art.categoryEn} • {art.date} • {art.readTime}</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                   <button
                     onClick={() => setEditingArticle(art)}
-                    className="px-3 py-1.5 bg-purple-950/50 hover:bg-purple-900/60 text-purple-300 border border-purple-500/40 rounded-xl flex items-center gap-1.5 transition-colors text-xs font-bold"
+                    className="px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-xl flex items-center gap-1.5 transition-colors text-xs font-bold cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>{t('რედაქტირება', 'Edit')}</span>
@@ -942,7 +942,7 @@ export const AdminPage: React.FC = () => {
 
                   <button
                     onClick={() => deleteArticle(art.id)}
-                    className="p-1.5 text-rose-400 hover:bg-rose-950/40 rounded-xl border border-rose-800/40 transition-colors"
+                    className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-xl border border-rose-200 transition-colors cursor-pointer"
                     title="Delete Article"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -956,51 +956,51 @@ export const AdminPage: React.FC = () => {
 
       {/* TAB 4: PUBLISH ARTICLE FORM */}
       {activeTab === 'new-article' && (
-        <form onSubmit={handleCreateArticle} className="bg-[#11111a] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 font-mono text-xs">
-          <h3 className="text-lg font-black text-white uppercase italic flex items-center gap-2">
-            <Plus className="w-5 h-5 text-purple-400" />
+        <form onSubmit={handleCreateArticle} className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-5 font-mono text-xs shadow-sm">
+          <h3 className="text-lg font-black text-slate-900 uppercase italic flex items-center gap-2">
+            <Plus className="w-5 h-5 text-purple-600" />
             <span>{t('ახალი სტატიის გამოქვეყნება', 'Publish New Article')}</span>
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">სათაური ქართულად *</label>
+              <label className="block text-slate-700 mb-1 font-bold">სათაური ქართულად *</label>
               <input
                 type="text"
                 required
                 placeholder="სათაური ქართულად"
                 value={newArt.titleKa}
                 onChange={(e) => setNewArt({ ...newArt, titleKa: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none focus:border-purple-500"
               />
             </div>
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">Title in English *</label>
+              <label className="block text-slate-700 mb-1 font-bold">Title in English *</label>
               <input
                 type="text"
                 required
                 placeholder="Title in English"
                 value={newArt.titleEn}
                 onChange={(e) => setNewArt({ ...newArt, titleEn: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none focus:border-purple-500"
               />
             </div>
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">კატეგორია (KA)</label>
+              <label className="block text-slate-700 mb-1 font-bold">კატეგორია (KA)</label>
               <input
                 type="text"
                 value={newArt.categoryKa}
                 onChange={(e) => setNewArt({ ...newArt, categoryKa: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
               />
             </div>
             <div>
-              <label className="block text-slate-300 mb-1 font-bold">Category (EN)</label>
+              <label className="block text-slate-700 mb-1 font-bold">Category (EN)</label>
               <input
                 type="text"
                 value={newArt.categoryEn}
                 onChange={(e) => setNewArt({ ...newArt, categoryEn: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
               />
             </div>
             <div className="md:col-span-2">
@@ -1013,41 +1013,41 @@ export const AdminPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-slate-300 mb-1 font-bold">მოკლე ანოტაცია (KA)</label>
+            <label className="block text-slate-700 mb-1 font-bold">მოკლე ანოტაცია (KA)</label>
             <textarea
               rows={2}
               placeholder="მოკლე აღწერა..."
               value={newArt.excerptKa}
               onChange={(e) => setNewArt({ ...newArt, excerptKa: e.target.value })}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+              className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-slate-300 mb-1 font-bold">Short Excerpt (EN)</label>
+            <label className="block text-slate-700 mb-1 font-bold">Short Excerpt (EN)</label>
             <textarea
               rows={2}
               placeholder="Short excerpt..."
               value={newArt.excerptEn}
               onChange={(e) => setNewArt({ ...newArt, excerptEn: e.target.value })}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+              className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-slate-300 mb-1 font-bold">სრული ტექსტი (KA)</label>
+            <label className="block text-slate-700 mb-1 font-bold">სრული ტექსტი (KA)</label>
             <textarea
               rows={5}
               placeholder="სტატიის სრული ტექსტი..."
               value={newArt.contentKa}
               onChange={(e) => setNewArt({ ...newArt, contentKa: e.target.value })}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+              className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-black font-mono rounded-xl uppercase tracking-wider text-sm shadow-lg shadow-purple-600/30"
+            className="w-full py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-black font-mono rounded-xl uppercase tracking-wider text-sm shadow-md cursor-pointer"
           >
             {t('გამოქვეყნება', 'Publish Article')}
           </button>
@@ -1056,17 +1056,17 @@ export const AdminPage: React.FC = () => {
 
       {/* TAB 5: MESSAGES / INQUIRIES FROM ABOUT US FORM */}
       {activeTab === 'messages' && (
-        <div className="bg-[#11111a] border border-white/10 rounded-3xl overflow-hidden space-y-4">
-          <div className="p-4 sm:p-5 bg-slate-950/80 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden space-y-4 shadow-sm">
+          <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-sm font-black font-mono uppercase text-white flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-brand-rose" />
+              <h3 className="text-sm font-black font-mono uppercase text-slate-900 flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-rose-600" />
                 <span>{t('ადმინისტრაციასთან შემოსული შეტყობინებები', 'Direct Messages to Administration')}</span>
-                <span className="px-2 py-0.5 rounded-full bg-brand-crimson/20 text-brand-rose border border-brand-crimson/30 text-xs font-bold font-mono">
+                <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold font-mono">
                   {messages.length}
                 </span>
               </h3>
-              <p className="text-xs text-slate-400 font-sans mt-0.5">
+              <p className="text-xs text-slate-500 font-sans mt-0.5">
                 {t(
                   'About Us გვერდის ფორმიდან გაგზავნილი შეტყობინებები და სასურველი ფიგურების მოთხოვნები.',
                   'Inquiries and figure requests submitted by customers via About Us form.'
@@ -1078,10 +1078,10 @@ export const AdminPage: React.FC = () => {
           <div className="p-4 sm:p-6">
             {messages.length === 0 ? (
               <div className="py-16 text-center space-y-3">
-                <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 text-slate-500 mx-auto flex items-center justify-center">
+                <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-400 mx-auto flex items-center justify-center">
                   <MessageSquare className="w-7 h-7" />
                 </div>
-                <h4 className="text-sm font-bold text-slate-300 font-mono">
+                <h4 className="text-sm font-bold text-slate-700 font-mono">
                   {t('შეტყობინებები ჯერ არ არის', 'No messages yet')}
                 </h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto font-sans">
@@ -1100,31 +1100,31 @@ export const AdminPage: React.FC = () => {
                       key={msg.id}
                       className={`p-5 rounded-2xl border transition-all ${
                         isUnread
-                          ? 'bg-cyber-card border-brand-crimson/40 shadow-lg shadow-rose-950/20'
-                          : 'bg-[#0f0c14] border-white/5 opacity-90'
+                          ? 'bg-rose-50/50 border-rose-200 shadow-xs'
+                          : 'bg-slate-50/80 border-slate-200 opacity-90'
                       }`}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/5">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
                         <div className="flex items-center gap-3">
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                               isUnread
-                                ? 'bg-brand-crimson/20 text-brand-rose border border-brand-crimson/40 glow-rose'
-                                : 'bg-slate-800 text-slate-400'
+                                ? 'bg-rose-100 text-rose-600 border border-rose-200'
+                                : 'bg-slate-200 text-slate-600'
                             }`}
                           >
                             <User className="w-4 h-4" />
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-white text-sm font-sans">{msg.name}</span>
+                              <span className="font-bold text-slate-900 text-sm font-sans">{msg.name}</span>
                               {isUnread && (
-                                <span className="px-2 py-0.5 rounded-full bg-brand-crimson/20 text-brand-rose border border-brand-crimson/40 text-[10px] font-mono font-bold uppercase">
+                                <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-mono font-bold uppercase">
                                   {t('ახალი', 'NEW')}
                                 </span>
                               )}
                             </div>
-                            <div className="flex items-center gap-2 text-xs text-brand-rose font-mono mt-0.5">
+                            <div className="flex items-center gap-2 text-xs text-rose-600 font-mono mt-0.5">
                               <Instagram className="w-3.5 h-3.5" />
                               <span>{msg.contact}</span>
                             </div>
@@ -1139,10 +1139,10 @@ export const AdminPage: React.FC = () => {
 
                       {/* Message Content */}
                       <div className="py-3">
-                        <div className="text-[11px] font-mono font-bold text-slate-400 uppercase mb-1">
+                        <div className="text-[11px] font-mono font-bold text-slate-500 uppercase mb-1">
                           {t('შეტყობინება / მოთხოვნილი ფიგურა:', 'Inquiry / Desired Figure:')}
                         </div>
-                        <p className="bg-cyber-darker border border-white/10 rounded-xl p-3.5 text-sm text-slate-200 font-sans whitespace-pre-wrap leading-relaxed">
+                        <p className="bg-white border border-slate-200 rounded-xl p-3.5 text-sm text-slate-800 font-sans whitespace-pre-wrap leading-relaxed">
                           {msg.message}
                         </p>
                       </div>
@@ -1153,10 +1153,10 @@ export const AdminPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleMessageStatus(msg.id, msg.status)}
-                            className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                            className={`px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
                               isUnread
-                                ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-white/10'
-                                : 'bg-brand-crimson/20 text-brand-rose border-brand-crimson/40 hover:bg-brand-crimson/30'
+                                ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
+                                : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
                             }`}
                           >
                             {isUnread ? t('წაკითხულად მონიშვნა', 'Mark as Read') : t('წაუკითხავად მონიშვნა', 'Mark as Unread')}
@@ -1166,7 +1166,7 @@ export const AdminPage: React.FC = () => {
                             href="https://instagram.com/kasoto.shop/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white border border-rose-500/30 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white border border-rose-500/30 transition-colors shadow-2xs"
                           >
                             <Instagram className="w-3.5 h-3.5" />
                             <span>{t('Instagram DM', 'Instagram DM')}</span>
@@ -1177,7 +1177,7 @@ export const AdminPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleDeleteMessage(msg.id)}
-                          className="px-3 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/40 transition-colors flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors flex items-center gap-1.5 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>{t('წაშლა', 'Delete')}</span>
@@ -1196,17 +1196,17 @@ export const AdminPage: React.FC = () => {
       {activeTab === 'backup-recovery' && (
         <div className="space-y-6">
           {/* Header & Architecture Card */}
-          <div className="bg-[#11111a] border border-amber-500/30 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6 shadow-[0_0_40px_rgba(245,158,11,0.08)]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div className="bg-white border border-amber-200 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-amber-500/20 text-amber-400 rounded-2xl border border-amber-500/40">
+                <div className="p-3 bg-amber-50 text-amber-600 rounded-2xl border border-amber-200">
                   <Database className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-black font-mono uppercase text-white tracking-wide">
+                  <h3 className="text-base sm:text-lg font-black font-mono uppercase text-slate-900 tracking-wide">
                     {t('სარეზერვო ასლი & მონაცემთა აღდგენა', 'Backup & Data Recovery Center')}
                   </h3>
-                  <p className="text-slate-400 text-xs font-sans mt-0.5">
+                  <p className="text-slate-500 text-xs font-sans mt-0.5">
                     {t(
                       'გაიგეთ სად ინახება ფაილები, აღადგინეთ დაკარგული ფოტოები და შეინახეთ კატალოგის ასლი.',
                       'Learn where files are stored, scan your device for overwritten photos, and manage backups.'
@@ -1221,7 +1221,7 @@ export const AdminPage: React.FC = () => {
                   setStatusMsg(t('სარეზერვო ასლი წარმატებით ჩამოიტვირთა!', 'Backup file downloaded!'));
                   setTimeout(() => setStatusMsg(''), 5000);
                 }}
-                className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase flex items-center gap-2 shadow-lg shadow-amber-400/20 transition-all cursor-pointer"
+                className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-white font-black rounded-xl text-xs uppercase flex items-center gap-2 shadow-md transition-all cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>{t('სრული ასლის ჩამოტვირთვა (JSON)', 'Download Full Backup')}</span>
@@ -1230,12 +1230,12 @@ export const AdminPage: React.FC = () => {
 
             {/* Educational / Explanatory Blocks */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-slate-950/80 border border-white/5 rounded-2xl p-4 space-y-2">
-                <div className="flex items-center gap-2 text-amber-400 font-bold">
-                  <HardDrive className="w-4 h-4 text-[#00e5ff]" />
+              <div className="bg-amber-50/50 border border-amber-200/60 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-amber-700 font-bold">
+                  <HardDrive className="w-4 h-4 text-cyan-600" />
                   <span>{t('1. სად ინახება ფაილები?', '1. Where files are stored?')}</span>
                 </div>
-                <p className="text-slate-300 font-sans text-xs leading-relaxed">
+                <p className="text-slate-700 font-sans text-xs leading-relaxed">
                   {t(
                     'როდესაც Drag & Drop-ით აგდებთ ფოტოს, ის გარდაიქმნება ოპტიმიზებულ WebP ფორმატში და ინახება Google Cloud Firestore-ის ცენტრალურ ბაზაში (products კოლექციაში). ამიტომ მონაცემები ხელმისაწვდომია ნებისმიერი მოწყობილობიდან.',
                     'When you drag & drop photos, they are optimized into WebP format and saved directly to the central Google Cloud Firestore database (products collection), making them accessible from any device.'
@@ -1243,12 +1243,12 @@ export const AdminPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-slate-950/80 border border-white/5 rounded-2xl p-4 space-y-2">
-                <div className="flex items-center gap-2 text-rose-400 font-bold">
-                  <AlertCircle className="w-4 h-4 text-rose-400" />
+              <div className="bg-rose-50/50 border border-rose-200/60 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-rose-700 font-bold">
+                  <AlertCircle className="w-4 h-4 text-rose-600" />
                   <span>{t('2. რატომ მოხდა გადაწერა?', '2. Why did overwrites happen?')}</span>
                 </div>
-                <p className="text-slate-300 font-sans text-xs leading-relaxed">
+                <p className="text-slate-700 font-sans text-xs leading-relaxed">
                   {t(
                     'თუ ერთ მოწყობილობაზე ატვირთეთ ფოტო, ხოლო მეორე მოწყობილობაზე საიტი ადრე იყო გახსნილი და იქიდან დააჭირეთ რედაქტირებას, მეორე მოწყობილობის ძველმა მონაცემებმა გადააწერა ღრუბელი. ასევე "საწყისი მონაცემები"-ს დაჭერისას.',
                     'If you uploaded photos on Device A, but Device B had the page open from before and saved an edit, Device B sent older data to the cloud. Also, clicking Reset Factory Data resets the database.'
@@ -1256,12 +1256,12 @@ export const AdminPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-slate-950/80 border border-white/5 rounded-2xl p-4 space-y-2">
-                <div className="flex items-center gap-2 text-emerald-400 font-bold">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="bg-emerald-50/50 border border-emerald-200/60 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-emerald-700 font-bold">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <span>{t('3. როგორ დავიცვათ?', '3. Protection active')}</span>
                 </div>
-                <p className="text-slate-300 font-sans text-xs leading-relaxed">
+                <p className="text-slate-700 font-sans text-xs leading-relaxed">
                   {t(
                     'დამატებულია დაცვა: ატვირთული ფოტოები აღარასდროს გადაიწერება ავტომატური სინქრონიზაციით. რეგულარულად ჩამოტვირთეთ სარეზერვო JSON ასლი, ხოლო დაკარგვის შემთხვევაში გამოიყენეთ ქვემოთ მოცემული სკანერი!',
                     'Protection active: custom uploaded photos will never be overwritten by automatic fallbacks. Regularly download a JSON backup, and use the device scanner below to recover any lost images.'
@@ -1272,16 +1272,16 @@ export const AdminPage: React.FC = () => {
           </div>
 
           {/* TOOL 1: DEVICE SCANNER & LOST FILE RECOVERY */}
-          <div className="bg-[#11111a] border border-cyan-500/30 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          <div className="bg-white border border-cyan-200 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
               <div>
-                <div className="flex items-center gap-2 text-[#00e5ff] font-bold">
+                <div className="flex items-center gap-2 text-cyan-700 font-bold">
                   <Search className="w-5 h-5" />
                   <h4 className="text-sm font-black uppercase tracking-wide">
                     {t('დაკარგული ფოტოების ძიება ამ მოწყობილობაზე', 'Scan This Device for Lost Uploaded Photos')}
                   </h4>
                 </div>
-                <p className="text-slate-400 text-xs font-sans mt-1">
+                <p className="text-slate-500 text-xs font-sans mt-1">
                   {t(
                     'თუ ფაილები ატვირთეთ სწორედ ამ ტელეფონიდან ან კომპიუტერიდან, ბრაუზერის მეხსიერებაში (IndexedDB / LocalStorage) ისინი შესაძლოა ისევ ინახება!',
                     'If you dragged/uploaded photos using this specific phone or computer, browser storage (IndexedDB/LocalStorage) likely still contains them!'
@@ -1292,7 +1292,7 @@ export const AdminPage: React.FC = () => {
               <button
                 onClick={handleScanDevice}
                 disabled={isScanningDevice}
-                className="px-5 py-2.5 bg-gradient-to-r from-[#00e5ff] to-cyan-500 hover:from-cyan-400 hover:to-cyan-500 text-slate-950 font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                className="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-black rounded-xl uppercase flex items-center gap-2 shadow-md transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
               >
                 <RefreshCw className={`w-4 h-4 ${isScanningDevice ? 'animate-spin' : ''}`} />
                 <span>{isScanningDevice ? t('მიმდინარეობს სკანირება...', 'Scanning Device...') : t('ამ მოწყობილობის სკანირება', 'Scan This Device')}</span>
@@ -1301,15 +1301,15 @@ export const AdminPage: React.FC = () => {
 
             {recoveredScanResults && (
               <div className="space-y-4 pt-2">
-                <div className="p-4 bg-cyan-950/40 border border-cyan-500/40 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 bg-cyan-50 border border-cyan-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="text-cyan-300 font-bold text-sm">
+                    <div className="text-cyan-800 font-bold text-sm">
                       {t(
                         `ამ მოწყობილობაზე ნაპოვნია ${recoveredScanResults.recoveredProducts.length} ფიგურა და ფოტო!`,
                         `Found ${recoveredScanResults.recoveredProducts.length} products & photos in this device's storage!`
                       )}
                     </div>
-                    <div className="text-slate-400 text-xs mt-0.5">
+                    <div className="text-slate-500 text-xs mt-0.5">
                       {t('წყაროები: ', 'Sources: ')} {recoveredScanResults.sourcesFound.join(', ')}
                     </div>
                   </div>
@@ -1318,7 +1318,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       onClick={handleSyncRecoveredToCloud}
                       disabled={isSyncingRecovered}
-                      className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                      className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl uppercase flex items-center gap-2 shadow-md transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                     >
                       <UploadCloud className={`w-4 h-4 ${isSyncingRecovered ? 'animate-bounce' : ''}`} />
                       <span>
@@ -1335,9 +1335,9 @@ export const AdminPage: React.FC = () => {
                   {recoveredScanResults.recoveredProducts.map((p) => (
                     <div
                       key={p.id}
-                      className="bg-slate-950 border border-white/10 rounded-2xl p-3 flex items-center gap-3"
+                      className="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center gap-3"
                     >
-                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-900 flex-shrink-0 border border-white/10 relative">
+                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0 border border-slate-200 relative">
                         {p.imageFront ? (
                           <img
                             src={p.imageFront}
@@ -1345,24 +1345,24 @@ export const AdminPage: React.FC = () => {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-slate-600">
+                          <div className="w-full h-full flex items-center justify-center text-slate-400">
                             <Package className="w-6 h-6" />
                           </div>
                         )}
                         {p.imageFront?.startsWith('data:image/') && (
-                          <span className="absolute bottom-0 inset-x-0 bg-emerald-500 text-slate-950 text-[8px] font-black text-center leading-tight">
+                          <span className="absolute bottom-0 inset-x-0 bg-emerald-600 text-white text-[8px] font-black text-center leading-tight">
                             CUSTOM
                           </span>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold text-white text-xs truncate">
+                        <div className="font-bold text-slate-900 text-xs truncate">
                           {p.characterKa || p.titleKa || p.id}
                         </div>
-                        <div className="text-[10px] text-slate-400 truncate">
+                        <div className="text-[10px] text-slate-500 truncate">
                           {p.animeSeries} • {p.price} ₾
                         </div>
-                        <div className="text-[9px] text-[#00e5ff] font-mono mt-0.5">
+                        <div className="text-[9px] text-cyan-600 font-mono mt-0.5">
                           {p.imageFront?.startsWith('data:image/') ? 'Custom Photo' : 'Default Asset'}
                         </div>
                       </div>
@@ -1374,15 +1374,15 @@ export const AdminPage: React.FC = () => {
           </div>
 
           {/* TOOL 2: IMPORT / RESTORE BACKUP */}
-          <div className="bg-[#11111a] border border-white/10 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6">
-            <div className="pb-4 border-b border-white/10">
-              <div className="flex items-center gap-2 text-amber-400 font-bold">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 font-mono text-xs space-y-6 shadow-sm">
+            <div className="pb-4 border-b border-slate-200">
+              <div className="flex items-center gap-2 text-amber-600 font-bold">
                 <FileUp className="w-5 h-5" />
                 <h4 className="text-sm font-black uppercase tracking-wide">
                   {t('სარეზერვო ასლის იმპორტი / აღდგენა (Restore Backup File)', 'Restore Backup from JSON File')}
                 </h4>
               </div>
-              <p className="text-slate-400 text-xs font-sans mt-1">
+              <p className="text-slate-500 text-xs font-sans mt-1">
                 {t(
                   'თუ ადრე ჩამოტვირთული გაქვთ სარეზერვო JSON ასლი, ატვირთეთ ის აქ და მთელი კატალოგი ყველა ფოტოთი აღდგება.',
                   'If you downloaded a JSON backup earlier, upload it here to restore all figures and photos to the cloud.'
@@ -1392,9 +1392,9 @@ export const AdminPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div className="space-y-3">
-                <label className="block border-2 border-dashed border-white/20 hover:border-amber-400/60 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-950/50">
-                  <FileUp className="w-8 h-8 text-amber-400 mx-auto mb-2" />
-                  <span className="font-bold text-slate-200 block text-xs">
+                <label className="block border-2 border-dashed border-slate-300 hover:border-amber-500 rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-50/50">
+                  <FileUp className="w-8 h-8 text-amber-500 mx-auto mb-2" />
+                  <span className="font-bold text-slate-800 block text-xs">
                     {backupFileSelected
                       ? backupFileSelected.name
                       : t('დააჭირეთ ან ჩააგდეთ სარეზერვო .json ფაილი', 'Click or drop backup .json file here')}
@@ -1413,14 +1413,14 @@ export const AdminPage: React.FC = () => {
 
               <div className="space-y-4">
                 {parsedBackupCount !== null ? (
-                  <div className="p-4 bg-amber-950/40 border border-amber-500/40 rounded-2xl space-y-3">
-                    <div className="text-amber-300 font-bold">
+                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl space-y-3">
+                    <div className="text-amber-800 font-bold">
                       {t(
                         `ფაილში აღმოჩენილია ${parsedBackupCount} ფიგურა და ფოტო.`,
                         `Backup file verified: contains ${parsedBackupCount} figures.`
                       )}
                     </div>
-                    <p className="text-slate-300 font-sans text-xs">
+                    <p className="text-slate-700 font-sans text-xs">
                       {t(
                         'დააჭირეთ ქვემოთ მოცემულ ღილაკს, რათა მონაცემები აღდგეს და აიტვირთოს Google Cloud Firestore-ში.',
                         'Click below to restore this data and push it live to Google Cloud Firestore.'
@@ -1429,7 +1429,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       onClick={handleApplyRestoreBackup}
                       disabled={isRestoringBackup}
-                      className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black rounded-xl uppercase flex items-center justify-center gap-2 shadow-lg shadow-amber-400/20 transition-all disabled:opacity-50 cursor-pointer"
+                      className="w-full py-3 bg-amber-500 hover:bg-amber-400 text-white font-black rounded-xl uppercase flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50 cursor-pointer"
                     >
                       <UploadCloud className={`w-4 h-4 ${isRestoringBackup ? 'animate-bounce' : ''}`} />
                       <span>
@@ -1440,7 +1440,7 @@ export const AdminPage: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  <div className="p-4 bg-slate-950 border border-white/5 rounded-2xl text-slate-400 text-xs font-sans leading-relaxed">
+                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-600 text-xs font-sans leading-relaxed">
                     💡{' '}
                     {t(
                       'რჩევა: სარეზერვო JSON ფაილის ჩამოტვირთვა შეგიძლიათ ზედა მარჯვენა ღილაკიდან ("სარეზერვო ასლი (JSON)") ნებისმიერ დროს, როცა ახალ ფოტოებს ატვირთავთ.',
@@ -1461,30 +1461,30 @@ export const AdminPage: React.FC = () => {
             onClick={(e) => {
               if (e.target === e.currentTarget) setEditingProduct(null);
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#11111a] border border-[#00e5ff]/50 rounded-3xl p-6 sm:p-8 max-w-3xl w-full my-8 text-xs font-mono max-h-[90vh] overflow-y-auto shadow-[0_0_50px_rgba(0,229,255,0.2)]"
+              className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 max-w-3xl w-full my-8 text-xs font-mono max-h-[90vh] overflow-y-auto shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-[#00e5ff]/20 text-[#00e5ff] rounded-xl border border-[#00e5ff]/40">
+                  <div className="p-2 bg-cyan-50 text-cyan-700 rounded-xl border border-cyan-200">
                     <Edit3 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-white uppercase italic">
+                    <h3 className="text-lg font-black text-slate-900 uppercase italic">
                       {t('ფიგურის რედაქტირება', 'Edit Figure Details')}
                     </h3>
-                    <p className="text-[10px] text-slate-400">ID: {editingProduct.id}</p>
+                    <p className="text-[10px] text-slate-500 font-mono">ID: {editingProduct.id}</p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setEditingProduct(null)}
-                  className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors"
+                  className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1493,33 +1493,33 @@ export const AdminPage: React.FC = () => {
               <form onSubmit={handleSaveProductEdit} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Title (Georgian)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Title (Georgian)</label>
                     <input
                       type="text"
                       required
                       value={editingProduct.titleKa}
                       onChange={(e) => setEditingProduct({ ...editingProduct, titleKa: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none focus:border-[#00e5ff]"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none focus:border-cyan-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Title (English)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Title (English)</label>
                     <input
                       type="text"
                       required
                       value={editingProduct.titleEn}
                       onChange={(e) => setEditingProduct({ ...editingProduct, titleEn: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none focus:border-[#00e5ff]"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none focus:border-cyan-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">{t('ფრენჩაიზი (Anime Series)', 'Franchise')}</label>
+                    <label className="block text-slate-700 mb-1 font-bold">{t('ფრენჩაიზი (Anime Series)', 'Franchise')}</label>
                     <select
                       value={editingProduct.animeSeries}
                       onChange={(e) => setEditingProduct({ ...editingProduct, animeSeries: e.target.value as AnimeSeries })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-[#00e5ff] font-bold outline-none uppercase"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-cyan-700 font-bold outline-none uppercase"
                     >
                       {(Object.keys(FRANCHISES) as AnimeSeries[]).map((seriesKey) => (
                         <option key={seriesKey} value={seriesKey}>
@@ -1530,49 +1530,49 @@ export const AdminPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Character Name (KA / EN)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Character Name (KA / EN)</label>
                     <div className="grid grid-cols-2 gap-2">
                       <input
                         type="text"
                         value={editingProduct.characterKa}
                         onChange={(e) => setEditingProduct({ ...editingProduct, characterKa: e.target.value })}
-                        className="bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                        className="bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                       />
                       <input
                         type="text"
                         value={editingProduct.characterEn}
                         onChange={(e) => setEditingProduct({ ...editingProduct, characterEn: e.target.value })}
-                        className="bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                        className="bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Height (CM)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Height (CM)</label>
                     <input
                       type="number"
                       value={editingProduct.heightCm}
                       onChange={(e) => setEditingProduct({ ...editingProduct, heightCm: Number(e.target.value) })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Price in GEL (₾)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Price in GEL (₾)</label>
                     <input
                       type="number"
                       value={editingProduct.price}
                       onChange={(e) => setEditingProduct({ ...editingProduct, price: Number(e.target.value) })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-[#00e5ff] font-bold outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-cyan-700 font-bold outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Material</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Material</label>
                     <select
                       value={editingProduct.material}
                       onChange={(e) => setEditingProduct({ ...editingProduct, material: e.target.value as any })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                     >
                       <option value="PVC/ABS">PVC/ABS</option>
                       <option value="PVC">PVC</option>
@@ -1581,11 +1581,11 @@ export const AdminPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">{t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}</label>
+                    <label className="block text-slate-700 mb-1 font-bold">{t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}</label>
                     <select
                       value={editingProduct.figureType || 'minifigure'}
                       onChange={(e) => setEditingProduct({ ...editingProduct, figureType: e.target.value as FigureType })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none font-mono"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none font-mono"
                     >
                       <option value="minifigure">{t('მინი-ფიგურა / ჩიბი (7-10 სმ)', 'Mini Figure / Chibi (7-10 cm)')}</option>
                       <option value="standard">{t('სტანდარტული / Pop Up Scale (14-16 სმ)', 'Standard / Pop Up Scale (14-16 cm)')}</option>
@@ -1609,66 +1609,66 @@ export const AdminPage: React.FC = () => {
                   </div>
 
                   <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    <label className="flex items-center gap-2 text-slate-300 cursor-pointer bg-slate-900 p-3 rounded-xl border border-slate-800">
+                    <label className="flex items-center gap-2 text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
                       <input
                         type="checkbox"
                         checked={editingProduct.inStock}
                         onChange={(e) => setEditingProduct({ ...editingProduct, inStock: e.target.checked })}
-                        className="rounded accent-emerald-400 w-4 h-4"
+                        className="rounded accent-emerald-600 w-4 h-4"
                       />
                       <span>In Stock</span>
                     </label>
 
-                    <label className="flex items-center gap-2 text-slate-300 cursor-pointer bg-slate-900 p-3 rounded-xl border border-slate-800">
+                    <label className="flex items-center gap-2 text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
                       <input
                         type="checkbox"
                         checked={editingProduct.isLimitedEdition}
                         onChange={(e) => setEditingProduct({ ...editingProduct, isLimitedEdition: e.target.checked })}
-                        className="rounded accent-[#d946ef] w-4 h-4"
+                        className="rounded accent-purple-600 w-4 h-4"
                       />
                       <span>Limited Edition</span>
                     </label>
 
-                    <label className="flex items-center gap-2 text-slate-300 cursor-pointer bg-slate-900 p-3 rounded-xl border border-slate-800">
+                    <label className="flex items-center gap-2 text-slate-700 cursor-pointer bg-slate-50 p-3 rounded-xl border border-slate-200">
                       <input
                         type="checkbox"
                         checked={editingProduct.isFeatured}
                         onChange={(e) => setEditingProduct({ ...editingProduct, isFeatured: e.target.checked })}
-                        className="rounded accent-[#00e5ff] w-4 h-4"
+                        className="rounded accent-cyan-600 w-4 h-4"
                       />
                       <span>Featured Home</span>
                     </label>
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-slate-300 mb-1 font-bold">Description (Georgian)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Description (Georgian)</label>
                     <textarea
                       rows={3}
                       value={editingProduct.descriptionKa}
                       onChange={(e) => setEditingProduct({ ...editingProduct, descriptionKa: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
                     />
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-slate-300 mb-1 font-bold">Description (English)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Description (English)</label>
                     <textarea
                       rows={3}
                       value={editingProduct.descriptionEn}
                       onChange={(e) => setEditingProduct({ ...editingProduct, descriptionEn: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
                     />
                   </div>
                 </div>
 
                 {saveProductError && (
-                  <div className="p-3 bg-rose-950/80 border border-rose-500/50 rounded-xl text-rose-300 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+                  <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
                     <span>{saveProductError}</span>
                   </div>
                 )}
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
                   <button
                     type="button"
                     disabled={isSavingProduct}
@@ -1676,14 +1676,14 @@ export const AdminPage: React.FC = () => {
                       setSaveProductError(null);
                       setEditingProduct(null);
                     }}
-                    className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl border border-slate-700 font-bold disabled:opacity-50"
+                    className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-300 font-bold disabled:opacity-50 cursor-pointer"
                   >
                     {t('გაუქმება', 'Cancel')}
                   </button>
                   <button
                     type="submit"
                     disabled={isSavingProduct}
-                    className="px-6 py-2.5 bg-[#00e5ff] hover:bg-cyan-300 text-slate-950 font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-[#00e5ff]/20 disabled:opacity-60 cursor-pointer"
+                    className="px-6 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-black rounded-xl uppercase flex items-center gap-2 shadow-md disabled:opacity-60 cursor-pointer"
                   >
                     {isSavingProduct ? (
                       <>
@@ -1711,30 +1711,30 @@ export const AdminPage: React.FC = () => {
             onClick={(e) => {
               if (e.target === e.currentTarget) setEditingArticle(null);
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#11111a] border border-purple-500/50 rounded-3xl p-6 sm:p-8 max-w-3xl w-full my-8 text-xs font-mono max-h-[90vh] overflow-y-auto shadow-[0_0_50px_rgba(217,70,239,0.25)]"
+              className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 max-w-3xl w-full my-8 text-xs font-mono max-h-[90vh] overflow-y-auto shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-purple-500/20 text-purple-400 rounded-xl border border-purple-500/40">
+                  <div className="p-2 bg-purple-50 text-purple-700 rounded-xl border border-purple-200">
                     <Edit3 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-white uppercase italic">
+                    <h3 className="text-lg font-black text-slate-900 uppercase italic">
                       {t('სტატიის რედაქტირება', 'Edit Article')}
                     </h3>
-                    <p className="text-[10px] text-slate-400">ID: {editingArticle.id}</p>
+                    <p className="text-[10px] text-slate-500">ID: {editingArticle.id}</p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setEditingArticle(null)}
-                  className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors"
+                  className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1743,64 +1743,64 @@ export const AdminPage: React.FC = () => {
               <form onSubmit={handleSaveArticleEdit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Title (Georgian)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Title (Georgian)</label>
                     <input
                       type="text"
                       required
                       value={editingArticle.titleKa}
                       onChange={(e) => setEditingArticle({ ...editingArticle, titleKa: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none focus:border-purple-500"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none focus:border-purple-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Title (English)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Title (English)</label>
                     <input
                       type="text"
                       required
                       value={editingArticle.titleEn}
                       onChange={(e) => setEditingArticle({ ...editingArticle, titleEn: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none focus:border-purple-500"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none focus:border-purple-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Category (Georgian)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Category (Georgian)</label>
                     <input
                       type="text"
                       value={editingArticle.categoryKa}
                       onChange={(e) => setEditingArticle({ ...editingArticle, categoryKa: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Category (English)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Category (English)</label>
                     <input
                       type="text"
                       value={editingArticle.categoryEn}
                       onChange={(e) => setEditingArticle({ ...editingArticle, categoryEn: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Author</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Author</label>
                     <input
                       type="text"
                       value={editingArticle.author}
                       onChange={(e) => setEditingArticle({ ...editingArticle, author: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 mb-1 font-bold">Read Time</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Read Time</label>
                     <input
                       type="text"
                       value={editingArticle.readTime}
                       onChange={(e) => setEditingArticle({ ...editingArticle, readTime: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white outline-none"
+                      className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-slate-900 outline-none"
                     />
                   </div>
 
@@ -1814,56 +1814,56 @@ export const AdminPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 mb-1 font-bold">Excerpt (Georgian)</label>
+                  <label className="block text-slate-700 mb-1 font-bold">Excerpt (Georgian)</label>
                   <textarea
                     rows={2}
                     value={editingArticle.excerptKa}
                     onChange={(e) => setEditingArticle({ ...editingArticle, excerptKa: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                    className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 mb-1 font-bold">Excerpt (English)</label>
+                  <label className="block text-slate-700 mb-1 font-bold">Excerpt (English)</label>
                   <textarea
                     rows={2}
                     value={editingArticle.excerptEn}
                     onChange={(e) => setEditingArticle({ ...editingArticle, excerptEn: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                    className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 mb-1 font-bold">Full Content (Georgian)</label>
+                  <label className="block text-slate-700 mb-1 font-bold">Full Content (Georgian)</label>
                   <textarea
                     rows={5}
                     value={editingArticle.contentKa}
                     onChange={(e) => setEditingArticle({ ...editingArticle, contentKa: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                    className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 mb-1 font-bold">Full Content (English)</label>
+                  <label className="block text-slate-700 mb-1 font-bold">Full Content (English)</label>
                   <textarea
                     rows={5}
                     value={editingArticle.contentEn}
                     onChange={(e) => setEditingArticle({ ...editingArticle, contentEn: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white outline-none"
+                    className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-3 text-slate-900 outline-none"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
                   <button
                     type="button"
                     onClick={() => setEditingArticle(null)}
-                    className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl border border-slate-700 font-bold"
+                    className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-300 font-bold cursor-pointer"
                   >
                     {t('გაუქმება', 'Cancel')}
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-black rounded-xl uppercase flex items-center gap-2 shadow-lg shadow-purple-600/30"
+                    className="px-6 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-black rounded-xl uppercase flex items-center gap-2 shadow-md cursor-pointer"
                   >
                     <Save className="w-4 h-4" />
                     <span>{t('შენახვა', 'Save Changes')}</span>
