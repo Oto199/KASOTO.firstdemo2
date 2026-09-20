@@ -134,7 +134,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
               x: vertical ? 0 : isActive ? 0 : shift,
               y: vertical ? (isActive ? 0 : shift) : 0,
               '--ag-gray': gray,
-              '--ag-dim': isActive ? 0 : 0.4,
+              '--ag-dim': isActive ? 0 : 0.18,
               duration: dur,
               ease
             },
