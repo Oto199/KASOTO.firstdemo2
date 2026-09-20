@@ -116,7 +116,7 @@ export const FRANCHISES: Record<AnimeSeries, FranchiseMeta> = {
     bgGradient: 'from-cyan-950/40 via-fuchsia-950/20 to-transparent',
     descriptionKa: 'უცხოპლანეტელები, აჩრდილები და ოკულტური ქაოსი. მომო აიასე და ოკარუნი (კენ ტაკაკურა).',
     descriptionEn: 'Aliens, ghosts, and high-octane occult chaos. Momo Ayase, Okarun, and Turbo Granny.',
-    bannerImage: '/images/franchises/dandadan_banner.jpg',
+    bannerImage: '/images/dandadan_banner.jpg',
     iconCharacter: 'Ken Takakura (Okarun)',
   },
   chainsawman: {
