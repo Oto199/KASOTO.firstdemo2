@@ -165,6 +165,8 @@ export const AdminPage: React.FC = () => {
     scale: '1/10 Scale',
     material: 'PVC/ABS' as const,
     price: 159,
+    originalPrice: 159,
+    onSale: false,
     imageFront: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop',
     imageBack: '',
     isFeatured: true,
@@ -219,9 +221,17 @@ export const AdminPage: React.FC = () => {
       setStatusMsg(t('გთხოვთ შეავსოთ დასახელება ქართულად და ინგლისურად', 'Please enter titles in Georgian and English'));
       return;
     }
+    if (newProd.onSale && (!newProd.price || newProd.price >= newProd.originalPrice)) {
+      setStatusMsg(t('გასაყიდი ფასი უნდა იყოს ჩვეულებრივ ფასზე ნაკლები', 'Sale price must be lower than the regular price'));
+      return;
+    }
 
     try {
-      await addProduct(newProd);
+      await addProduct({
+        ...newProd,
+        price: newProd.onSale ? newProd.price : newProd.originalPrice,
+        originalPrice: newProd.originalPrice,
+      });
       setStatusMsg(t('ახალი ფიგურა წარმატებით დაემატა!', 'New figure added successfully!'));
       setNewProd({
         titleKa: '',
@@ -233,6 +243,8 @@ export const AdminPage: React.FC = () => {
         scale: '1/10 Scale',
         material: 'PVC/ABS',
         price: 159,
+        originalPrice: 159,
+        onSale: false,
         imageFront: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop',
         imageBack: '',
         isFeatured: true,
@@ -259,8 +271,15 @@ export const AdminPage: React.FC = () => {
 
     const sanitizedProductToSave: Product = {
       ...editingProduct,
+      price: editingProduct.onSale ? editingProduct.price : (editingProduct.originalPrice || editingProduct.price),
+      originalPrice: editingProduct.originalPrice || editingProduct.price,
       imageBack: typeof editingProduct.imageBack === 'string' ? editingProduct.imageBack : '',
     };
+    if (sanitizedProductToSave.onSale && (!sanitizedProductToSave.price || sanitizedProductToSave.price >= (sanitizedProductToSave.originalPrice || 0))) {
+      setSaveProductError(t('გასაყიდი ფასი უნდა იყოს ჩვეულებრივ ფასზე ნაკლები', 'Sale price must be lower than the regular price'));
+      setIsSavingProduct(false);
+      return;
+    }
 
     try {
       await updateProduct(sanitizedProductToSave);
@@ -797,13 +816,50 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-slate-700 mb-1 font-bold">{t('ფასი GEL (₾)', 'Price in GEL ₾')}</label>
+              <label className="block text-slate-700 mb-1 font-bold">{t('ჩვეულებრივი ფასი GEL (₾)', 'Regular price in GEL ₾')}</label>
               <input
                 type="number"
-                value={newProd.price}
-                onChange={(e) => setNewProd({ ...newProd, price: Number(e.target.value) })}
+                min="0"
+                value={newProd.originalPrice}
+                onChange={(e) => {
+                  const originalPrice = Number(e.target.value);
+                  setNewProd({
+                    ...newProd,
+                    originalPrice,
+                    price: newProd.onSale ? newProd.price : originalPrice,
+                  });
+                }}
                 className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-2.5 text-slate-900 outline-none font-bold text-cyan-600"
               />
+            </div>
+
+            <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3">
+              <label className="flex items-center gap-2.5 text-slate-700 cursor-pointer font-bold">
+                <input
+                  type="checkbox"
+                  checked={newProd.onSale}
+                  onChange={(e) => setNewProd({
+                    ...newProd,
+                    onSale: e.target.checked,
+                    price: e.target.checked ? newProd.price : newProd.originalPrice,
+                  })}
+                  className="rounded accent-rose-600 w-4 h-4"
+                />
+                <span>{t('აქციაშია', 'On sale')}</span>
+              </label>
+              {newProd.onSale && (
+                <div className="mt-3">
+                  <label className="block text-slate-700 mb-1 font-bold">{t('აქციის ფასი GEL (₾)', 'Sale price in GEL ₾')}</label>
+                  <input
+                    type="number"
+                    min="0"
+                    required
+                    value={newProd.price}
+                    onChange={(e) => setNewProd({ ...newProd, price: Number(e.target.value) })}
+                    className="w-full bg-white border border-rose-300 focus:border-rose-500 rounded-xl px-4 py-2.5 text-slate-900 outline-none font-bold text-rose-600"
+                  />
+                </div>
+              )}
             </div>
 
             <div>
@@ -1558,13 +1614,50 @@ export const AdminPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-slate-700 mb-1 font-bold">Price in GEL (₾)</label>
+                    <label className="block text-slate-700 mb-1 font-bold">Regular price in GEL (₾)</label>
                     <input
                       type="number"
-                      value={editingProduct.price}
-                      onChange={(e) => setEditingProduct({ ...editingProduct, price: Number(e.target.value) })}
+                      min="0"
+                      value={editingProduct.originalPrice || editingProduct.price}
+                      onChange={(e) => {
+                        const originalPrice = Number(e.target.value);
+                        setEditingProduct({
+                          ...editingProduct,
+                          originalPrice,
+                          price: editingProduct.onSale ? editingProduct.price : originalPrice,
+                        });
+                      }}
                       className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl p-2.5 text-cyan-700 font-bold outline-none"
                     />
+                  </div>
+
+                  <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3">
+                    <label className="flex items-center gap-2.5 text-slate-700 cursor-pointer font-bold">
+                    <input
+                      type="checkbox"
+                      checked={!!editingProduct.onSale}
+                      onChange={(e) => setEditingProduct({
+                        ...editingProduct,
+                        onSale: e.target.checked,
+                        price: e.target.checked ? editingProduct.price : (editingProduct.originalPrice || editingProduct.price),
+                      })}
+                      className="rounded accent-rose-600 w-4 h-4"
+                    />
+                    <span>On sale</span>
+                    </label>
+                    {editingProduct.onSale && (
+                    <div className="mt-3">
+                      <label className="block text-slate-700 mb-1 font-bold">Sale price in GEL (₾)</label>
+                      <input
+                        type="number"
+                        min="0"
+                        required
+                        value={editingProduct.price}
+                        onChange={(e) => setEditingProduct({ ...editingProduct, price: Number(e.target.value) })}
+                        className="w-full bg-white border border-rose-300 focus:border-rose-500 rounded-xl p-2.5 text-rose-700 font-bold outline-none"
+                      />
+                    </div>
+                    )}
                   </div>
 
                   <div>
