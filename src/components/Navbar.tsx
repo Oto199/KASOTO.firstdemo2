@@ -17,6 +17,72 @@ import { useProducts } from '../context/ProductContext';
 import { AnimeSeries } from '../types';
 import { FRANCHISES } from '../data/initialData';
 
+// Crisp inline country flag components for language selector
+const GeorgiaFlag: React.FC<{ className?: string }> = ({ className = 'w-4 h-3' }) => (
+  <svg
+    viewBox="0 0 300 200"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <rect width="300" height="200" fill="#FFFFFF" />
+    {/* Central St. George Cross */}
+    <rect x="125" y="0" width="50" height="200" fill="#DA291C" />
+    <rect x="0" y="75" width="300" height="50" fill="#DA291C" />
+    {/* Top-Left Bolnisi Cross */}
+    <g transform="translate(62.5, 37.5)">
+      <path
+        d="M-4,-18 C-2,-8 -2,-8 0,-4 C2,-8 2,-8 4,-18 H-4 Z M4,18 C2,8 2,8 0,4 C-2,8 -2,8 -4,18 H4 Z M-18,4 C-8,2 -8,2 -4,0 C-8,-2 -8,-2 -18,-4 V4 Z M18,-4 C8,-2 8,-2 4,0 C8,2 8,2 18,4 V-4 Z"
+        fill="#DA291C"
+      />
+      <circle cx="0" cy="0" r="4.5" fill="#DA291C" />
+    </g>
+    {/* Top-Right Bolnisi Cross */}
+    <g transform="translate(237.5, 37.5)">
+      <path
+        d="M-4,-18 C-2,-8 -2,-8 0,-4 C2,-8 2,-8 4,-18 H-4 Z M4,18 C2,8 2,8 0,4 C-2,8 -2,8 -4,18 H4 Z M-18,4 C-8,2 -8,2 -4,0 C-8,-2 -8,-2 -18,-4 V4 Z M18,-4 C8,-2 8,-2 4,0 C8,2 8,2 18,4 V-4 Z"
+        fill="#DA291C"
+      />
+      <circle cx="0" cy="0" r="4.5" fill="#DA291C" />
+    </g>
+    {/* Bottom-Left Bolnisi Cross */}
+    <g transform="translate(62.5, 162.5)">
+      <path
+        d="M-4,-18 C-2,-8 -2,-8 0,-4 C2,-8 2,-8 4,-18 H-4 Z M4,18 C2,8 2,8 0,4 C-2,8 -2,8 -4,18 H4 Z M-18,4 C-8,2 -8,2 -4,0 C-8,-2 -8,-2 -18,-4 V4 Z M18,-4 C8,-2 8,-2 4,0 C8,2 8,2 18,4 V-4 Z"
+        fill="#DA291C"
+      />
+      <circle cx="0" cy="0" r="4.5" fill="#DA291C" />
+    </g>
+    {/* Bottom-Right Bolnisi Cross */}
+    <g transform="translate(237.5, 162.5)">
+      <path
+        d="M-4,-18 C-2,-8 -2,-8 0,-4 C2,-8 2,-8 4,-18 H-4 Z M4,18 C2,8 2,8 0,4 C-2,8 -2,8 -4,18 H4 Z M-18,4 C-8,2 -8,2 -4,0 C-8,-2 -8,-2 -18,-4 V4 Z M18,-4 C8,-2 8,-2 4,0 C8,2 8,2 18,4 V-4 Z"
+        fill="#DA291C"
+      />
+      <circle cx="0" cy="0" r="4.5" fill="#DA291C" />
+    </g>
+  </svg>
+);
+
+const UKFlag: React.FC<{ className?: string }> = ({ className = 'w-4 h-3' }) => (
+  <svg
+    viewBox="0 0 60 30"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <rect width="60" height="30" fill="#012169" />
+    {/* White diagonals */}
+    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" strokeWidth="6" />
+    {/* Red diagonals */}
+    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" strokeWidth="2" />
+    {/* White central cross */}
+    <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" strokeWidth="10" />
+    {/* Red central cross */}
+    <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" strokeWidth="6" />
+  </svg>
+);
+
 interface NavbarProps {
   currentTab: string;
   onNavigate: (tab: string, param?: string) => void;
@@ -174,10 +240,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </kbd>
           </button>
 
-          {/* Wishlist Icon */}
+          {/* Wishlist Icon - Hidden on mobile, visible on sm+ */}
           <button
             onClick={() => onNavigate('catalog', 'wishlist')}
-            className="relative p-2 bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-rose-600 rounded-xl border border-slate-300 transition-colors cursor-pointer"
+            className="hidden sm:flex relative p-2 bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-rose-600 rounded-xl border border-slate-300 transition-colors cursor-pointer items-center justify-center"
             title={t('სურვილების სია', 'Wishlist')}
           >
             <Heart className="w-4 h-4 text-rose-600" />
@@ -188,10 +254,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
 
-          {/* Order Bag Button */}
+          {/* Order Bag Button - Hidden on mobile, visible on sm+ */}
           <button
             onClick={onOpenCart}
-            className="relative flex items-center gap-2 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-600 font-mono text-xs font-bold rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="hidden sm:flex relative items-center gap-2 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-600 font-mono text-xs font-bold rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4 text-rose-600" />
             <span className="hidden sm:inline font-black">₾</span>
@@ -202,13 +268,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
 
-          {/* Bilingual Switcher (KA / EN) */}
+          {/* Bilingual Switcher (KA / EN) with Country Flag */}
           <button
             onClick={toggleLang}
             className="px-2.5 py-1.5 bg-slate-100 border border-slate-300 hover:bg-slate-200 rounded-xl text-xs font-mono font-bold text-slate-800 flex items-center gap-1.5 transition-colors cursor-pointer"
-            title="Toggle Language Georgian / English"
+            title={lang === 'ka' ? 'Switch to English' : 'გადართვა ქართულზე'}
           >
-            <Globe className="w-3.5 h-3.5 text-slate-700" />
+            <span className="w-4.5 h-3 rounded-[2px] overflow-hidden shadow-xs border border-slate-300/80 inline-flex items-center justify-center shrink-0">
+              {lang === 'ka' ? (
+                <GeorgiaFlag className="w-full h-full object-cover" />
+              ) : (
+                <UKFlag className="w-full h-full object-cover" />
+              )}
+            </span>
             <span className="uppercase">{lang}</span>
           </button>
 
@@ -225,6 +297,41 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-slate-300 px-4 py-4 space-y-3 font-mono text-xs shadow-lg">
+          {/* Quick Bag & Wishlist Access for Mobile inside Drawer */}
+          <div className="grid grid-cols-2 gap-2 pb-2 border-b border-slate-200 sm:hidden">
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenCart();
+              }}
+              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-300 font-bold transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="w-4 h-4 text-rose-600" />
+              <span>{t('კალათა', 'Bag')}</span>
+              {cartCount > 0 && (
+                <span className="px-1.5 py-0.5 text-[10px] bg-[#e11d48] text-white font-black rounded-md">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onNavigate('catalog', 'wishlist');
+              }}
+              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold transition-colors cursor-pointer"
+            >
+              <Heart className="w-4 h-4 text-rose-600" />
+              <span>{t('სურვილები', 'Wishlist')}</span>
+              {wishlist.length > 0 && (
+                <span className="px-1.5 py-0.5 text-[10px] bg-rose-600 text-white font-black rounded-md">
+                  {wishlist.length}
+                </span>
+              )}
+            </button>
+          </div>
+
           {navLinks.filter((link) => link.id !== 'admin').map((link) => (
             <button
               key={link.id}
