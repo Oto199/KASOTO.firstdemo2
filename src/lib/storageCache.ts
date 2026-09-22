@@ -6,7 +6,7 @@ import { Product } from '../types';
 const DB_NAME = 'kasoto_store_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'products_cache';
-const CACHE_KEY = 'kasoto_products_v3';
+const CACHE_KEY = 'kasoto_products_v4';
 
 function openDB(): Promise<IDBDatabase | null> {
   return new Promise((resolve) => {
