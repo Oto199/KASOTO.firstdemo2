@@ -239,6 +239,64 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
     }
   };
 
+  if (isMobile) {
+    return (
+      <div className={`w-full grid grid-cols-2 gap-3.5 ${className}`}>
+        {items.map((item, i) => {
+          return (
+            <div
+              key={item.id || i}
+              onClick={(e) => {
+                handleClick(i, e);
+              }}
+              className="group relative h-44 rounded-2xl overflow-hidden border border-slate-300 active:border-rose-600 shadow-xs active:shadow-md flex flex-col justify-between p-3.5 bg-slate-950 cursor-pointer transition-all active:scale-[0.98] select-none"
+            >
+              {/* Cover Banner Image with Rich Contrast */}
+              <div className="absolute inset-0 z-0 overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.alt || item.label || ''}
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-85"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/20" />
+              </div>
+
+              {/* Top Badges */}
+              <div className="relative z-10 flex items-center justify-between gap-1.5">
+                <span className="px-2 py-0.5 rounded-md bg-white/95 text-slate-950 text-[10px] font-mono font-black shadow-xs">
+                  0{i + 1}
+                </span>
+                {item.badge && (
+                  <span className="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[9px] font-mono font-bold uppercase tracking-wider shadow-xs line-clamp-1">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+
+              {/* Bottom Franchise Details & Direct Tap Arrow */}
+              <div className="relative z-10 space-y-0.5">
+                {item.subtitle && (
+                  <div className="text-[10px] font-mono text-rose-300 font-bold uppercase tracking-wider line-clamp-1">
+                    {item.subtitle}
+                  </div>
+                )}
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="text-sm font-black text-white font-brand tracking-tight line-clamp-1">
+                    {item.label}
+                  </h3>
+                  <span className="w-6 h-6 rounded-full bg-white/25 text-white flex items-center justify-center text-xs group-hover:bg-rose-600 transition-colors shrink-0 shadow-xs">
+                    →
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <div
       ref={rootRef}

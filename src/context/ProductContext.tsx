@@ -81,6 +81,12 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
   let needsDbSync = false;
 
   let imageFront = raw.imageFront;
+  if (typeof imageFront === 'string') {
+    imageFront = imageFront.replace(/^[\\/]?(src[\\/]assets[\\/]images[\\/])/i, '/images/').replace(/\\/g, '/');
+    if (!imageFront.startsWith('http') && !imageFront.startsWith('data:') && !imageFront.startsWith('/') && (imageFront.endsWith('.jpg') || imageFront.endsWith('.png') || imageFront.endsWith('.webp'))) {
+      imageFront = '/images/' + imageFront;
+    }
+  }
   
   // A custom photo uploaded by the user via dropzone/file dialog (Base64 data URL, blob, or valid custom link)
   const isCustomUploadedFront =
@@ -101,6 +107,12 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
   }
 
   let imageBack = raw.imageBack;
+  if (typeof imageBack === 'string') {
+    imageBack = imageBack.replace(/^[\\/]?(src[\\/]assets[\\/]images[\\/])/i, '/images/').replace(/\\/g, '/');
+    if (!imageBack.startsWith('http') && !imageBack.startsWith('data:') && !imageBack.startsWith('/') && (imageBack.endsWith('.jpg') || imageBack.endsWith('.png') || imageBack.endsWith('.webp'))) {
+      imageBack = '/images/' + imageBack;
+    }
+  }
   const isCustomUploadedBack =
     typeof imageBack === 'string' &&
     (imageBack.startsWith('data:image/') ||

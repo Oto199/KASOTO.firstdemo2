@@ -193,13 +193,23 @@ export const ImageDropzone: React.FC<ImageDropzoneProps> = ({
     }
     // Check pasted text/URL
     const pastedText = e.clipboardData.getData('text');
-    if (pastedText && (pastedText.startsWith('http') || pastedText.startsWith('data:image'))) {
-      setIsProcessing(true);
-      try {
-        const optimized = await optimizeAndProcessImage(pastedText.trim());
-        onChange(optimized);
-      } finally {
-        setIsProcessing(false);
+    if (pastedText && pastedText.trim()) {
+      let clean = pastedText.trim().replace(/^[\\/]?(src[\\/]assets[\\/]images[\\/])/i, '/images/').replace(/\\/g, '/');
+      if (!clean.startsWith('http') && !clean.startsWith('data:') && !clean.startsWith('/') && (clean.endsWith('.jpg') || clean.endsWith('.png') || clean.endsWith('.webp'))) {
+        clean = '/images/' + clean;
+      }
+      if (clean.startsWith('/images/')) {
+        onChange(clean);
+        return;
+      }
+      if (clean.startsWith('http') || clean.startsWith('data:image')) {
+        setIsProcessing(true);
+        try {
+          const optimized = await optimizeAndProcessImage(clean);
+          onChange(optimized);
+        } finally {
+          setIsProcessing(false);
+        }
       }
     }
   };
@@ -316,10 +326,14 @@ export const ImageDropzone: React.FC<ImageDropzoneProps> = ({
       {showUrlInput && (
         <div className="pt-1">
           <input
-            type="url"
+            type="text"
             value={value}
-            onChange={(e) => onChange(e.target.value)}
-            placeholder="https://example.com/photo.jpg"
+            onChange={(e) => {
+              let val = e.target.value;
+              val = val.replace(/^[\\/]?(src[\\/]assets[\\/]images[\\/])/i, '/images/').replace(/\\/g, '/');
+              onChange(val);
+            }}
+            placeholder="https://example.com/photo.jpg ან /images/figures/photo.jpg"
             className="w-full bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-3 py-2 text-xs font-mono text-slate-900 outline-none focus:border-rose-500"
           />
         </div>

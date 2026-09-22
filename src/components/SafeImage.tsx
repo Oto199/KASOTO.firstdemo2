@@ -22,6 +22,23 @@ const FALLBACK_SERIES_IMAGES: Record<string, string> = {
   chainsawman: '/images/franchises/chainsawman_banner.jpg',
 };
 
+function normalizeImgSrc(raw: string | undefined): string {
+  if (!raw) return '';
+  let s = raw.trim();
+  // Strip Windows backslashes or src/assets/images prefixes
+  s = s.replace(/^[\\/]?(src[\\/]assets[\\/]images[\\/])/i, '/images/');
+  s = s.replace(/\\/g, '/');
+  if (
+    !s.startsWith('http') &&
+    !s.startsWith('data:') &&
+    !s.startsWith('/') &&
+    (s.endsWith('.jpg') || s.endsWith('.png') || s.endsWith('.webp'))
+  ) {
+    s = '/images/' + s;
+  }
+  return s;
+}
+
 export const SafeImage: React.FC<SafeImageProps> = ({
   src,
   alt,
@@ -30,17 +47,31 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   className = '',
   ...props
 }) => {
-  const [hasError, setHasError] = useState(false);
+  const normalizedSrc = normalizeImgSrc(src);
+  const [currentSrc, setCurrentSrc] = useState(normalizedSrc);
+  const [hasFatalError, setHasFatalError] = useState(false);
 
-  // When src changes (e.g. user updates photo in admin), immediately reset error state
+  // When src prop changes, reset to new normalized src
   useEffect(() => {
-    setHasError(false);
+    const updated = normalizeImgSrc(src);
+    setCurrentSrc(updated);
+    setHasFatalError(false);
   }, [src]);
 
   const franchise = FRANCHISES[animeSeries];
+  const seriesFallback = FALLBACK_SERIES_IMAGES[animeSeries] || FALLBACK_SERIES_IMAGES.jjk;
 
-  // If src is invalid or failed to load, show sleek character-specific cyber card
-  if (!src || src.trim() === '' || hasError || src.includes('1579783902614')) {
+  const handleError = () => {
+    // If primary failed and we have not tried the series fallback yet, try series fallback
+    if (currentSrc !== seriesFallback) {
+      setCurrentSrc(seriesFallback);
+    } else {
+      setHasFatalError(true);
+    }
+  };
+
+  // If no src or fatal error, show sleek character-specific cyber card
+  if (!currentSrc || currentSrc.trim() === '' || hasFatalError || currentSrc.includes('1579783902614')) {
     return (
       <div
         className={`w-full h-full flex flex-col items-center justify-center bg-slate-100 border border-slate-300 p-4 text-center select-none relative overflow-hidden ${className}`}
@@ -69,15 +100,13 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
   return (
     <img
-      key={src}
-      src={src}
+      key={currentSrc}
+      src={currentSrc}
       alt={alt}
       className={className}
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => {
-        setHasError(true);
-      }}
+      onError={handleError}
       {...props}
     />
   );

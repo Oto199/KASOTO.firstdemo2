@@ -68,7 +68,7 @@ export const KasotoLogo: React.FC<KasotoLogoProps> = ({
               Tbilisi
             </span>
           </div>
-          <span className={`text-[10px] font-mono tracking-wider uppercase mt-0.5 ${isLightText ? 'text-[#c9a76d]' : 'text-[#9a7836] font-bold'}`}>
+          <span className={`text-[10px] font-mono tracking-wider uppercase mt-0.5 hidden sm:block ${isLightText ? 'text-[#c9a76d]' : 'text-[#9a7836] font-bold'}`}>
             ანიმეს ორბიტა • Collectibles
           </span>
         </div>

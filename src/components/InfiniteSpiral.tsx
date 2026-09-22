@@ -217,7 +217,7 @@ export const InfiniteSpiral: React.FC<InfiniteSpiralProps> = ({
     '--infinite-spiral-card-height': `${cardHeight}px`,
     '--infinite-spiral-card-radius': `${cardRadius}px`,
     cursor: animationMode === 'drag' || animationMode === 'all' ? 'grab' : 'default',
-    touchAction: animationMode === 'drag' || animationMode === 'all' ? 'pan-x' : 'auto',
+    touchAction: 'pan-y',
     userSelect: animationMode === 'drag' || animationMode === 'all' ? 'none' : 'auto',
   };
 
@@ -245,6 +245,8 @@ export const InfiniteSpiral: React.FC<InfiniteSpiralProps> = ({
       }}
       onPointerDown={(event) => {
         if (!dragEnabled || event.button !== 0) return;
+        // On touch screens, let natural vertical scrolling work smoothly without intercepting touch capture
+        if (event.pointerType === 'touch') return;
         draggingRef.current = true;
         dragMovedRef.current = false;
         lastPointerYRef.current = event.clientY;

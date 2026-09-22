@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Filter,
   Search,
@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   Eye,
   Heart,
+  Check,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
@@ -35,6 +36,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
   const { products, wishlist, toggleWishlist, isWishlisted } = useProducts();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showWishlistOnly, setShowWishlistOnly] = useState(initialSeries === 'wishlist');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [filters, setFilters] = useState<FilterState>({
     series: (initialSeries && initialSeries !== 'wishlist' ? initialSeries : 'all') as AnimeSeries | 'all',
@@ -175,13 +177,60 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               <List className="w-4 h-4" />
             </button>
           </div>
+
+          {/* Mobile Filter Button */}
+          <button
+            onClick={() => setMobileFiltersOpen(true)}
+            className="lg:hidden px-3 py-2 bg-white border border-slate-300 hover:border-slate-900 rounded-xl flex items-center gap-1.5 text-xs font-mono font-bold text-slate-800 shadow-xs cursor-pointer active:scale-95"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-rose-600" />
+            <span>{t('ფილტრები', 'Filters')}</span>
+            {activeFilterCount > 0 && (
+              <span className="w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center font-bold">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
         </div>
+      </div>
+
+      {/* Mobile Franchise Quick Chips Bar */}
+      <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        <button
+          onClick={() => setFilters({ ...filters, series: 'all' })}
+          className={`px-3 py-1.5 rounded-full border text-xs font-mono font-bold transition-all shrink-0 cursor-pointer ${
+            filters.series === 'all'
+              ? 'bg-rose-600 text-white border-rose-500 shadow-xs'
+              : 'bg-white border-slate-300 text-slate-700 shadow-xs'
+          }`}
+        >
+          {t('ყველა', 'All')} ({products.length})
+        </button>
+        {(Object.keys(FRANCHISES) as AnimeSeries[]).map((s) => {
+          const meta = FRANCHISES[s];
+          const count = products.filter((p) => p.animeSeries === s).length;
+          const isSelected = filters.series === s;
+          return (
+            <button
+              key={s}
+              onClick={() => setFilters({ ...filters, series: isSelected ? 'all' : s })}
+              className={`px-3 py-1.5 rounded-full border text-xs font-mono font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1 ${
+                isSelected
+                  ? 'bg-rose-50 text-rose-700 border-rose-400 font-bold shadow-xs'
+                  : 'bg-white border-slate-300 text-slate-700 shadow-xs'
+              }`}
+            >
+              <span>{lang === 'ka' ? meta.titleKa : meta.titleEn}</span>
+              <span className="text-[10px] text-slate-400">({count})</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Main Layout: Left Sidebar Filters + Right Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Filter Sidebar */}
-        <div className="lg:col-span-3 space-y-6">
+        {/* Left Filter Sidebar (Desktop) */}
+        <div className="hidden lg:block lg:col-span-3 space-y-6">
           <div className="p-5 bg-white border border-slate-300 rounded-2xl space-y-6 shadow-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-300 font-mono text-xs">
               <span className="font-bold text-slate-900 uppercase flex items-center gap-1.5">
@@ -376,7 +425,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               </button>
             </div>
           ) : viewMode === 'grid' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -388,7 +437,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
             </div>
           ) : (
             /* List View */
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {filteredProducts.map((product) => {
                 const title = lang === 'ka' ? product.titleKa : product.titleEn;
                 const char = lang === 'ka' ? product.characterKa : product.characterEn;
@@ -397,16 +446,32 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                 return (
                   <div
                     key={product.id}
-                    className="bg-white border border-slate-300 hover:border-slate-900 p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-4 transition-all shadow-xs hover:shadow-sm"
+                    className="bg-white border border-slate-300 hover:border-slate-900 p-3 sm:p-4 rounded-2xl flex flex-col sm:flex-row items-center gap-3 sm:gap-4 transition-all shadow-xs hover:shadow-sm"
                   >
-                    <SafeImage
-                      src={product.imageFront}
-                      alt={lang === 'ka' ? product.titleKa : product.titleEn}
-                      animeSeries={product.animeSeries}
-                      className="w-24 h-24 object-cover rounded-xl bg-slate-100 shrink-0 border border-slate-300"
-                    />
-                    <div className="flex-1 min-w-0 space-y-1 text-center sm:text-left">
-                      <div className="flex items-center justify-center sm:justify-start gap-2">
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                      <SafeImage
+                        src={product.imageFront}
+                        alt={lang === 'ka' ? product.titleKa : product.titleEn}
+                        animeSeries={product.animeSeries}
+                        className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl bg-slate-100 shrink-0 border border-slate-300"
+                      />
+                      <div className="flex-1 min-w-0 space-y-1 sm:hidden">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span
+                            className="px-2 py-0.5 text-[9px] font-mono font-bold uppercase rounded text-white"
+                            style={{ backgroundColor: franchise?.badgeColor || '#e11d48' }}
+                          >
+                            {franchise ? (lang === 'ka' ? franchise.titleKa : franchise.titleEn) : product.animeSeries}
+                          </span>
+                          <span className="text-[10px] font-mono text-rose-600 font-semibold">⚡ {product.heightCm} CM</span>
+                        </div>
+                        <h3 className="text-sm font-bold text-slate-900 line-clamp-1">{title}</h3>
+                        <div className="text-base font-black font-mono text-slate-950">₾{product.price}</div>
+                      </div>
+                    </div>
+
+                    <div className="hidden sm:block flex-1 min-w-0 space-y-1 text-left">
+                      <div className="flex items-center gap-2">
                         <span
                           className="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded text-white"
                           style={{ backgroundColor: franchise?.badgeColor || '#e11d48' }}
@@ -419,18 +484,18 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                       <p className="text-xs text-slate-500 line-clamp-1">{char} • {product.material}</p>
                     </div>
 
-                    <div className="flex sm:flex-col items-center justify-between sm:items-end gap-3 w-full sm:w-auto font-mono">
-                      <div className="text-xl font-black text-slate-950">₾{product.price}</div>
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between sm:flex-col sm:items-end gap-2 w-full sm:w-auto font-mono pt-2 sm:pt-0 border-t border-slate-100 sm:border-t-0">
+                      <div className="hidden sm:block text-xl font-black text-slate-950">₾{product.price}</div>
+                      <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                         <button
                           onClick={() => onQuickView(product)}
-                          className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl border border-slate-300 hover:border-slate-900 cursor-pointer"
+                          className="flex-1 sm:flex-none px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl border border-slate-300 hover:border-slate-900 cursor-pointer text-center"
                         >
                           {t('ნახვა', 'View')}
                         </button>
                         <button
                           onClick={() => onDirectOrder(product)}
-                          className="px-3 py-1.5 bg-[#ff0055] hover:bg-[#e6004c] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
+                          className="flex-1 sm:flex-none px-3.5 py-2 bg-[#ff0055] hover:bg-[#e6004c] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer text-center"
                         >
                           {t('შეკვეთა', 'Order')}
                         </button>
@@ -443,6 +508,191 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
           )}
         </div>
       </div>
+
+      {/* Mobile Filters Slide-Up Drawer */}
+      <AnimatePresence>
+        {mobileFiltersOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileFiltersOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-xs cursor-pointer"
+            />
+
+            {/* Bottom Sheet Drawer */}
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', damping: 28, stiffness: 300 }}
+              className="relative z-10 bg-white rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl border-t border-slate-300"
+            >
+              {/* Header */}
+              <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+                <div className="flex items-center gap-2 font-mono text-sm font-bold text-slate-900">
+                  <SlidersHorizontal className="w-4 h-4 text-rose-600" />
+                  <span>{t('ფილტრები', 'Filters')}</span>
+                  {activeFilterCount > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs border border-rose-300">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </div>
+                <button
+                  onClick={() => setMobileFiltersOpen(false)}
+                  className="p-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Scrollable Filter Body */}
+              <div className="p-5 overflow-y-auto space-y-6 flex-1 text-xs font-mono">
+                {/* Wishlist Toggle */}
+                <button
+                  onClick={() => setShowWishlistOnly(!showWishlistOnly)}
+                  className={`w-full p-3 rounded-xl border flex items-center justify-between transition-all cursor-pointer ${
+                    showWishlistOnly
+                      ? 'bg-rose-50 border-rose-400 text-rose-700 shadow-xs'
+                      : 'bg-slate-50 border-slate-300 text-slate-700'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 font-bold">
+                    <Heart className={`w-4 h-4 ${showWishlistOnly ? 'fill-current text-rose-600' : ''}`} />
+                    {t('მხოლოდ სურვილების სია', 'Wishlist Only')}
+                  </span>
+                  <span className="px-2 py-0.5 bg-slate-200 text-slate-800 rounded font-bold">{wishlist.length}</span>
+                </button>
+
+                {/* Franchise selection */}
+                <div>
+                  <label className="block text-xs text-slate-500 uppercase tracking-wider mb-2 font-bold">
+                    {t('ფრენჩაიზი', 'Franchise')}
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      onClick={() => setFilters({ ...filters, series: 'all' })}
+                      className={`p-2 rounded-xl text-left border transition-all cursor-pointer ${
+                        filters.series === 'all'
+                          ? 'bg-rose-50 border-rose-400 text-rose-700 font-bold'
+                          : 'bg-slate-50 border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      {t('ყველა', 'All')} ({products.length})
+                    </button>
+                    {(Object.keys(FRANCHISES) as AnimeSeries[]).map((s) => {
+                      const meta = FRANCHISES[s];
+                      const count = products.filter((p) => p.animeSeries === s).length;
+                      return (
+                        <button
+                          key={s}
+                          onClick={() => setFilters({ ...filters, series: s })}
+                          className={`p-2 rounded-xl text-left border transition-all cursor-pointer line-clamp-1 ${
+                            filters.series === s
+                              ? 'bg-rose-50 border-rose-400 text-rose-700 font-bold'
+                              : 'bg-slate-50 border-slate-200 text-slate-700'
+                          }`}
+                        >
+                          {lang === 'ka' ? meta.titleKa : meta.titleEn} ({count})
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Figure Type Filter */}
+                <div>
+                  <label className="block text-xs text-slate-500 uppercase tracking-wider mb-2 font-bold">
+                    {t('ფიგურის ტიპი / მასშტაბი', 'Figure Type / Scale')}
+                  </label>
+                  <div className="space-y-1.5">
+                    {[
+                      { id: 'all', labelKa: 'ყველა ტიპი', labelEn: 'All Types' },
+                      { id: 'minifigure', labelKa: '⚡ ჩიბი / მინიფიგურა (9-12cm)', labelEn: '⚡ Chibi / Minifigure (9-12cm)' },
+                      { id: 'standard', labelKa: '🌟 Pop Up Standard (14-16cm)', labelEn: '🌟 Pop Up Standard (14-16cm)' },
+                      { id: 'masterlise', labelKa: '🔥 Masterlise Grand (18-24cm)', labelEn: '🔥 Masterlise Grand (18-24cm)' },
+                    ].map((tItem) => (
+                      <button
+                        key={tItem.id}
+                        onClick={() => setFilters({ ...filters, figureType: tItem.id as any })}
+                        className={`w-full p-2.5 rounded-xl text-left border transition-all cursor-pointer flex items-center justify-between ${
+                          filters.figureType === tItem.id
+                            ? 'bg-rose-50 border-rose-400 text-rose-700 font-bold'
+                            : 'bg-slate-50 border-slate-200 text-slate-700'
+                        }`}
+                      >
+                        <span>{lang === 'ka' ? tItem.labelKa : tItem.labelEn}</span>
+                        {filters.figureType === tItem.id && <Check className="w-3.5 h-3.5 text-rose-600" />}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Price Slider */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-slate-500 font-bold uppercase">{t('მაქსიმალური ფასი', 'Max Price')}</span>
+                    <span className="text-rose-600 font-black text-sm">₾{filters.maxPrice}</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="10"
+                    max="300"
+                    step="5"
+                    value={filters.maxPrice}
+                    onChange={(e) => setFilters({ ...filters, maxPrice: Number(e.target.value) })}
+                    className="w-full accent-rose-600 cursor-pointer"
+                  />
+                </div>
+
+                {/* Checkboxes */}
+                <div className="space-y-3 pt-2 border-t border-slate-200">
+                  <label className="flex items-center gap-2 text-slate-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={filters.limitedEditionOnly}
+                      onChange={(e) => setFilters({ ...filters, limitedEditionOnly: e.target.checked })}
+                      className="rounded accent-rose-600 w-4 h-4"
+                    />
+                    <span>{t('მხოლოდ Limited Edition', 'Limited Edition Only')}</span>
+                  </label>
+
+                  <label className="flex items-center gap-2 text-slate-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={filters.inStockOnly}
+                      onChange={(e) => setFilters({ ...filters, inStockOnly: e.target.checked })}
+                      className="rounded accent-rose-600 w-4 h-4"
+                    />
+                    <span>{t('მხოლოდ მარაგში', 'In Stock Only')}</span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Bottom Sticky Action Buttons */}
+              <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center gap-3">
+                <button
+                  onClick={() => {
+                    resetFilters();
+                  }}
+                  className="px-4 py-3 bg-white border border-slate-300 text-slate-700 font-mono font-bold text-xs rounded-xl shadow-xs cursor-pointer active:scale-95"
+                >
+                  {t('გასუფთავება', 'Reset')}
+                </button>
+                <button
+                  onClick={() => setMobileFiltersOpen(false)}
+                  className="flex-1 py-3 bg-slate-900 text-white font-mono font-bold text-xs rounded-xl shadow-md cursor-pointer active:scale-95 text-center"
+                >
+                  {t(`შედეგების ჩვენება (${filteredProducts.length})`, `Show Results (${filteredProducts.length})`)}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

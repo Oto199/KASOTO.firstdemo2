@@ -43,6 +43,17 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { lang, t } = useLanguage();
   const { products, articles, isWishlisted, toggleWishlist } = useProducts();
 
+  const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 640 : false));
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   // State for Trending filter
   const [trendingSeries, setTrendingSeries] = useState<AnimeSeries | 'all'>('all');
 
@@ -280,25 +291,25 @@ export const HomePage: React.FC<HomePageProps> = ({
             />
 
             {/* Outer Stage Container */}
-            <div className="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] rounded-3xl bg-slate-50/90 border-2 border-slate-800 hover:border-rose-500 shadow-xl backdrop-blur-xl overflow-hidden flex flex-col justify-between p-3 sm:p-4 transition-all duration-300">
+            <div className="relative w-full h-[400px] sm:h-[580px] lg:h-[620px] rounded-3xl bg-slate-50/90 border-2 border-slate-800 hover:border-rose-500 shadow-xl backdrop-blur-xl overflow-hidden flex flex-col justify-between p-2.5 sm:p-4 transition-all duration-300">
               
               {/* Top Navigation & Controls Bar */}
-              <div className="relative z-20 flex items-center justify-between gap-2 px-3.5 py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 shadow-xs">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shadow-xs" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-600">
+              <div className="relative z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 shadow-xs">
+                <div className="flex items-center gap-1.5 sm:gap-2.5">
+                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-500 animate-pulse shadow-xs" />
+                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-rose-600">
                     {t('ანიმეს ორბიტა', 'ANIME ORBIT')}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-md font-bold border border-slate-300">
+                  <span className="text-[9px] sm:text-[10px] font-mono text-slate-900 bg-slate-100 px-2 sm:px-2.5 py-0.5 rounded-md font-bold border border-slate-300">
                     {products.length} {t('ფიგურა', 'Figures')}
                   </span>
                 </div>
 
                 {/* Direction & Animation Mode Controls */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5">
                   <button
                     onClick={() => setSpiralDirection((prev) => (prev === 'up' ? 'down' : 'up'))}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-slate-900 text-slate-800 hover:text-rose-600 text-[11px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs active:scale-95"
+                    className="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-slate-900 text-slate-800 hover:text-rose-600 text-[10px] sm:text-[11px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs active:scale-95"
                     title={t('მიმართულების შეცვლა (ზემოთ/ქვემოთ)', 'Toggle spin direction')}
                   >
                     <RotateCw className="w-3 h-3 text-rose-500" />
@@ -326,15 +337,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   animationMode={spiralAnimationMode}
                   speed={0.48}
                   direction={spiralDirection}
-                  radius={185}
-                  cardWidth={124}
-                  cardHeight={160}
-                  verticalSpacing={66}
-                  perspective={980}
-                  cardRadius={14}
-                  centerScale={1.22}
-                  edgeBlur={4}
-                  cardsPerTurn={7}
+                  radius={isMobile ? 122 : 185}
+                  cardWidth={isMobile ? 96 : 124}
+                  cardHeight={isMobile ? 126 : 160}
+                  verticalSpacing={isMobile ? 54 : 66}
+                  perspective={isMobile ? 800 : 980}
+                  cardRadius={isMobile ? 12 : 14}
+                  centerScale={isMobile ? 1.16 : 1.22}
+                  edgeBlur={isMobile ? 2 : 4}
+                  cardsPerTurn={isMobile ? 6 : 7}
                   pauseOnHover
                   onItemClick={(item) => {
                     const prod = products.find((p) => p.id === item.id);
@@ -344,12 +355,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               {/* Floating Bottom Prompt Bar */}
-              <div className="relative z-20 flex items-center justify-between gap-2 px-3.5 py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 text-[11px] font-mono text-slate-700 shadow-xs">
-                <div className="flex items-center gap-2">
+              <div className="relative z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 text-[10px] sm:text-[11px] font-mono text-slate-700 shadow-xs">
+                <div className="flex items-center gap-1.5">
                   <span className="text-rose-500 font-bold">✦</span>
-                  <span>{t('გაასრიალე მაუსით • გადაახვიე • დააკლიკე ნებისმიერ ფიგურას', 'Drag with cursor • Scroll page • Click any figure to view')}</span>
+                  <span className="line-clamp-1">{t('დააკლიკე ნებისმიერ ფიგურას', 'Click any figure to view details')}</span>
                 </div>
-                <span className="text-rose-600 font-bold text-[10px] hidden sm:inline-block px-2 py-0.5 rounded bg-rose-50 border border-rose-300">
+                <span className="text-rose-600 font-bold text-[9px] sm:text-[10px] hidden sm:inline-block px-2 py-0.5 rounded bg-rose-50 border border-rose-300">
                   {t('დაყოვნება = პაუზა', 'Hover to pause')}
                 </span>
               </div>
@@ -410,7 +421,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {trendingProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -542,7 +553,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* New Arrivals Product Grid / Track */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {newArrivals.slice(arrivalsIndex, arrivalsIndex + 4).map((product) => (
               <ProductCard
                 key={product.id}

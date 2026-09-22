@@ -94,11 +94,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <X className="w-5 h-5" />
           </button>
 
-          <div className="p-4 sm:p-8 max-h-[85vh] overflow-y-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div className="p-3.5 sm:p-8 max-h-[88vh] overflow-y-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 mb-6 sm:mb-8">
               {/* Left Column: Image Gallery */}
-              <div className="flex flex-col gap-4">
-                <div className="relative h-80 sm:h-96 w-full bg-slate-50 rounded-2xl overflow-hidden border border-slate-300 shadow-inner group">
+              <div className="flex flex-col gap-3 sm:gap-4">
+                <div className="relative h-64 sm:h-96 w-full bg-slate-50 rounded-2xl overflow-hidden border border-slate-300 shadow-inner group">
                   <SafeImage
                     src={activeImage}
                     alt={title}
