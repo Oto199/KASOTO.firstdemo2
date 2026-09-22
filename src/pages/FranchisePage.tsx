@@ -6,6 +6,7 @@ import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/ProductCard';
 import { Product, AnimeSeries } from '../types';
 import { FRANCHISES } from '../data/initialData';
+import { CustomFigureRequestBanner } from '../components/CustomFigureRequestBanner';
 
 interface FranchisePageProps {
   seriesId: AnimeSeries;
@@ -125,7 +126,7 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
         </div>
 
         {/* Figures Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {displayedProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -135,6 +136,9 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
             />
           ))}
         </div>
+
+        {/* Custom Sourcing Request Banner */}
+        <CustomFigureRequestBanner className="mt-8" />
       </div>
     </div>
   );

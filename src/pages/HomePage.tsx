@@ -27,6 +27,7 @@ import { InfiniteSpiral } from '../components/InfiniteSpiral';
 import { AccordionGallery, AccordionGalleryItem } from '../components/AccordionGallery';
 import { FRANCHISES } from '../data/initialData';
 import { Product, AnimeSeries } from '../types';
+import { CustomFigureRequestBanner } from '../components/CustomFigureRequestBanner';
 
 interface HomePageProps {
   onNavigate: (tab: string, param?: string) => void;
@@ -686,6 +687,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </motion.div>
         </div>
+      </section>
+
+      {/* =========================================================
+          CUSTOM FIGURE REQUEST SECTION
+          "ეძებ კონკრეტულ ფიგურას?"
+          ========================================================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <CustomFigureRequestBanner />
       </section>
 
       {/* =========================================================

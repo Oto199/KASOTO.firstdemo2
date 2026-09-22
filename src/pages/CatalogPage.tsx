@@ -13,6 +13,7 @@ import {
   Eye,
   Heart,
   Check,
+  Instagram,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
@@ -20,6 +21,7 @@ import { ProductCard } from '../components/ProductCard';
 import { Product, AnimeSeries, FilterState } from '../types';
 import { FRANCHISES } from '../data/initialData';
 import { SafeImage } from '../components/SafeImage';
+import { CustomFigureRequestBanner } from '../components/CustomFigureRequestBanner';
 
 interface CatalogPageProps {
   initialSeries?: string;
@@ -193,6 +195,28 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
           </button>
         </div>
       </div>
+
+      {/* 3. Product Catalog Custom Order Reminder */}
+      <a
+        href="https://instagram.com/kasoto.shop/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-50/70 via-white to-slate-50 border border-slate-200 hover:border-rose-400 text-xs font-mono text-slate-700 hover:text-rose-600 transition-all shadow-xs"
+      >
+        <div className="flex items-center gap-2">
+          <span className="text-rose-500 font-bold">✦</span>
+          <span className="font-semibold text-slate-900 group-hover:text-rose-600 transition-colors">
+            {t(
+              'ვერ იპოვე სასურველი ფიგურა? ჩვენ შეგვიძლია დაგეხმაროთ მის ჩამოტანაში →',
+              "Can't find your desired figure? We can help import it →"
+            )}
+          </span>
+        </div>
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-600 font-mono shrink-0">
+          <Instagram className="w-3.5 h-3.5" />
+          <span>@kasoto.shop</span>
+        </span>
+      </a>
 
       {/* Mobile Franchise Quick Chips Bar */}
       <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
@@ -409,20 +433,45 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
         {/* Right Catalog Results */}
         <div className="lg:col-span-9 space-y-6">
           {filteredProducts.length === 0 ? (
-            <div className="p-12 bg-white border border-slate-300 rounded-2xl text-center text-slate-500 font-mono shadow-xs">
-              <Sparkles className="w-10 h-10 mx-auto mb-3 text-slate-300" />
-              <p className="text-base font-bold text-slate-900 mb-1">
-                {t('ფიგურები ვერ მოიძებნა', 'No figures match criteria')}
-              </p>
-              <p className="text-xs text-slate-500 mb-4">
-                {t('სცადეთ ფილტრების გასუფთავება', 'Try clearing or relaxing your filter parameters')}
-              </p>
-              <button
-                onClick={resetFilters}
-                className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer"
-              >
-                {t('ყველა ფილტრის გასუფთავება', 'Clear All Filters')}
-              </button>
+            <div className="p-8 sm:p-12 bg-white border border-slate-300 rounded-3xl text-center font-mono shadow-xs relative overflow-hidden">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-80 bg-rose-50/80 rounded-full blur-3xl pointer-events-none -z-10" />
+
+              <div className="max-w-md mx-auto space-y-4">
+                <div className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center mx-auto text-2xl shadow-xs">
+                  👀
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-brand tracking-tight">
+                    {t('ვერ იპოვე რასაც ეძებ? 👀', "Can't find what you're looking for? 👀")}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                    {t(
+                      'თუ სასურველი ფიგურა ჩვენს კატალოგში არ არის, შეგვიძლია დაგეხმაროთ მის მოძიებასა და ჩამოტანაში.',
+                      'If your desired figure is not in our catalog, we can help source and import it for you.'
+                    )}
+                  </p>
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a
+                    href="https://instagram.com/kasoto.shop/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-6 py-3.5 bg-[#ff0055] hover:bg-[#e6004c] text-white font-mono font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                  >
+                    <Instagram className="w-4 h-4 text-white" />
+                    <span>{t('მოგვწერე სასურველი ფიგურა', 'Request Desired Figure')}</span>
+                  </a>
+
+                  <button
+                    onClick={resetFilters}
+                    className="w-full sm:w-auto px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold font-mono rounded-xl border border-slate-300 hover:border-slate-800 transition-all cursor-pointer"
+                  >
+                    {t('ყველა ფილტრის გასუფთავება', 'Clear All Filters')}
+                  </button>
+                </div>
+              </div>
             </div>
           ) : viewMode === 'grid' ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
@@ -505,6 +554,11 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                 );
               })}
             </div>
+          )}
+
+          {/* Custom Figure Request Section (Shown when browsing catalog) */}
+          {filteredProducts.length > 0 && (
+            <CustomFigureRequestBanner className="mt-8" />
           )}
         </div>
       </div>

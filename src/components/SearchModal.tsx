@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Search, X, ArrowRight, Sparkles, Filter } from 'lucide-react';
+import { Search, X, ArrowRight, Sparkles, Filter, Instagram } from 'lucide-react';
 import { Product, AnimeSeries } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
@@ -130,8 +130,32 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 {t('ჩაწერეთ პერსონაჟის სახელი ძებნის დასაწყებად', 'Type a character name or anime series to search')}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="py-8 text-center text-slate-500 text-sm">
-                {t('ფიგურა ვერ მოიძებნა.', 'No figures found matching your query.')}
+              <div className="py-6 px-4 text-center font-mono space-y-3 bg-slate-50/70 border border-slate-200 rounded-2xl my-2">
+                <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center mx-auto text-xl shadow-xs">
+                  👀
+                </div>
+                <div className="space-y-1">
+                  <h4 className="text-base font-bold text-slate-900 font-brand">
+                    {t('ვერ იპოვე რასაც ეძებ? 👀', "Can't find what you're looking for? 👀")}
+                  </h4>
+                  <p className="text-xs text-slate-600 font-sans max-w-sm mx-auto leading-relaxed">
+                    {t(
+                      'თუ სასურველი ფიგურა ჩვენს კატალოგში არ არის, შეგვიძლია დაგეხმაროთ მის მოძიებასა და ჩამოტანაში.',
+                      'If your desired figure is not in our catalog, we can help source and import it for you.'
+                    )}
+                  </p>
+                </div>
+                <div className="pt-1">
+                  <a
+                    href="https://instagram.com/kasoto.shop/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ff0055] hover:bg-[#e6004c] text-white font-mono font-bold text-xs rounded-xl shadow-xs hover:shadow-md transition-all active:scale-98 cursor-pointer"
+                  >
+                    <Instagram className="w-3.5 h-3.5 text-white" />
+                    <span>{t('მოგვწერე სასურველი ფიგურა', 'Request Desired Figure')}</span>
+                  </a>
+                </div>
               </div>
             ) : (
               <div className="space-y-2">
