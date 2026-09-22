@@ -4,7 +4,6 @@ import {
   X,
   ShoppingBag,
   Instagram,
-  Send,
   ShieldCheck,
   Ruler,
   Truck,
@@ -277,35 +276,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </div>
                 </div>
 
-                {/* Direct Action Buttons - Strengthened CTA Hierarchy */}
-                <div className="space-y-3">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {/* Primary Action Button */}
-                    <button
-                      id="modal-primary-instagram-btn"
-                      onClick={() => {
-                        onClose();
-                        onOpenDirectOrder(product);
-                      }}
-                      className="py-3.5 px-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase tracking-wider rounded-xl text-xs flex items-center justify-center gap-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
-                    >
-                      <Instagram className="w-4 h-4 text-white" />
-                      <span className="text-white font-black">Instagram DM</span>
-                    </button>
-
-                    {/* Secondary Action Button */}
-                    <button
-                      id="modal-secondary-messenger-btn"
-                      onClick={() => {
-                        onClose();
-                        onOpenDirectOrder(product);
-                      }}
-                      className="py-3.5 px-4 bg-white hover:bg-slate-50 text-slate-800 hover:text-slate-950 font-mono text-xs font-semibold rounded-xl flex items-center justify-center gap-2 border border-slate-300 hover:border-slate-800 shadow-xs transition-all cursor-pointer"
-                    >
-                      <Send className="w-4 h-4 text-slate-600" />
-                      <span>Messenger</span>
-                    </button>
-                  </div>
+                {/* Direct Action Buttons */}
+                <div className="space-y-2.5">
+                  {/* Primary Action Button: Direct Order on Instagram */}
+                  <button
+                    id="modal-primary-instagram-btn"
+                    onClick={() => {
+                      onClose();
+                      onOpenDirectOrder(product);
+                    }}
+                    className="w-full py-3.5 px-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer font-brand tracking-wide"
+                  >
+                    <Instagram className="w-4 h-4 text-white" />
+                    <span>{t('შეკვეთა Instagram-ზე', 'Order on Instagram')}</span>
+                  </button>
 
                   {/* Secondary Action: Add to Bag */}
                   <button
@@ -313,7 +297,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClick={() => {
                       addToCart(product);
                     }}
-                    className="w-full py-3.5 bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs sm:text-sm font-semibold rounded-xl border border-slate-800 hover:border-rose-500 flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                    className="w-full py-3 bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs sm:text-sm font-semibold rounded-xl border border-slate-800 hover:border-rose-500 flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>{t('კალათაში დამატება', 'Add to Bag')}</span>

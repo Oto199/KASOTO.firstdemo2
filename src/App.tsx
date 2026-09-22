@@ -6,7 +6,7 @@ import { Footer } from './components/Footer';
 import { BackToSchoolBanner } from './components/BackToSchoolBanner';
 import { SearchModal } from './components/SearchModal';
 import { CartDrawer } from './components/CartDrawer';
-import { DirectOrderModal } from './components/DirectOrderModal';
+import { OrderRedirectToast } from './components/OrderRedirectToast';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ScaleGuideModal } from './components/ScaleGuideModal';
 import { HomePage } from './pages/HomePage';
@@ -28,10 +28,37 @@ function AppContent() {
   const [scaleGuideOpen, setScaleGuideOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
-  // Direct order state
-  const [directOrderModalOpen, setDirectOrderModalOpen] = useState(false);
-  const [directOrderItems, setDirectOrderItems] = useState<{ product: Product; quantity: number }[]>([]);
-  const [directOrderTotal, setDirectOrderTotal] = useState<number>(0);
+  // Order notification toast state
+  const [orderToast, setOrderToast] = useState<{
+    isOpen: boolean;
+    productTitle: string;
+    orderMessage: string;
+    imageUrl?: string;
+  }>({
+    isOpen: false,
+    productTitle: '',
+    orderMessage: '',
+  });
+
+  const copyOrderText = (text: string) => {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   // Sync state from URL hash for link-only sharing (e.g. #catalog, #series/jjk, #product/p1)
   useEffect(() => {
@@ -69,18 +96,49 @@ function AppContent() {
   };
 
   const handleOpenSingleDirectOrder = (product: Product) => {
-    setDirectOrderItems([{ product, quantity: 1 }]);
-    setDirectOrderTotal(product.price);
-    setDirectOrderModalOpen(true);
+    const prodTitle = product.titleKa || product.titleEn;
+    const message = `გამარჯობა, მინდა შევუკვეთო: ${prodTitle}`;
+
+    // 1. Copy message to clipboard
+    copyOrderText(message);
+
+    // 2. Open Instagram directly
+    window.open('https://instagram.com/kasoto.shop/', '_blank', 'noopener,noreferrer');
+
+    // 3. Keep product name clearly visible before and after redirect
+    setOrderToast({
+      isOpen: true,
+      productTitle: prodTitle,
+      orderMessage: message,
+      imageUrl: product.imageFront,
+    });
   };
 
   const handleOpenCartDirectOrder = (
-    products: { product: Product; quantity: number }[],
-    total: number
+    cartProducts: { product: Product; quantity: number }[],
+    _total: number
   ) => {
-    setDirectOrderItems(products);
-    setDirectOrderTotal(total);
-    setDirectOrderModalOpen(true);
+    const itemsSummary = cartProducts
+      .map((item) => `${item.product.titleKa || item.product.titleEn} (x${item.quantity})`)
+      .join(', ');
+    const message = `გამარჯობა, მინდა შევუკვეთო: ${itemsSummary}`;
+
+    // 1. Copy message to clipboard
+    copyOrderText(message);
+
+    // 2. Open Instagram directly
+    window.open('https://instagram.com/kasoto.shop/', '_blank', 'noopener,noreferrer');
+
+    // 3. Keep product name clearly visible
+    setOrderToast({
+      isOpen: true,
+      productTitle:
+        cartProducts.length === 1
+          ? (cartProducts[0].product.titleKa || cartProducts[0].product.titleEn)
+          : `${cartProducts.length} ფიგურა (კალათა)`,
+      orderMessage: message,
+      imageUrl: cartProducts[0]?.product?.imageFront,
+    });
   };
 
   return (
@@ -163,11 +221,12 @@ function AppContent() {
         onClose={() => setScaleGuideOpen(false)}
       />
 
-      <DirectOrderModal
-        isOpen={directOrderModalOpen}
-        onClose={() => setDirectOrderModalOpen(false)}
-        products={directOrderItems}
-        totalPrice={directOrderTotal}
+      <OrderRedirectToast
+        isOpen={orderToast.isOpen}
+        onClose={() => setOrderToast((prev) => ({ ...prev, isOpen: false }))}
+        productTitle={orderToast.productTitle}
+        orderMessage={orderToast.orderMessage}
+        imageUrl={orderToast.imageUrl}
       />
     </div>
   );

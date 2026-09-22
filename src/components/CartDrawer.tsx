@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ShoppingBag, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
+import { X, ShoppingBag, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Truck, Instagram } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
 import { Product } from '../types';
@@ -146,9 +146,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClose();
                     onOpenDirectOrder(cart, cartTotal);
                   }}
-                  className="w-full py-3.5 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black rounded-xl text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-98"
+                  className="w-full py-3.5 bg-[#ff0055] hover:bg-[#e6004c] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-98"
                 >
-                  <span>{t('გაფორმება • INSTAGRAM / MESSENGER', 'Direct Checkout')}</span>
+                  <Instagram className="w-4 h-4" />
+                  <span>{t('შეკვეთა Instagram-ზე', 'Order on Instagram')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

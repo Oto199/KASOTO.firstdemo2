@@ -543,7 +543,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                           {t('ნახვა', 'View')}
                         </button>
                         <button
-                          onClick={() => onDirectOrder(product)}
+                          onClick={() => onQuickView(product)}
                           className="flex-1 sm:flex-none px-3.5 py-2 bg-[#ff0055] hover:bg-[#e6004c] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer text-center"
                         >
                           {t('შეკვეთა', 'Order')}

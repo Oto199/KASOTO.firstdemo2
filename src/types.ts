@@ -75,13 +75,6 @@ export interface CartItem {
   quantity: number;
 }
 
-export interface DirectOrderInfo {
-  product: Product;
-  platform: 'instagram' | 'messenger';
-  deliveryZone: 'tbilisi-express' | 'tbilisi-pickup' | 'georgia-post';
-  notes?: string;
-}
-
 export interface AdminMessage {
   id: string;
   name: string;
