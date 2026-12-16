@@ -74,10 +74,10 @@
 }
 
 .infinite-spiral__top-badge--sale {
-  background: #dc2626;
+  background: #c81e3a;
   color: #fef08a;
-  border-color: rgba(254, 240, 138, 0.4);
-  box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
+  border-color: rgba(254, 240, 138, 0.45);
+  box-shadow: 0 0 10px rgba(200, 30, 58, 0.4);
 }
 
 /* Redesigned Bottom Product Overlay Bar for White Canvas */
@@ -133,7 +133,7 @@
 .infinite-spiral__currency-symbol {
   font-size: 10px;
   font-weight: 800;
-  color: #e11d48;
+  color: #c81e3a;
   margin-right: 1px;
 }
 
@@ -144,9 +144,9 @@
   font-weight: 900;
   letter-spacing: 0.04em;
   color: #fef08a;
-  background: #dc2626;
+  background: #c81e3a;
   border-radius: 4px;
-  border: 1px solid rgba(254, 240, 138, 0.3);
+  border: 1px solid rgba(254, 240, 138, 0.35);
   line-height: 1.1;
   text-transform: uppercase;
 }

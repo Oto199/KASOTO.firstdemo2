@@ -49,7 +49,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       viewport={{ once: true }}
       transition={{ duration: 0.25 }}
       onClick={() => onQuickView(product)}
-      className="group relative bg-white border border-slate-200 hover:border-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col justify-between shadow-xs cursor-pointer select-none h-full"
+      className="group relative bg-white border border-slate-200 hover:border-[#14532d]/60 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col justify-between shadow-xs cursor-pointer select-none h-full"
     >
       {/* 1. PRODUCT PHOTO CONTAINER */}
       <div className="relative aspect-[4/5] w-full bg-slate-50 overflow-hidden shrink-0">
@@ -79,7 +79,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-2.5 z-10 flex items-center justify-between pointer-events-none">
           {/* Discount Badge */}
           {hasDiscount ? (
-            <span className="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-mono font-bold bg-[#ff0055] text-white rounded-md shadow-xs">
+            <span className="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-mono font-bold bg-[#c81e3a] text-[#fef08a] rounded-md shadow-xs border border-amber-300/40">
               -{discountPct}%
             </span>
           ) : (
@@ -95,8 +95,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             }}
             className={`hidden sm:flex pointer-events-auto p-1.5 rounded-full backdrop-blur-md border transition-all cursor-pointer shadow-xs ${
               favorited
-                ? 'bg-rose-50 border-rose-300 text-[#ff0055]'
-                : 'bg-white/90 border-slate-200 text-slate-500 hover:text-[#ff0055] hover:border-slate-400 hover:bg-white'
+                ? 'bg-red-50 border-red-200 text-[#c81e3a]'
+                : 'bg-white/90 border-slate-200 text-slate-500 hover:text-[#c81e3a] hover:border-slate-400 hover:bg-white'
             }`}
             title={t('სურვილების სიაში დამატება', 'Add to wishlist')}
           >
@@ -115,7 +115,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Product / Character Title */}
           <h4
-            className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#ff0055] transition-colors line-clamp-2 h-[2.1rem] sm:h-[2.5rem] leading-snug font-brand"
+            className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#c81e3a] transition-colors line-clamp-2 h-[2.1rem] sm:h-[2.5rem] leading-snug font-brand"
             title={title}
           >
             {title}
@@ -142,11 +142,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 {originalPrice} ₾
               </span>
             )}
-            <div className="flex items-baseline gap-0.5 font-mono">
+            <div className="flex items-baseline gap-0.5 font-mono tabular-nums">
               <span className="text-base sm:text-lg font-black text-slate-950 tracking-tight leading-tight">
                 {currentPrice}
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#ff0055]">₾</span>
+              <span className="text-xs sm:text-sm font-bold text-[#c81e3a]">₾</span>
             </div>
           </div>
 
@@ -158,7 +158,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               onQuickView(product);
             }}
-            className="shrink-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[#ff0055] hover:bg-[#e6004c] active:scale-95 text-white font-mono font-bold rounded-xl text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shadow-xs hover:shadow transition-all cursor-pointer"
+            className="shrink-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[#c81e3a] hover:bg-[#a6162e] active:scale-95 text-white font-mono font-bold rounded-xl text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shadow-xs hover:shadow transition-all cursor-pointer"
           >
             <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             <span>{t('შეკვეთა', 'Order')}</span>

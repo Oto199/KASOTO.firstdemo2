@@ -102,7 +102,7 @@ export const ScaleGuideModal: React.FC<ScaleGuideModalProps> = ({ isOpen, onClos
                 <h4 className="font-bold text-rose-600">7.5 - 10 CM (Chibi Mini)</h4>
               </div>
               <p className="text-slate-600 leading-relaxed text-[11px]">
-                {t('მაგიდის კომპაქტური მინი-ფიგურები (JoJo, JJK, Naruto, One Piece). სასკოლო აქციით მხოლოდ 12 ₾.', 'Compact desktop mini collectibles (JoJo, JJK, Naruto, One Piece). Only 12 GEL on school promo.')}
+                {t('მაგიდის კომპაქტური მინი-ფიგურები (JoJo, JJK, Naruto, One Piece). საახალწლო აქციით მხოლოდ 12 ₾.', 'Compact desktop mini collectibles (JoJo, JJK, Naruto, One Piece). Only 12 GEL on Christmas & New Year sale.')}
               </p>
             </div>
 

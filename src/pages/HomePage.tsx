@@ -18,10 +18,13 @@ import {
   Flame,
   Zap,
   RotateCw,
+  Snowflake,
+  Gift,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/ProductCard';
+import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 import { SafeImage } from '../components/SafeImage';
 import { InfiniteSpiral } from '../components/InfiniteSpiral';
 import { AccordionGallery, AccordionGalleryItem } from '../components/AccordionGallery';
@@ -42,7 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onDirectOrder,
 }) => {
   const { lang, t } = useLanguage();
-  const { products, articles, isWishlisted, toggleWishlist } = useProducts();
+  const { products, isLoadingProducts, articles, isWishlisted, toggleWishlist } = useProducts();
 
   const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 640 : false));
 
@@ -131,19 +134,21 @@ export const HomePage: React.FC<HomePageProps> = ({
         id: seriesKey,
         image: meta.bannerImage,
         label: lang === 'ka' ? meta.titleKa : meta.titleEn,
-        subtitle: `${meta.japaneseTitle} • ${count} ${lang === 'ka' ? 'ფიგურა' : 'FIGURES'}`,
+        subtitle: isLoadingProducts
+          ? meta.japaneseTitle
+          : `${meta.japaneseTitle} • ${count} ${lang === 'ka' ? 'ფიგურა' : 'FIGURES'}`,
         badge: meta.iconCharacter,
         alt: meta.titleEn,
         onSelect: () => onNavigate('series', seriesKey),
       };
     });
-  }, [lang, products, onNavigate]);
+  }, [lang, products, isLoadingProducts, onNavigate]);
 
   return (
     <div className="space-y-20 sm:space-y-28 pb-20 relative overflow-hidden">
-      {/* Ambient Radial Glows */}
+      {/* Ambient Holiday Winter Glows */}
       <div className="absolute inset-0 bg-micro-grid opacity-5 pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-rose-100/40 via-purple-100/30 to-transparent blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-emerald-100/45 via-amber-50/40 to-transparent blur-[140px] pointer-events-none -z-10" />
 
       {/* =========================================================
           SECTION 1 — HERO WITH 3D INFINITE SPIRAL
@@ -160,24 +165,24 @@ export const HomePage: React.FC<HomePageProps> = ({
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="lg:col-span-5 space-y-6 text-left"
           >
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-300 text-rose-600 text-xs font-mono font-bold tracking-wider uppercase backdrop-blur-md shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-              <span>{t('ყველაფერი ანიმეს ორბიტაზე.', 'Everything in Anime Orbit.')}</span>
+            {/* Holiday Kicker */}
+            <div className="inline-flex items-center gap-2 text-[#14532d] text-xs font-mono font-bold tracking-wider uppercase">
+              <Snowflake className="w-3.5 h-3.5 text-[#c81e3a]" />
+              <span>{t('საახალწლო კოლექცია · ყველაფერი ანიმეს ორბიტაზე', 'Christmas & New Year · Everything in Anime Orbit')}</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black italic tracking-tight text-slate-900 leading-[1.14] font-brand">
-              <span className="bg-gradient-to-r from-slate-950 via-slate-900 to-rose-600 bg-clip-text text-transparent">
-                {t('შენი საყვარელი პერსონაჟები ერთ კოლექციაში.', 'Your Favorite Characters in One Collection.')}
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black italic tracking-tight text-slate-900 leading-[1.14] font-brand text-balance">
+              <span className="bg-gradient-to-r from-slate-950 via-[#14532d] to-[#c81e3a] bg-clip-text text-transparent">
+                {t('საუკეთესო საახალწლო საჩუქარი ანიმეს ფანებისთვის.', 'The Ultimate Holiday Gift for Anime Fans.')}
               </span>
             </h1>
 
             {/* Supporting Description */}
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl font-sans">
               {t(
-                'გადაახვიე, აღმოაჩინე და იპოვე შენი შემდეგი ფავორიტი. Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, JoJo, One Piece და სხვა.',
-                'Scroll, discover, and find your next favorite. Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, JoJo, One Piece, and more.'
+                'აირჩიე საყვარელი პერსონაჟი საახალწლო ფასდაკლებით — Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, JoJo, One Piece და სხვა.',
+                'Pick your favorite character with Christmas & New Year savings — Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, JoJo, One Piece, and more.'
               )}
             </p>
 
@@ -214,17 +219,17 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Value Callout: Chibi Sale with High-Contrast Light Styling */}
-            <div className="inline-flex flex-wrap items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-rose-50/80 border border-rose-300 shadow-xs backdrop-blur-md">
-              <span className="px-2.5 py-1 rounded-md bg-[#dc2626] text-[#fef08a] font-black text-xs uppercase font-mono shadow-xs border border-red-500 tracking-wider">
+            {/* Value Callout: Christmas & New Year Chibi Sale (Exact Same Prices) */}
+            <div className="inline-flex flex-wrap items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-50/90 via-white to-red-50/80 border border-emerald-900/15 shadow-xs backdrop-blur-md">
+              <span className="px-2.5 py-1 rounded-md bg-[#c81e3a] text-[#fef08a] font-black text-xs uppercase font-mono shadow-xs border border-amber-300/40 tracking-wider">
                 -20% SALE
               </span>
-              <span className="text-xs font-mono text-slate-700 font-semibold">
-                {t('სასკოლო აქცია: ჩიბი ფიგურები', 'Chibi Minifigures Sale')}:
+              <span className="text-xs font-mono text-slate-800 font-semibold">
+                {t('საახალწლო აქცია: ჩიბი ფიგურები', 'Holiday Sale: Chibi Figures')}:
               </span>
-              <div className="flex items-center gap-2 font-mono">
+              <div className="flex items-center gap-2 font-mono tabular-nums">
                 <span className="line-through text-slate-400 font-bold text-sm sm:text-base">₾15</span>
-                <span className="text-rose-500 font-bold">→</span>
+                <span className="text-[#14532d] font-bold">→</span>
                 <span className="text-slate-950 font-black text-2xl sm:text-3xl tracking-tight">
                   ₾12<span className="text-xs text-slate-500 font-semibold ml-1">GEL</span>
                 </span>
@@ -236,8 +241,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 id="hero-see-figures-btn"
                 onClick={() => onNavigate('catalog')}
-                className="px-8 py-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer"
+                className="px-8 py-4 bg-[#c81e3a] hover:bg-[#a6162e] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer"
               >
+                <Gift className="w-4 h-4 text-[#fef08a]" />
                 <span className="font-black tracking-wide text-white">{t('ფიგურების ნახვა', 'See Figures')}</span>
                 <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
               </button>
@@ -283,26 +289,26 @@ export const HomePage: React.FC<HomePageProps> = ({
             transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
             className="lg:col-span-7 relative"
           >
-            {/* Cinematic Radial Backlight Aura */}
+            {/* Cinematic Holiday Backlight Aura */}
             <div
               className="absolute inset-0 rounded-3xl blur-3xl opacity-30 -z-10 transition-colors duration-700 pointer-events-none"
               style={{
-                background: `radial-gradient(circle, #f43f5e 0%, rgba(255,255,255,0) 70%)`,
+                background: `radial-gradient(circle, #14532d 0%, rgba(200,30,58,0.35) 45%, rgba(255,255,255,0) 75%)`,
               }}
             />
 
             {/* Outer Stage Container */}
-            <div className="relative w-full h-[400px] sm:h-[580px] lg:h-[620px] rounded-3xl bg-slate-50/90 border-2 border-slate-800 hover:border-rose-500 shadow-xl backdrop-blur-xl overflow-hidden flex flex-col justify-between p-2.5 sm:p-4 transition-all duration-300">
+            <div className="relative w-full h-[400px] sm:h-[580px] lg:h-[620px] rounded-3xl bg-gradient-to-b from-slate-50/95 via-white/95 to-emerald-50/40 border-2 border-[#14532d]/80 hover:border-[#c81e3a] shadow-xl backdrop-blur-xl overflow-hidden flex flex-col justify-between p-2.5 sm:p-4 transition-all duration-300">
               
               {/* Top Navigation & Controls Bar */}
-              <div className="relative z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 shadow-xs">
+              <div className="relative z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-[#14532d]/25 shadow-xs">
                 <div className="flex items-center gap-1.5 sm:gap-2.5">
-                  <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-500 animate-pulse shadow-xs" />
-                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-rose-600">
-                    {t('ანიმეს ორბიტა', 'ANIME ORBIT')}
+                  <Snowflake className="w-3.5 h-3.5 text-[#14532d]" />
+                  <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#c81e3a]">
+                    {t('საახალწლო ორბიტა', 'HOLIDAY ORBIT')}
                   </span>
                   <span className="text-[9px] sm:text-[10px] font-mono text-slate-900 bg-slate-100 px-2 sm:px-2.5 py-0.5 rounded-md font-bold border border-slate-300">
-                    {products.length} {t('ფიგურა', 'Figures')}
+                    {isLoadingProducts ? '...' : `${products.length} ${t('ფიგურა', 'Figures')}`}
                   </span>
                 </div>
 
@@ -310,10 +316,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex items-center gap-1 sm:gap-1.5">
                   <button
                     onClick={() => setSpiralDirection((prev) => (prev === 'up' ? 'down' : 'up'))}
-                    className="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-slate-900 text-slate-800 hover:text-rose-600 text-[10px] sm:text-[11px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs active:scale-95"
+                    className="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-[#14532d] text-slate-800 hover:text-[#c81e3a] text-[10px] sm:text-[11px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs active:scale-95"
                     title={t('მიმართულების შეცვლა (ზემოთ/ქვემოთ)', 'Toggle spin direction')}
                   >
-                    <RotateCw className="w-3 h-3 text-rose-500" />
+                    <RotateCw className="w-3 h-3 text-[#c81e3a]" />
                     <span>{spiralDirection === 'up' ? '↑ UP' : '↓ DOWN'}</span>
                   </button>
 
@@ -323,7 +329,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         prev === 'all' ? 'drag' : prev === 'drag' ? 'scroll' : prev === 'scroll' ? 'auto' : 'all'
                       )
                     }
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-slate-900 text-rose-600 text-[11px] font-mono font-bold transition-all cursor-pointer shadow-xs active:scale-95 hidden sm:inline-flex"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 hover:border-[#14532d] text-[#14532d] text-[11px] font-mono font-bold transition-all cursor-pointer shadow-xs active:scale-95 hidden sm:inline-flex"
                     title={t('მოძრაობის რეჟიმი', 'Change interaction mode')}
                   >
                     MODE: {spiralAnimationMode.toUpperCase()}
@@ -333,35 +339,44 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               {/* 3D Infinite Spiral Core Component */}
               <div className="relative flex-1 w-full overflow-hidden my-1">
-                <InfiniteSpiral
-                  items={spiralItems}
-                  animationMode={spiralAnimationMode}
-                  speed={0.48}
-                  direction={spiralDirection}
-                  radius={isMobile ? 122 : 185}
-                  cardWidth={isMobile ? 96 : 124}
-                  cardHeight={isMobile ? 126 : 160}
-                  verticalSpacing={isMobile ? 54 : 66}
-                  perspective={isMobile ? 800 : 980}
-                  cardRadius={isMobile ? 12 : 14}
-                  centerScale={isMobile ? 1.16 : 1.22}
-                  edgeBlur={isMobile ? 2 : 4}
-                  cardsPerTurn={isMobile ? 6 : 7}
-                  pauseOnHover
-                  onItemClick={(item) => {
-                    const prod = products.find((p) => p.id === item.id);
-                    if (prod) onQuickView(prod);
-                  }}
-                />
+                {isLoadingProducts ? (
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-400">
+                    <div className="w-10 h-10 rounded-full border-2 border-slate-200 border-t-[#c81e3a] animate-spin" />
+                    <span className="text-xs font-mono text-slate-500">
+                      {t('კოლექცია იტვირთება...', 'Loading collection...')}
+                    </span>
+                  </div>
+                ) : (
+                  <InfiniteSpiral
+                    items={spiralItems}
+                    animationMode={spiralAnimationMode}
+                    speed={0.48}
+                    direction={spiralDirection}
+                    radius={isMobile ? 122 : 185}
+                    cardWidth={isMobile ? 96 : 124}
+                    cardHeight={isMobile ? 126 : 160}
+                    verticalSpacing={isMobile ? 54 : 66}
+                    perspective={isMobile ? 800 : 980}
+                    cardRadius={isMobile ? 12 : 14}
+                    centerScale={isMobile ? 1.16 : 1.22}
+                    edgeBlur={isMobile ? 2 : 4}
+                    cardsPerTurn={isMobile ? 6 : 7}
+                    pauseOnHover
+                    onItemClick={(item) => {
+                      const prod = products.find((p) => p.id === item.id);
+                      if (prod) onQuickView(prod);
+                    }}
+                  />
+                )}
               </div>
 
               {/* Floating Bottom Prompt Bar */}
-              <div className="relative z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-800 text-[10px] sm:text-[11px] font-mono text-slate-700 shadow-xs">
+              <div className="relative z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-[#14532d]/25 text-[10px] sm:text-[11px] font-mono text-slate-700 shadow-xs">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-rose-500 font-bold">✦</span>
+                  <span className="text-[#c81e3a] font-bold">❄</span>
                   <span className="line-clamp-1">{t('დააკლიკე ნებისმიერ ფიგურას', 'Click any figure to view details')}</span>
                 </div>
-                <span className="text-rose-600 font-bold text-[9px] sm:text-[10px] hidden sm:inline-block px-2 py-0.5 rounded bg-rose-50 border border-rose-300">
+                <span className="text-[#14532d] font-bold text-[9px] sm:text-[10px] hidden sm:inline-block px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
                   {t('დაყოვნება = პაუზა', 'Hover to pause')}
                 </span>
               </div>
@@ -399,8 +414,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => setTrendingSeries('all')}
               className={`px-4 py-2 rounded-full border transition-all shrink-0 cursor-pointer ${
                 trendingSeries === 'all'
-                  ? 'bg-gradient-to-r from-rose-600 to-[#e11d48] text-white font-black border-rose-500 shadow-sm'
-                  : 'bg-white border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-800 shadow-xs'
+                  ? 'bg-[#c81e3a] text-white font-black border-[#c81e3a] shadow-sm'
+                  : 'bg-white border-slate-300 text-slate-700 hover:text-slate-950 hover:border-[#14532d] shadow-xs'
               }`}
             >
               {t('ყველა', 'All')}
@@ -411,8 +426,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => setTrendingSeries(s)}
                 className={`px-4 py-2 rounded-full border transition-all shrink-0 cursor-pointer ${
                   trendingSeries === s
-                    ? 'bg-rose-50 text-rose-600 font-black border-rose-400 shadow-xs'
-                    : 'bg-white border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-800 shadow-xs'
+                    ? 'bg-emerald-50 text-[#14532d] font-black border-[#14532d]/40 shadow-xs'
+                    : 'bg-white border-slate-300 text-slate-700 hover:text-slate-950 hover:border-[#14532d] shadow-xs'
                 }`}
               >
                 {FRANCHISES[s].titleEn}
@@ -423,23 +438,25 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* Product Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-          {trendingProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onQuickView={onQuickView}
-              onDirectOrder={onDirectOrder}
-            />
-          ))}
+          {isLoadingProducts
+            ? Array.from({ length: 8 }).map((_, idx) => <ProductCardSkeleton key={idx} />)
+            : trendingProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onQuickView={onQuickView}
+                  onDirectOrder={onDirectOrder}
+                />
+              ))}
         </div>
 
         {/* View All CTA */}
         <div className="mt-12 text-center">
           <button
             onClick={() => onNavigate('catalog')}
-            className="px-8 py-3.5 bg-slate-900 hover:bg-rose-600 text-white font-mono font-bold rounded-full border border-slate-800 hover:border-rose-500 transition-all text-xs sm:text-sm inline-flex items-center gap-2 uppercase tracking-wider shadow-md cursor-pointer"
+            className="px-8 py-3.5 bg-[#14532d] hover:bg-[#c81e3a] text-white font-mono font-bold rounded-full border border-[#14532d] hover:border-[#c81e3a] transition-all text-xs sm:text-sm inline-flex items-center gap-2 uppercase tracking-wider shadow-md cursor-pointer"
           >
-            <span>{t('სრული კატალოგის ნახვა (20+ ფიგურა)', 'View Full Catalog (20+ Figures)')}</span>
+            <span>{t('სრული კატალოგის ნახვა', 'View Full Catalog')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -506,24 +523,24 @@ export const HomePage: React.FC<HomePageProps> = ({
           Fresh collectible drop excitement with carousel browsing.
           ========================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="bg-slate-50 border border-slate-300 rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-xs">
-          {/* Subtle Ambient Drop Glow */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-purple-100/60 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-gradient-to-br from-emerald-50/45 via-slate-50 to-red-50/35 border border-emerald-900/15 rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-xs">
+          {/* Subtle Holiday Drop Glow */}
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-100/60 rounded-full blur-3xl pointer-events-none" />
 
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-300 text-purple-700 text-xs font-mono font-bold tracking-wider uppercase mb-2">
-                <Zap className="w-3 h-3 text-purple-600" />
-                <span>NEW ARRIVALS • NEW DROP</span>
+              <div className="inline-flex items-center gap-1.5 text-[#14532d] text-xs font-mono font-bold tracking-wider uppercase mb-2">
+                <Snowflake className="w-3.5 h-3.5 text-[#c81e3a]" />
+                <span>{t('საახალწლო სიახლეები · NEW YEAR DROP', 'NEW YEAR DROP · HOLIDAY COLLECTION')}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-black italic text-slate-900 uppercase tracking-tight">
-                {t('ახალი შემოსული ფიგურები', 'Fresh Collectible Drop')}
+                {t('საახალწლო კოლექცია და სიახლეები', 'Holiday Drop & New Arrivals')}
               </h2>
               <p className="text-xs sm:text-sm font-sans text-slate-600 mt-1 max-w-lg">
                 {t(
-                  'ახლად დამატებული ჩიბი და ლიმიტირებული ფიგურები. მოასწარი შენი საყვარელი პერსონაჟის შეკვეთა.',
-                  'Newly added chibi figures & limited edition collectibles. Grab your favorites while in stock.'
+                  'ახლად დამატებული ჩიბი და ლიმიტირებული ფიგურები საახალწლო ფასდაკლებით — მოასწარი შენი ფავორიტის შეკვეთა.',
+                  'Newly added chibi figures & limited edition collectibles on Holiday Sale — grab your favorites while in stock.'
                 )}
               </p>
             </div>
@@ -555,14 +572,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {/* New Arrivals Product Grid / Track */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {newArrivals.slice(arrivalsIndex, arrivalsIndex + 4).map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onQuickView={onQuickView}
-                onDirectOrder={onDirectOrder}
-              />
-            ))}
+            {isLoadingProducts
+              ? Array.from({ length: 4 }).map((_, idx) => <ProductCardSkeleton key={idx} />)
+              : newArrivals.slice(arrivalsIndex, arrivalsIndex + 4).map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onQuickView={onQuickView}
+                    onDirectOrder={onDirectOrder}
+                  />
+                ))}
           </div>
         </div>
       </section>
@@ -703,25 +722,25 @@ export const HomePage: React.FC<HomePageProps> = ({
           Clean, powerful, cinematic closer.
           ========================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-pink-50 via-rose-50 to-purple-50 border border-rose-300 p-8 sm:p-14 text-center shadow-xs">
-          {/* Ambient Lighting Particles */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-rose-200/40 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute inset-0 bg-bento-grid opacity-5 pointer-events-none" />
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#0c2d1f] via-[#133d2b] to-[#591122] border border-amber-300/30 p-8 sm:p-14 text-center shadow-lg text-white">
+          {/* Top Gold Holiday Shimmer */}
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-300 via-yellow-200 to-[#e11d48]" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-300/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-rose-300 text-rose-600 text-xs font-mono font-bold tracking-wider uppercase shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-rose-500" />
-              <span>START YOUR COLLECTION</span>
+            <div className="inline-flex items-center gap-2 text-[#fef08a] text-xs font-mono font-bold tracking-wider uppercase">
+              <Snowflake className="w-3.5 h-3.5 text-[#fef08a]" />
+              <span>{t('შობა-ახალი წელი 2027 · KASOTO TBILISI', 'CHRISTMAS & NEW YEAR 2027 · KASOTO TBILISI')}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-black italic text-slate-900 uppercase tracking-tight leading-tight font-brand">
-              {t('იპოვე შენი შემდეგი ფავორიტი.', 'Find Your Next Favorite.')}
+            <h2 className="text-3xl sm:text-5xl font-black italic text-white uppercase tracking-tight leading-tight font-brand text-balance">
+              {t('აჩუქე საყვარელი პერსონაჟი ახალ წელს.', 'Gift Their Favorite Character This New Year.')}
             </h2>
 
-            <p className="text-xs sm:text-base font-sans text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-base font-sans text-emerald-50/90 leading-relaxed">
               {t(
-                'ათეულობით პერსონაჟი შენი საყვარელი ანიმეებიდან გელოდება. შეარჩიე შენი ფავორიტი და შეავსე შენი თარო დღესვე.',
-                'Dozens of characters from iconic anime series await. Pick your favorite and upgrade your shelf today.'
+                'ათეულობით ანიმე ფიგურა საახალწლო ფასდაკლებით გელოდება. შეარჩიე საჩუქარი შენთვის ან მეგობრისთვის დღესვე.',
+                'Dozens of anime figures on Holiday Sale await. Pick the perfect gift for yourself or a fellow fan today.'
               )}
             </p>
 
@@ -729,16 +748,17 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 id="bottom-see-figures-btn"
                 onClick={() => onNavigate('catalog')}
-                className="px-8 py-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer"
+                className="px-8 py-4 bg-[#c81e3a] hover:bg-[#a6162e] text-white font-black uppercase text-sm sm:text-base tracking-wider rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-98 flex items-center gap-2.5 group cursor-pointer border border-amber-300/35"
               >
-                <span className="font-black tracking-wide text-white">{t('ყველა ფიგურის ნახვა', 'See Figures')}</span>
+                <Gift className="w-4 h-4 text-[#fef08a]" />
+                <span className="font-black tracking-wide text-white">{t('საახალწლო აქციის ნახვა', 'Shop Holiday Sale')}</span>
                 <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
               </button>
 
               <button
                 id="bottom-terms-btn"
                 onClick={() => onNavigate('about')}
-                className="px-5 py-3.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-slate-950 font-mono text-xs sm:text-sm font-semibold rounded-full border border-slate-300 hover:border-slate-800 transition-all cursor-pointer shadow-xs"
+                className="px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-mono text-xs sm:text-sm font-semibold rounded-full border border-white/25 transition-all cursor-pointer backdrop-blur-sm"
               >
                 {t('მიწოდების პირობები', 'Delivery & Terms')}
               </button>

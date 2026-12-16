@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { Product, Article, CartItem } from '../types';
-import { INITIAL_PRODUCTS, INITIAL_ARTICLES } from '../data/initialData';
+import { INITIAL_ARTICLES } from '../data/initialData';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
   collection,
@@ -13,11 +13,11 @@ import {
 import {
   saveProductsToLocalStore,
   loadProductsFromLocalStore,
-  getSyncCachedProducts,
 } from '../lib/storageCache';
 
 interface ProductContextType {
   products: Product[];
+  isLoadingProducts: boolean;
   articles: Article[];
   cart: CartItem[];
   wishlist: string[];
@@ -75,65 +75,25 @@ export function cleanProductForFirestore(product: Product): Record<string, any> 
   return clean;
 }
 
-// Helper to sanitize any raw product data from Firestore or local storage
+// Helper to sanitize any raw product data from Firestore or local backup
 function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
-  const fallback = INITIAL_PRODUCTS.find((p) => p.id === raw.id) || INITIAL_PRODUCTS[0];
-  let needsDbSync = false;
+  const needsDbSync = false;
 
-  let imageFront = raw.imageFront;
-  if (typeof imageFront === 'string') {
+  let imageFront = typeof raw.imageFront === 'string' ? raw.imageFront : '';
+  if (imageFront) {
     imageFront = imageFront.replace(/^[\\/]?(src[\\/]assets[\\/]images[\\/])/i, '/images/').replace(/\\/g, '/');
     if (!imageFront.startsWith('http') && !imageFront.startsWith('data:') && !imageFront.startsWith('/') && (imageFront.endsWith('.jpg') || imageFront.endsWith('.png') || imageFront.endsWith('.webp'))) {
       imageFront = '/images/' + imageFront;
     }
   }
-  
-  // A custom photo uploaded by the user via dropzone/file dialog (Base64 data URL, blob, or valid custom link)
-  const isCustomUploadedFront =
-    typeof imageFront === 'string' &&
-    (imageFront.startsWith('data:image/') ||
-      imageFront.startsWith('blob:') ||
-      (imageFront.startsWith('http') && !imageFront.includes('1579783902614')));
 
-  // Check if image is the corrupt legacy franchise banner that was accidentally duplicated to all products
-  const isCorruptedBanner =
-    typeof imageFront === 'string' &&
-    (imageFront.includes('/images/franchises/') || imageFront.includes('_banner.jpg'));
-
-  // Only heal with fallback if image is totally missing or legacy corrupted banner AND NOT a custom user upload
-  if (!isCustomUploadedFront && (!imageFront || typeof imageFront !== 'string' || imageFront.trim() === '' || isCorruptedBanner)) {
-    imageFront = fallback.imageFront;
-    needsDbSync = true;
-  }
-
-  let imageBack = raw.imageBack;
-  if (typeof imageBack === 'string') {
+  let imageBack = typeof raw.imageBack === 'string' ? raw.imageBack : '';
+  if (imageBack) {
     imageBack = imageBack.replace(/^[\\/]?(src[\\/]assets[\\/]images[\\/])/i, '/images/').replace(/\\/g, '/');
     if (!imageBack.startsWith('http') && !imageBack.startsWith('data:') && !imageBack.startsWith('/') && (imageBack.endsWith('.jpg') || imageBack.endsWith('.png') || imageBack.endsWith('.webp'))) {
       imageBack = '/images/' + imageBack;
     }
   }
-  const isCustomUploadedBack =
-    typeof imageBack === 'string' &&
-    (imageBack.startsWith('data:image/') ||
-      imageBack.startsWith('blob:') ||
-      (imageBack.startsWith('http') && !imageBack.includes('1579783902614')));
-
-  const isBackCorruptedBanner =
-    typeof imageBack === 'string' &&
-    (imageBack.includes('/images/franchises/') || imageBack.includes('_banner.jpg'));
-
-  if (!isCustomUploadedBack && typeof imageBack === 'string' && isBackCorruptedBanner) {
-    imageBack = fallback.imageBack || '';
-    needsDbSync = true;
-  }
-
-  const sanitizedImageBack =
-    typeof imageBack === 'string'
-      ? imageBack
-      : typeof fallback.imageBack === 'string' && !fallback.imageBack.includes('banner')
-      ? fallback.imageBack
-      : '';
 
   const isPopUpScale =
     raw.id === 'fig-dan-01' || // Momo Ayase
@@ -142,66 +102,47 @@ function sanitizeProduct(raw: any): { product: Product; needsDbSync: boolean } {
     raw.id === 'fig-ds-03' || // Zenitsu Agatsuma
     raw.id === 'fig-ds-01' || // Tanjiro Kamado
     raw.id === 'fig-dn-03' || // Light Yagami
-    (raw.figureType === 'standard' && (raw.titleKa?.includes('Pop Up') || fallback.scale?.includes('Pop Up')));
+    (raw.figureType === 'standard' && (raw.titleKa?.includes('Pop Up') || raw.scale?.includes('Pop Up')));
 
-  const isChibi = !isPopUpScale && (raw.figureType === 'minifigure' || (!raw.figureType && fallback.figureType === 'minifigure'));
-  
-  // Respect user-edited prices if explicitly provided, else fallback to standard defaults
+  const isChibi = !isPopUpScale && (raw.figureType === 'minifigure' || !raw.figureType);
+
   const expectedPrice = typeof raw.price === 'number' && raw.price > 0 ? raw.price : (isChibi ? 12 : isPopUpScale ? 29 : 12);
   const expectedOriginalPrice = typeof raw.originalPrice === 'number' && raw.originalPrice > 0 ? raw.originalPrice : (isChibi ? 15 : isPopUpScale ? 35 : raw.originalPrice);
 
-  // Preserve user-customized titles and descriptions
-  const titleKa = raw.titleKa && typeof raw.titleKa === 'string' && raw.titleKa.trim() !== '' ? raw.titleKa : fallback.titleKa;
-  const titleEn = raw.titleEn && typeof raw.titleEn === 'string' && raw.titleEn.trim() !== '' ? raw.titleEn : fallback.titleEn;
-  const descriptionKa = raw.descriptionKa && typeof raw.descriptionKa === 'string' && raw.descriptionKa.trim() !== '' ? raw.descriptionKa : fallback.descriptionKa;
-  const descriptionEn = raw.descriptionEn && typeof raw.descriptionEn === 'string' && raw.descriptionEn.trim() !== '' ? raw.descriptionEn : fallback.descriptionEn;
-
   const product: Product = {
     ...raw,
-    id: raw.id || fallback.id,
-    titleKa,
-    titleEn,
-    animeSeries: raw.animeSeries || fallback.animeSeries,
-    characterKa: raw.characterKa || fallback.characterKa,
-    characterEn: raw.characterEn || fallback.characterEn,
-    heightCm: raw.heightCm || fallback.heightCm,
-    scale: raw.scale || (isPopUpScale ? (fallback.scale || 'Pop Up Scale') : (isChibi ? 'Chibi Style' : fallback.scale)),
+    id: raw.id || '',
+    titleKa: typeof raw.titleKa === 'string' ? raw.titleKa : '',
+    titleEn: typeof raw.titleEn === 'string' ? raw.titleEn : '',
+    animeSeries: raw.animeSeries || 'jjk',
+    characterKa: raw.characterKa || '',
+    characterEn: raw.characterEn || '',
+    heightCm: Number(raw.heightCm) || 8,
+    scale: raw.scale || (isPopUpScale ? 'Pop Up Scale' : (isChibi ? 'Chibi Style' : undefined)),
     material: raw.material || 'PVC/ABS',
     price: expectedPrice,
     originalPrice: expectedOriginalPrice,
-    onSale: isChibi || isPopUpScale ? true : !!raw.onSale,
+    onSale: raw.onSale !== undefined ? !!raw.onSale : (isChibi || isPopUpScale),
     imageFront,
-    imageBack: sanitizedImageBack,
-    detailImages: Array.isArray(raw.detailImages) ? raw.detailImages : (fallback.detailImages || []),
-    isFeatured: raw.isFeatured !== undefined ? raw.isFeatured : fallback.isFeatured,
-    isLimitedEdition: raw.isLimitedEdition !== undefined ? raw.isLimitedEdition : fallback.isLimitedEdition,
-    inStock: raw.inStock !== undefined ? raw.inStock : true,
-    manufacturer: raw.manufacturer || fallback.manufacturer || 'Bandai Spirits',
-    figureType: raw.figureType || (isPopUpScale ? 'standard' : (isChibi ? 'minifigure' : 'minifigure')),
-    descriptionKa,
-    descriptionEn,
+    imageBack,
+    detailImages: Array.isArray(raw.detailImages) ? raw.detailImages : [],
+    isFeatured: !!raw.isFeatured,
+    isLimitedEdition: !!raw.isLimitedEdition,
+    inStock: raw.inStock !== undefined ? !!raw.inStock : true,
+    manufacturer: raw.manufacturer || 'Bandai Spirits',
+    figureType: raw.figureType || (isPopUpScale ? 'standard' : 'minifigure'),
+    descriptionKa: typeof raw.descriptionKa === 'string' ? raw.descriptionKa : '',
+    descriptionEn: typeof raw.descriptionEn === 'string' ? raw.descriptionEn : '',
   };
 
   return { product, needsDbSync };
 }
 
 export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [products, setProducts] = useState<Product[]>(() => {
-    const cached = getSyncCachedProducts();
-    if (cached && cached.length > 0) {
-      return cached.map((p) => sanitizeProduct(p).product);
-    }
-    return INITIAL_PRODUCTS.map((p) => sanitizeProduct(p).product);
-  });
-
-  // Asynchronously load from persistent IndexedDB store on boot
-  useEffect(() => {
-    loadProductsFromLocalStore().then((stored) => {
-      if (stored && stored.length > 0) {
-        setProducts(stored.map((p) => sanitizeProduct(p).product));
-      }
-    });
-  }, []);
+  // Always start empty + loading until live Firestore responds so stale/deleted products NEVER flash
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoadingProducts, setIsLoadingProducts] = useState<boolean>(true);
+  const hasFirestoreLoadedRef = useRef(false);
 
   const [articles, setArticles] = useState<Article[]>(() => {
     return INITIAL_ARTICLES;
@@ -235,46 +176,65 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
     return [];
   });
 
-  // Real-time Firestore sync for Products with auto-healing and local cache
+  // Real-time Firestore sync for Products (single source of truth; offline fallback only on error)
   useEffect(() => {
     const unsubscribe = onSnapshot(
       collection(db, 'products'),
       (snapshot) => {
-        if (snapshot.empty) {
-          // Seed database if empty
-          const batch = writeBatch(db);
-          INITIAL_PRODUCTS.forEach((p) => {
-            const sanitized = sanitizeProduct(p).product;
-            batch.set(doc(db, 'products', p.id), cleanProductForFirestore(sanitized));
-          });
-          batch.commit().catch((err) => handleFirestoreError(err, OperationType.WRITE, 'products'));
-        } else {
-          let batchSyncNeeded = false;
-          const repairBatch = writeBatch(db);
+        hasFirestoreLoadedRef.current = true;
+        const loadedProducts: Product[] = snapshot.docs.map((d) => {
+          const data = { ...d.data(), id: d.id };
+          return sanitizeProduct(data).product;
+        });
 
-          const loadedProducts: Product[] = snapshot.docs.map((d) => {
-            const data = { ...d.data(), id: d.id };
-            const { product, needsDbSync } = sanitizeProduct(data);
-            if (needsDbSync) {
-              batchSyncNeeded = true;
-              repairBatch.set(doc(db, 'products', product.id), cleanProductForFirestore(product));
+        setProducts(loadedProducts);
+        setIsLoadingProducts(false);
+
+        // Keep cart synchronized with live Firestore products (drop deleted items & refresh updated photos/prices)
+        setCart((prevCart) => {
+          if (prevCart.length === 0) return prevCart;
+          const liveMap = new Map(loadedProducts.map((p) => [p.id, p]));
+          let changed = false;
+          const nextCart: CartItem[] = [];
+          for (const item of prevCart) {
+            const liveProd = liveMap.get(item.product.id);
+            if (!liveProd) {
+              changed = true;
+              continue;
             }
-            return product;
-          });
-
-          if (batchSyncNeeded) {
-            repairBatch
-              .commit()
-              .then(() => console.log('Firestore products auto-healed'))
-              .catch((err) => console.warn('Could not batch heal Firestore:', err));
+            if (
+              liveProd.imageFront !== item.product.imageFront ||
+              liveProd.price !== item.product.price ||
+              liveProd.titleKa !== item.product.titleKa
+            ) {
+              changed = true;
+              nextCart.push({ ...item, product: liveProd });
+            } else {
+              nextCart.push(item);
+            }
           }
+          return changed ? nextCart : prevCart;
+        });
 
-          setProducts(loadedProducts);
-          saveProductsToLocalStore(loadedProducts);
-        }
+        // Save in background purely for offline fallback & device backup
+        saveProductsToLocalStore(loadedProducts);
       },
       (error) => {
         handleFirestoreError(error, OperationType.GET, 'products');
+        // Only fall back to local cache if Firestore failed before ever delivering live data
+        if (!hasFirestoreLoadedRef.current) {
+          loadProductsFromLocalStore()
+            .then((stored) => {
+              if (!hasFirestoreLoadedRef.current && stored && stored.length > 0) {
+                setProducts(stored.map((p) => sanitizeProduct(p).product));
+              }
+            })
+            .finally(() => {
+              setIsLoadingProducts(false);
+            });
+        } else {
+          setIsLoadingProducts(false);
+        }
       }
     );
 
@@ -388,7 +348,9 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const resetToDefaultData = async () => {
     try {
-      const defaultProducts = INITIAL_PRODUCTS.map((p) => sanitizeProduct(p).product);
+      const mod = await import('../data/initialProducts.json');
+      const seedList = (mod.default || []) as Product[];
+      const defaultProducts = seedList.map((p) => sanitizeProduct(p).product);
       setProducts(defaultProducts);
       saveProductsToLocalStore(defaultProducts);
 
@@ -530,6 +492,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
     <ProductContext.Provider
       value={{
         products,
+        isLoadingProducts,
         articles,
         cart,
         wishlist,

@@ -21,7 +21,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   onSelectSeries,
 }) => {
   const { lang, t } = useLanguage();
-  const { products } = useProducts();
+  const { products, isLoadingProducts } = useProducts();
   const [query, setQuery] = useState('');
 
   // Keyboard shortcut '/' to toggle search
@@ -128,6 +128,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               <div className="py-8 text-center text-slate-400 text-xs font-mono">
                 <Sparkles className="w-6 h-6 mx-auto mb-2 text-slate-300" />
                 {t('ჩაწერეთ პერსონაჟის სახელი ძებნის დასაწყებად', 'Type a character name or anime series to search')}
+              </div>
+            ) : isLoadingProducts ? (
+              <div className="py-8 text-center text-slate-500 text-xs font-mono flex flex-col items-center gap-2">
+                <div className="w-6 h-6 rounded-full border-2 border-slate-200 border-t-[#ff0055] animate-spin" />
+                <span>{t('ფიგურები იტვირთება...', 'Loading figures...')}</span>
               </div>
             ) : filtered.length === 0 ? (
               <div className="py-6 px-4 text-center font-mono space-y-3 bg-slate-50/70 border border-slate-200 rounded-2xl my-2">

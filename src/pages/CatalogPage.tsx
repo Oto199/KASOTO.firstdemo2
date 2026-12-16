@@ -18,6 +18,7 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/ProductCard';
+import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 import { Product, AnimeSeries, FilterState } from '../types';
 import { FRANCHISES } from '../data/initialData';
 import { SafeImage } from '../components/SafeImage';
@@ -35,7 +36,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
   onDirectOrder,
 }) => {
   const { lang, t } = useLanguage();
-  const { products, wishlist, toggleWishlist, isWishlisted } = useProducts();
+  const { products, isLoadingProducts, wishlist, toggleWishlist, isWishlisted } = useProducts();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showWishlistOnly, setShowWishlistOnly] = useState(initialSeries === 'wishlist');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -112,8 +113,8 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-300">
         <div>
-          <div className="text-xs font-mono text-rose-600 uppercase tracking-wider mb-1 font-bold">
-            KASOTO CATALOG
+          <div className="text-xs font-mono text-[#14532d] uppercase tracking-wider mb-1 font-bold">
+            KASOTO HOLIDAY CATALOG ❄
           </div>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight font-brand">
             {showWishlistOnly
@@ -121,7 +122,9 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               : t('ანიმეს ფიგურების კატალოგი', 'Anime Collectibles Catalog')}
           </h1>
           <p className="text-xs font-mono text-slate-500 mt-1">
-            {t(`სულ მოიძებნა ${filteredProducts.length} ფიგურა`, `Showing ${filteredProducts.length} collectibles`)}
+            {isLoadingProducts
+              ? t('კატალოგი იტვირთება...', 'Loading catalog...')
+              : t(`სულ მოიძებნა ${filteredProducts.length} ფიგურა`, `Showing ${filteredProducts.length} collectibles`)}
           </p>
         </div>
 
@@ -201,18 +204,18 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
         href="https://instagram.com/kasoto.shop/"
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-50/70 via-white to-slate-50 border border-slate-200 hover:border-rose-400 text-xs font-mono text-slate-700 hover:text-rose-600 transition-all shadow-xs"
+        className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-50/75 via-white to-red-50/60 border border-emerald-900/15 hover:border-[#c81e3a] text-xs font-mono text-slate-700 hover:text-[#c81e3a] transition-all shadow-xs"
       >
         <div className="flex items-center gap-2">
-          <span className="text-rose-500 font-bold">✦</span>
-          <span className="font-semibold text-slate-900 group-hover:text-rose-600 transition-colors">
+          <span className="text-[#14532d] font-bold">❄</span>
+          <span className="font-semibold text-slate-900 group-hover:text-[#c81e3a] transition-colors">
             {t(
               'ვერ იპოვე სასურველი ფიგურა? ჩვენ შეგვიძლია დაგეხმაროთ მის ჩამოტანაში →',
               "Can't find your desired figure? We can help import it →"
             )}
           </span>
         </div>
-        <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-600 font-mono shrink-0">
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold text-[#c81e3a] font-mono shrink-0">
           <Instagram className="w-3.5 h-3.5" />
           <span>@kasoto.shop</span>
         </span>
@@ -224,7 +227,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
           onClick={() => setFilters({ ...filters, series: 'all' })}
           className={`px-3 py-1.5 rounded-full border text-xs font-mono font-bold transition-all shrink-0 cursor-pointer ${
             filters.series === 'all'
-              ? 'bg-rose-600 text-white border-rose-500 shadow-xs'
+              ? 'bg-[#c81e3a] text-white border-[#c81e3a] shadow-xs'
               : 'bg-white border-slate-300 text-slate-700 shadow-xs'
           }`}
         >
@@ -432,7 +435,13 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
 
         {/* Right Catalog Results */}
         <div className="lg:col-span-9 space-y-6">
-          {filteredProducts.length === 0 ? (
+          {isLoadingProducts ? (
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <ProductCardSkeleton key={idx} />
+              ))}
+            </div>
+          ) : filteredProducts.length === 0 ? (
             <div className="p-8 sm:p-12 bg-white border border-slate-300 rounded-3xl text-center font-mono shadow-xs relative overflow-hidden">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-80 bg-rose-50/80 rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -458,7 +467,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     href="https://instagram.com/kasoto.shop/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-6 py-3.5 bg-[#ff0055] hover:bg-[#e6004c] text-white font-mono font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                    className="w-full sm:w-auto px-6 py-3.5 bg-[#c81e3a] hover:bg-[#a6162e] text-white font-mono font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                   >
                     <Instagram className="w-4 h-4 text-white" />
                     <span>{t('მოგვწერე სასურველი ფიგურა', 'Request Desired Figure')}</span>

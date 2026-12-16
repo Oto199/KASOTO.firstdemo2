@@ -36,7 +36,7 @@ function openDB(): Promise<IDBDatabase | null> {
 }
 
 export async function saveProductsToLocalStore(products: any[]): Promise<void> {
-  // 1. Save to IndexedDB (unlimited storage for high-res device photos)
+  // Save asynchronously to IndexedDB (non-blocking, quota-friendly offline fallback)
   try {
     const db = await openDB();
     if (db) {
@@ -46,13 +46,6 @@ export async function saveProductsToLocalStore(products: any[]): Promise<void> {
     }
   } catch (err) {
     console.warn('IndexedDB write error:', err);
-  }
-
-  // 2. Also try localStorage as fast sync backup (if quota allows)
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(products));
-  } catch (e) {
-    // If quota exceeded due to large base64 photos, ignore localStorage error safely
   }
 }
 

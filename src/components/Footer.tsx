@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Truck, Instagram, Send, MapPin, Phone, Mail, Zap, ExternalLink } from 'lucide-react';
+import { Gift, Truck, Instagram, Zap, Snowflake } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { KasotoLogo } from './KasotoLogo';
 
@@ -11,26 +11,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { lang, t } = useLanguage();
 
   return (
-    <footer className="bg-slate-50 border-t border-slate-200 text-slate-600 font-sans pt-12 pb-8">
+    <footer className="bg-slate-50 border-t border-emerald-900/15 text-slate-600 font-sans pt-12 pb-8 relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#14532d] via-[#d4a24c] to-[#c81e3a]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Top 3 Guarantee Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
           <div className="p-4 bg-white border border-slate-200 rounded-2xl flex items-center gap-3 shadow-xs">
-            <div className="p-3 bg-rose-50 text-rose-600 rounded-xl shrink-0 border border-rose-200">
-              <ShieldCheck className="w-6 h-6" />
+            <div className="p-3 bg-red-50 text-[#c81e3a] rounded-xl shrink-0 border border-red-200">
+              <Gift className="w-6 h-6" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-slate-900 font-mono">
-                {t('მაღალი ხარისხი', 'High Quality Standards')}
+                {t('საახალწლო საჩუქრის შეფუთვა', 'Gift-Ready Collector Quality')}
               </h4>
               <p className="text-xs text-slate-500 mt-0.5">
-                {t('დეტალიზებული ფიგურები და ხარისხიანი შეფუთვა', 'Detailed figures & careful collector packaging')}
+                {t('დეტალიზებული ფიგურები და უსაფრთხო სასაჩუქრე შეფუთვა', 'Detailed figures & careful gift-ready packaging')}
               </p>
             </div>
           </div>
 
           <div className="p-4 bg-white border border-slate-200 rounded-2xl flex items-center gap-3 shadow-xs">
-            <div className="p-3 bg-blue-50 text-blue-600 rounded-xl shrink-0 border border-blue-200">
+            <div className="p-3 bg-emerald-50 text-[#14532d] rounded-xl shrink-0 border border-emerald-200">
               <Truck className="w-6 h-6" />
             </div>
             <div>
@@ -38,13 +39,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 {t('მიწოდება თბილისში', 'Tbilisi-Wide Delivery')}
               </h4>
               <p className="text-xs text-slate-500 mt-0.5">
-                {t('მიწოდება ნებისმიერ ლოკაციაზე თბილისში', 'Delivery to any location across Tbilisi')}
+                {t('სწრაფი საახალწლო მიწოდება ნებისმიერ ლოკაციაზე თბილისში', 'Fast holiday delivery to any location across Tbilisi')}
               </p>
             </div>
           </div>
 
           <div className="p-4 bg-white border border-slate-200 rounded-2xl flex items-center gap-3 shadow-xs">
-            <div className="p-3 bg-purple-50 text-purple-600 rounded-xl shrink-0 border border-purple-200">
+            <div className="p-3 bg-amber-50 text-amber-700 rounded-xl shrink-0 border border-amber-200">
               <Zap className="w-6 h-6" />
             </div>
             <div>
@@ -207,14 +208,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         {/* Bottom Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500 gap-4">
-          <div>
-            © 2026 KASOTO Tbilisi. {t('ყველა უფლება დაცულია.', 'All rights reserved.')}
+          <div className="flex items-center gap-2">
+            <Snowflake className="w-3.5 h-3.5 text-[#14532d]" />
+            <span>© 2026–2027 KASOTO Tbilisi. {t('გილოცავთ დამდეგ შობა-ახალ წელს!', 'Happy Holidays & New Year!')}</span>
           </div>
 
           <div className="flex items-center gap-4">
             <span>Anime Figure Hub</span>
-            <span>•</span>
-            <span className="text-slate-700 font-bold">Tbilisi • Georgia</span>
+            <span>·</span>
+            <span className="text-slate-700 font-bold">Tbilisi · Georgia</span>
           </div>
         </div>
       </div>

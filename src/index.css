@@ -132,19 +132,52 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e11d48;
+  background: #c81e3a;
 }
 
-/* Cyber Pulse Keyframes aligned to Kasoto Logo Crimson & Rose */
+/* Cyber Pulse Keyframes aligned to Kasoto Holiday Crimson & Gold */
 @keyframes cyberGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 6px rgba(225, 29, 72, 0.4));
+    filter: drop-shadow(0 0 6px rgba(200, 30, 58, 0.35));
   }
   50% {
-    filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.6));
+    filter: drop-shadow(0 0 12px rgba(212, 162, 76, 0.55));
   }
 }
 
 .animate-cyber-glow {
   animation: cyberGlow 3s infinite ease-in-out;
 }
+
+/* Subtle GPU-composited Christmas & New Year Snowfall */
+@keyframes holidaySnowfall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 104vh, 0);
+  }
+}
+
+.holiday-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #dbeafe 65%, rgba(147, 197, 253, 0.55) 100%);
+  box-shadow: 0 0 4px rgba(148, 163, 184, 0.35);
+  will-change: transform;
+  animation-name: holidaySnowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snowflake {
+    animation: none;
+    display: none;
+  }
+}
+

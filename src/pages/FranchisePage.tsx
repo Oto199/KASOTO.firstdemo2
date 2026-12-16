@@ -4,6 +4,7 @@ import { Sparkles, ArrowLeft, ShieldCheck, Truck, Zap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
 import { ProductCard } from '../components/ProductCard';
+import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 import { Product, AnimeSeries } from '../types';
 import { FRANCHISES } from '../data/initialData';
 import { CustomFigureRequestBanner } from '../components/CustomFigureRequestBanner';
@@ -22,7 +23,7 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
   onDirectOrder,
 }) => {
   const { lang, t } = useLanguage();
-  const { products } = useProducts();
+  const { products, isLoadingProducts } = useProducts();
   const meta = FRANCHISES[seriesId] || FRANCHISES.jjk;
   const [selectedCharacter, setSelectedCharacter] = useState<string>('all');
 
@@ -88,7 +89,11 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
           </p>
 
           <div className="pt-2 flex items-center gap-4 text-xs font-mono text-slate-500">
-            <span>{seriesProducts.length} {t('ორიგინალი ფიგურა მარაგში', 'Authentic figures in stock')}</span>
+            <span>
+              {isLoadingProducts
+                ? t('იტვირთება...', 'Loading...')
+                : `${seriesProducts.length} ${t('ორიგინალი ფიგურა მარაგში', 'Authentic figures in stock')}`}
+            </span>
             <span>•</span>
             <span>Tbilisi Hub Express</span>
           </div>
@@ -127,14 +132,16 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
 
         {/* Figures Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-          {displayedProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onQuickView={onQuickView}
-              onDirectOrder={onDirectOrder}
-            />
-          ))}
+          {isLoadingProducts
+            ? Array.from({ length: 4 }).map((_, idx) => <ProductCardSkeleton key={idx} />)
+            : displayedProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onQuickView={onQuickView}
+                  onDirectOrder={onDirectOrder}
+                />
+              ))}
         </div>
 
         {/* Custom Sourcing Request Banner */}

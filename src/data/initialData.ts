@@ -1,5 +1,4 @@
 import { Product, Article, AnimeSeries } from '../types';
-import initialProductsData from './initialProducts.json';
 
 export interface FranchiseMeta {
   id: AnimeSeries;
@@ -154,8 +153,8 @@ export const FIGURE_TYPES: Record<'minifigure' | 'standard' | 'masterlise' | 'ot
     badgeKa: 'ჩიბი მინი (7-10 სმ)',
     badgeEn: 'Chibi Mini (7-10 cm)',
     heightRange: '7-10 cm',
-    descriptionKa: 'კომპაქტური სამუშაო მაგიდის მინი-ფიგურები, სასკოლო აქციით 12 ლარი',
-    descriptionEn: 'Compact desktop mini-figures on Back-to-School sale for 12 GEL',
+    descriptionKa: 'კომპაქტური სამუშაო მაგიდის მინი-ფიგურები, საახალწლო აქციით 12 ლარი',
+    descriptionEn: 'Compact desktop mini-figures on Christmas & New Year sale for 12 GEL',
   },
   standard: {
     id: 'standard',
@@ -164,8 +163,8 @@ export const FIGURE_TYPES: Record<'minifigure' | 'standard' | 'masterlise' | 'ot
     badgeKa: 'Pop Up Scale (14-16 სმ)',
     badgeEn: 'Pop Up Scale (14-16 cm)',
     heightRange: '14-16 cm',
-    descriptionKa: 'საშუალო ზომის დეტალური Pop Up Scale ფიგურები, სასკოლო აქციით 29 ლარი (35-ის ნაცვლად)',
-    descriptionEn: 'Mid-scale authentic Pop Up Scale figures on Back-to-School sale for 29 GEL (instead of 35 GEL)',
+    descriptionKa: 'საშუალო ზომის დეტალური Pop Up Scale ფიგურები, საახალწლო აქციით 29 ლარი (35-ის ნაცვლად)',
+    descriptionEn: 'Mid-scale authentic Pop Up Scale figures on Christmas & New Year sale for 29 GEL (instead of 35 GEL)',
   },
   masterlise: {
     id: 'masterlise',
@@ -195,7 +194,7 @@ const HXH_IMG = '/images/hxh_banner_1789475538945.jpg';
 const OP_IMG = '/images/onepiece_banner_1789475552696.jpg';
 const NARUTO_IMG = '/images/naruto_banner_1789475524340.jpg';
 
-export const INITIAL_PRODUCTS: Product[] = initialProductsData as Product[];
+export const INITIAL_PRODUCTS: Product[] = [];
 
 export const INITIAL_ARTICLES: Article[] = [
   {

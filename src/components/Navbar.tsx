@@ -112,7 +112,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const franchises = Object.keys(FRANCHISES) as AnimeSeries[];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-300 shadow-xs">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/15 shadow-xs">
+      {/* Subtle Holiday Garland Hairline */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#14532d] via-[#c81e3a] to-[#d4a24c]" />
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
@@ -129,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigate('home')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'home'
-                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                ? 'text-[#c81e3a] bg-red-50 border border-red-200 font-black'
                 : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
@@ -140,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigate('catalog')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'catalog'
-                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                ? 'text-[#c81e3a] bg-red-50 border border-red-200 font-black'
                 : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
@@ -153,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setFranchiseMenuOpen(!franchiseMenuOpen)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono flex items-center gap-1.5 transition-colors cursor-pointer ${
                 currentTab === 'series'
-                  ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                  ? 'text-[#c81e3a] bg-red-50 border border-red-200 font-black'
                   : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
               }`}
             >
@@ -196,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigate('journal')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'journal'
-                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                ? 'text-[#c81e3a] bg-red-50 border border-red-200 font-black'
                 : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
@@ -207,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigate('about')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-colors cursor-pointer ${
               currentTab === 'about'
-                ? 'text-rose-600 bg-rose-50 border border-rose-300 font-black'
+                ? 'text-[#c81e3a] bg-red-50 border border-red-200 font-black'
                 : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}
           >
@@ -233,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl border border-slate-300 text-xs font-mono transition-colors cursor-pointer"
             title="Search (/)"
           >
-            <Search className="w-4 h-4 text-rose-600" />
+            <Search className="w-4 h-4 text-[#c81e3a]" />
             <span className="hidden sm:inline font-bold">{t('ძებნა', 'Search')}</span>
             <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] bg-white border border-slate-300 text-slate-700 rounded font-bold">
               /
@@ -243,12 +245,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Wishlist Icon - Hidden on mobile, visible on sm+ */}
           <button
             onClick={() => onNavigate('catalog', 'wishlist')}
-            className="hidden sm:flex relative p-2 bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-rose-600 rounded-xl border border-slate-300 transition-colors cursor-pointer items-center justify-center"
+            className="hidden sm:flex relative p-2 bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-[#c81e3a] rounded-xl border border-slate-300 transition-colors cursor-pointer items-center justify-center"
             title={t('სურვილების სია', 'Wishlist')}
           >
-            <Heart className="w-4 h-4 text-rose-600" />
+            <Heart className="w-4 h-4 text-[#c81e3a]" />
             {wishlist.length > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center font-mono shadow-xs">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#c81e3a] text-white text-[10px] font-bold flex items-center justify-center font-mono shadow-xs">
                 {wishlist.length}
               </span>
             )}
@@ -257,12 +259,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Order Bag Button - Hidden on mobile, visible on sm+ */}
           <button
             onClick={onOpenCart}
-            className="hidden sm:flex relative items-center gap-2 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-600 font-mono text-xs font-bold rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="hidden sm:flex relative items-center gap-2 px-3 py-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-[#c81e3a] font-mono text-xs font-bold rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
           >
-            <ShoppingBag className="w-4 h-4 text-rose-600" />
+            <ShoppingBag className="w-4 h-4 text-[#c81e3a]" />
             <span className="hidden sm:inline font-black">₾</span>
             {cartCount > 0 && (
-              <span className="px-1.5 py-0.5 text-[10px] bg-[#e11d48] text-white font-black rounded-md shadow-xs">
+              <span className="px-1.5 py-0.5 text-[10px] bg-[#c81e3a] text-white font-black rounded-md shadow-xs">
                 {cartCount}
               </span>
             )}
