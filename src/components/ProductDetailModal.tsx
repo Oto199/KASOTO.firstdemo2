@@ -11,6 +11,8 @@ import {
   Heart,
   ChevronRight,
   Check,
+  Gift,
+  Share2,
 } from 'lucide-react';
 import { Product } from '../types';
 import { useLanguage } from '../context/LanguageContext';
@@ -38,11 +40,38 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const { lang, t } = useLanguage();
   const { products, addToCart, toggleWishlist, isWishlisted } = useProducts();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [addedToBag, setAddedToBag] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
 
-  // Reset selected thumbnail when product changes
+  // Reset selected thumbnail and feedback states when product changes
   React.useEffect(() => {
     setSelectedImage(null);
+    setAddedToBag(false);
+    setLinkCopied(false);
   }, [product?.id]);
+
+  const handleCopyProductLink = () => {
+    if (!product) return;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#product=${product.id}`;
+    try {
+      if (navigator?.clipboard?.writeText) {
+        navigator.clipboard.writeText(shareUrl);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = shareUrl;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   if (!isOpen || !product) return null;
 
@@ -82,8 +111,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           className="relative w-full max-w-4xl bg-white border border-slate-300 rounded-3xl shadow-2xl overflow-hidden my-auto"
         >
-          {/* Top Neon Border Bar */}
-          <div className="h-1.5 bg-gradient-to-r from-rose-600 via-[#e11d48] to-purple-600" />
+          {/* Top Holiday Accent Bar */}
+          <div className="h-1.5 bg-gradient-to-r from-[#14532d] via-[#d4a24c] to-[#c81e3a]" />
 
           {/* Close Button */}
           <button
@@ -106,9 +135,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     className="w-full h-full object-cover object-center transition-all duration-300"
                   />
                   {hasDiscount && (
-                    <div className="absolute top-3 left-3 px-3 py-1.5 bg-[#dc2626] text-[#fef08a] text-xs font-mono font-black rounded-lg shadow-sm border border-red-500 flex items-center gap-1.5 tracking-wider uppercase">
+                    <div className="absolute top-3 left-3 px-3 py-1.5 bg-[#c81e3a] text-[#fef08a] text-xs font-mono font-black rounded-lg shadow-sm border border-amber-300/40 flex items-center gap-1.5 tracking-wider uppercase">
                       <Sparkles className="w-3.5 h-3.5 text-[#fef08a]" />
-                      -20% SALE
+                      -{discountPct}% SALE
                     </div>
                   )}
 
@@ -119,16 +148,33 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     </div>
                   )}
 
-                  <button
-                    onClick={() => toggleWishlist(product.id)}
-                    className={`absolute top-3 right-3 p-2.5 rounded-full border backdrop-blur-md transition-all cursor-pointer shadow-xs ${
-                      favorited
-                        ? 'bg-rose-50 border-rose-400 text-rose-600'
-                        : 'bg-white border-slate-300 text-slate-600 hover:text-rose-600 hover:border-slate-800'
-                    }`}
-                  >
-                    <Heart className={`w-5 h-5 ${favorited ? 'fill-current' : ''}`} />
-                  </button>
+                  <div className="absolute top-3 right-3 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyProductLink}
+                      className={`p-2.5 rounded-full border backdrop-blur-md transition-all cursor-pointer shadow-xs ${
+                        linkCopied
+                          ? 'bg-emerald-50 border-[#14532d]/40 text-[#14532d]'
+                          : 'bg-white/95 border-slate-300 text-slate-600 hover:text-[#14532d] hover:border-slate-800'
+                      }`}
+                      title={t('ბმულის კოპირება', 'Copy share link')}
+                    >
+                      {linkCopied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleWishlist(product.id)}
+                      className={`p-2.5 rounded-full border backdrop-blur-md transition-all cursor-pointer shadow-xs ${
+                        favorited
+                          ? 'bg-red-50 border-red-300 text-[#c81e3a]'
+                          : 'bg-white/95 border-slate-300 text-slate-600 hover:text-[#c81e3a] hover:border-slate-800'
+                      }`}
+                      title={t('სურვილების სია', 'Wishlist')}
+                    >
+                      <Heart className={`w-4 h-4 ${favorited ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Thumbnails */}
@@ -140,7 +186,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         onClick={() => setSelectedImage(img)}
                         className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer shadow-xs ${
                           activeImage === img
-                            ? 'border-rose-600 ring-2 ring-rose-200'
+                            ? 'border-[#c81e3a] ring-2 ring-red-200'
                             : 'border-slate-300 hover:border-slate-800'
                         }`}
                       >
@@ -208,12 +254,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="flex items-baseline gap-1.5 font-mono">
-                        <span className="text-rose-600 font-bold text-xl">₾</span>
+                      <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
+                        <span className="text-[#c81e3a] font-bold text-xl">₾</span>
                         <span className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">{currentPrice}</span>
                         <span className="text-xs text-slate-500 font-semibold">GEL</span>
                         {hasDiscount && (
-                          <span className="px-2.5 py-0.5 bg-[#dc2626] text-[#fef08a] text-xs font-mono font-black rounded-md shadow-xs border border-red-500 tracking-wider uppercase ml-2">
+                          <span className="px-2.5 py-0.5 bg-[#c81e3a] text-[#fef08a] text-xs font-mono font-black rounded-md shadow-xs border border-amber-300/40 tracking-wider uppercase ml-2">
                             -{discountPct}% SALE
                           </span>
                         )}
@@ -222,8 +268,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                     <div className="text-right">
                       <div className="text-xs font-mono text-slate-500">{t('სტატუსი', 'Availability')}</div>
-                      <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-300 mt-1">
-                        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-[#14532d] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 mt-1">
+                        <Check className="w-3.5 h-3.5 text-[#14532d]" />
                         {t('მარაგშია (თბილისი)', 'In Stock (Tbilisi)')}
                       </div>
                     </div>
@@ -285,27 +331,48 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       onClose();
                       onOpenDirectOrder(product);
                     }}
-                    className="w-full py-3.5 px-4 bg-[#ff0055] hover:bg-[#e6004c] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer font-brand tracking-wide"
+                    className="w-full py-3.5 px-4 bg-[#c81e3a] hover:bg-[#a6162e] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer font-brand tracking-wide"
                   >
                     <Instagram className="w-4 h-4 text-white" />
                     <span>{t('შეკვეთა Instagram-ზე', 'Order on Instagram')}</span>
                   </button>
 
-                  {/* Secondary Action: Add to Bag */}
+                  {/* Secondary Action: Add to Bag with Instant Confirmation */}
                   <button
                     id="modal-secondary-add-to-bag-btn"
                     onClick={() => {
                       addToCart(product);
+                      setAddedToBag(true);
+                      window.setTimeout(() => setAddedToBag(false), 1800);
                     }}
-                    className="w-full py-3 bg-slate-900 hover:bg-rose-600 text-white font-mono text-xs sm:text-sm font-semibold rounded-xl border border-slate-800 hover:border-rose-500 flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                    className={`w-full py-3 font-mono text-xs sm:text-sm font-semibold rounded-xl border flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer ${
+                      addedToBag
+                        ? 'bg-emerald-50 text-[#14532d] border-[#14532d]/40'
+                        : 'bg-[#14532d] hover:bg-[#0f3f22] text-white border-[#14532d]'
+                    }`}
                   >
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>{t('კალათაში დამატება', 'Add to Bag')}</span>
+                    {addedToBag ? (
+                      <>
+                        <Check className="w-4 h-4 text-[#14532d]" />
+                        <span>{t('კალათაში დაემატა!', 'Added to Bag!')}</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingBag className="w-4 h-4" />
+                        <span>{t('კალათაში დამატება', 'Add to Bag')}</span>
+                      </>
+                    )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 text-xs font-mono text-slate-500 pt-1">
-                    <Truck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{t('მიწოდება ნებისმიერ ლოკაციაზე თბილისში', 'Delivery across all Tbilisi locations')}</span>
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono text-slate-500 pt-1">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Gift className="w-3.5 h-3.5 text-[#c81e3a]" />
+                      <span>{t('სასაჩუქრე შეფუთვა', 'Gift-ready packaging')}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Truck className="w-3.5 h-3.5 text-[#14532d]" />
+                      <span>{t('მიწოდება თბილისში', 'Fast Tbilisi delivery')}</span>
+                    </span>
                   </div>
                 </div>
               </div>

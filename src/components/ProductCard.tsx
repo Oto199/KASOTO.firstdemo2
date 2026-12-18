@@ -49,7 +49,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       viewport={{ once: true }}
       transition={{ duration: 0.25 }}
       onClick={() => onQuickView(product)}
-      className="group relative bg-white border border-slate-200 hover:border-[#14532d]/60 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col justify-between shadow-xs cursor-pointer select-none h-full"
+      className="group relative bg-white border border-slate-200/90 hover:border-slate-300 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-md flex flex-col justify-between cursor-pointer select-none h-full"
     >
       {/* 1. PRODUCT PHOTO CONTAINER */}
       <div className="relative aspect-[4/5] w-full bg-slate-50 overflow-hidden shrink-0">
@@ -79,7 +79,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-2.5 z-10 flex items-center justify-between pointer-events-none">
           {/* Discount Badge */}
           {hasDiscount ? (
-            <span className="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-mono font-bold bg-[#c81e3a] text-[#fef08a] rounded-md shadow-xs border border-amber-300/40">
+            <span className="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-semibold tabular-nums bg-[#b91c34] text-white rounded-md">
               -{discountPct}%
             </span>
           ) : (
@@ -109,13 +109,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between">
         <div>
           {/* Series / Anime Name */}
-          <p className="text-[10px] sm:text-xs font-mono text-slate-500 font-semibold uppercase tracking-wider truncate mb-0.5">
+          <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate mb-0.5">
             {franchise ? (lang === 'ka' ? franchise.titleKa : franchise.titleEn) : product.animeSeries}
           </p>
 
           {/* Product / Character Title */}
           <h4
-            className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#c81e3a] transition-colors line-clamp-2 h-[2.1rem] sm:h-[2.5rem] leading-snug font-brand"
+            className="text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-[#b91c34] transition-colors line-clamp-2 h-[2.1rem] sm:h-[2.5rem] leading-snug font-brand"
             title={title}
           >
             {title}
@@ -123,7 +123,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* 3. SIZE AND MATERIAL (Secondary Details) */}
           {product.heightCm || product.material ? (
-            <p className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate mt-1">
+            <p className="text-[10px] sm:text-[11px] text-slate-400 truncate mt-1">
               {product.heightCm ? `${product.heightCm} ${t('სმ', 'cm')}` : ''}
               {product.heightCm && product.material ? ' · ' : ''}
               {product.material || ''}
@@ -138,15 +138,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Price */}
           <div className="flex flex-col min-w-0">
             {hasDiscount && originalPrice && (
-              <span className="text-[10px] sm:text-[11px] font-mono text-slate-400 line-through leading-none">
+              <span className="text-[10px] sm:text-[11px] text-slate-400 line-through leading-none tabular-nums">
                 {originalPrice} ₾
               </span>
             )}
-            <div className="flex items-baseline gap-0.5 font-mono tabular-nums">
-              <span className="text-base sm:text-lg font-black text-slate-950 tracking-tight leading-tight">
+            <div className="flex items-baseline gap-0.5 tabular-nums">
+              <span className="text-base sm:text-lg font-bold text-slate-950 tracking-tight leading-tight font-brand">
                 {currentPrice}
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#c81e3a]">₾</span>
+              <span className="text-xs sm:text-sm font-semibold text-[#b91c34]">₾</span>
             </div>
           </div>
 
@@ -158,7 +158,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               onQuickView(product);
             }}
-            className="shrink-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[#c81e3a] hover:bg-[#a6162e] active:scale-95 text-white font-mono font-bold rounded-xl text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shadow-xs hover:shadow transition-all cursor-pointer"
+            className="shrink-0 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[#b91c34] hover:bg-[#991529] active:scale-95 text-white font-semibold rounded-lg text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 transition-colors cursor-pointer"
           >
             <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             <span>{t('შეკვეთა', 'Order')}</span>

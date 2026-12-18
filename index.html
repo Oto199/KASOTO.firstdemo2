@@ -4,52 +4,80 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     
-    <!-- Title & SEO matching metadata.json -->
-    <title>Kasoto - Anime Figures & Collectibles Tbilisi</title>
+    <!-- Title & SEO -->
+    <title>Kasoto — Anime Figures &amp; Collectibles Tbilisi</title>
     <meta
       name="description"
-      content="Futuristic anime figure store & catalog based in Tbilisi, Georgia with authentic Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, One Piece, and JoJo figures across Chibi, Standard (14-16cm), and Masterlise (18-25+cm) scales."
+      content="Kasoto Tbilisi — anime figures from Demon Slayer, Jujutsu Kaisen, Naruto, One Piece, Chainsaw Man &amp; JoJo. Holiday deals from 12 ₾ with fast Tbilisi delivery."
     />
-    
-    <!-- Link-only visibility (prevents public search engine scrapers from indexing) -->
-    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Search Engine Indexing -->
+    <meta name="robots" content="index, follow" />
 
     <!-- OpenGraph / Social Share Previews (WhatsApp, Messenger, Instagram, Telegram) -->
-    <meta property="og:title" content="Kasoto - Anime Figures & Collectibles Tbilisi" />
+    <meta property="og:title" content="Kasoto — Anime Figures &amp; Collectibles Tbilisi" />
     <meta
       property="og:description"
-      content="Futuristic anime figure store & catalog based in Tbilisi, Georgia with authentic Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, One Piece, and JoJo figures across Chibi, Standard (14-16cm), and Masterlise (18-25+cm) scales."
+      content="Kasoto Tbilisi — anime figures from Demon Slayer, Jujutsu Kaisen, Naruto, One Piece, Chainsaw Man &amp; JoJo. Holiday deals from 12 ₾ with fast Tbilisi delivery."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kasoto Shop" />
+    <meta property="og:site_name" content="Kasoto" />
+    <meta property="og:locale" content="ka_GE" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content="/kasoto-logo.png" />
+    <meta property="og:image:alt" content="Kasoto Anime Figures Store Tbilisi" />
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kasoto - Anime Figures & Collectibles Tbilisi" />
+    <meta name="twitter:title" content="Kasoto — Anime Figures &amp; Collectibles Tbilisi" />
     <meta
       name="twitter:description"
-      content="Futuristic anime figure store & catalog based in Tbilisi, Georgia with authentic Demon Slayer, Chainsaw Man, Dandadan, Death Note, JJK, Naruto, One Piece, and JoJo figures across Chibi, Standard (14-16cm), and Masterlise (18-25+cm) scales."
+      content="Kasoto Tbilisi — anime figures from Demon Slayer, Jujutsu Kaisen, Naruto, One Piece, Chainsaw Man &amp; JoJo. Holiday deals from 12 ₾ with fast Tbilisi delivery."
     />
     <meta name="twitter:image" content="/kasoto-logo.png" />
 
+    <!-- Schema.org Structured Data (Store) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Kasoto",
+        "description": "Anime figures and collectibles store in Tbilisi, Georgia featuring Demon Slayer, Jujutsu Kaisen, Naruto, One Piece, Chainsaw Man, Dandadan, Death Note, and JoJo's Bizarre Adventure figures.",
+        "image": "/kasoto-logo.png",
+        "priceRange": "12-100 GEL",
+        "currenciesAccepted": "GEL",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tbilisi",
+          "addressCountry": "GE"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Tbilisi"
+        },
+        "sameAs": [
+          "https://instagram.com/kasoto.shop/"
+        ]
+      }
+    </script>
+
     <!-- Theme & App UI -->
-    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/kasoto-logo.png" />
-    
+
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#0a0a0f] text-slate-100 antialiased overflow-x-hidden">
+  <body class="bg-white text-slate-900 antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

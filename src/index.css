@@ -4,16 +4,21 @@
   body {
     background-color: #ffffff;
     color: #0f172a;
-    font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', 'Noto Sans Georgian', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Distinctive Display / Monospace hierarchy matching Kasoto's identity */
+  /* Sculptural geometric display paired cleanly with Noto Sans Georgian */
   .font-brand {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+    font-family: 'Outfit', 'Noto Sans Georgian', system-ui, sans-serif;
     letter-spacing: -0.02em;
   }
+
+  /* Keep utility .font-mono subtle & readable for Georgian/Latin UI labels + tabular numbers */
   .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'DM Sans', 'Noto Sans Georgian', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
   }
 }
 

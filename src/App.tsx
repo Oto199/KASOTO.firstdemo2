@@ -13,7 +13,6 @@ import { ScaleGuideModal } from './components/ScaleGuideModal';
 import { HomePage } from './pages/HomePage';
 import { CatalogPage } from './pages/CatalogPage';
 import { FranchisePage } from './pages/FranchisePage';
-import { JournalPage } from './pages/JournalPage';
 import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import { Product, AnimeSeries } from './types';
@@ -68,9 +67,12 @@ function AppContent() {
       if (!hash) return;
 
       const [tab, param] = hash.split('/');
-      if (['home', 'catalog', 'series', 'journal', 'about', 'admin'].includes(tab)) {
+      if (['home', 'catalog', 'series', 'about', 'admin'].includes(tab)) {
         setCurrentTab(tab);
         setTabParam(param || undefined);
+      } else if (tab === 'journal') {
+        setCurrentTab('catalog');
+        setTabParam(undefined);
       } else if (hash.startsWith('product=')) {
         const prodId = hash.replace('product=', '');
         const targetProd = products.find((p) => p.id === prodId);
@@ -84,15 +86,28 @@ function AppContent() {
   }, [products]);
 
   const handleNavigate = (tab: string, param?: string) => {
-    setCurrentTab(tab);
-    setTabParam(param);
-    
+    const resolvedTab = tab === 'journal' ? 'catalog' : tab;
+    const resolvedParam = tab === 'journal' ? undefined : param;
+    setCurrentTab(resolvedTab);
+    setTabParam(resolvedParam);
+
+    if (resolvedTab === 'home' && resolvedParam === 'gift-finder') {
+      window.history.replaceState(null, '', '#home');
+      window.setTimeout(() => {
+        const el = document.getElementById('holiday-gift-finder');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+      return;
+    }
+
     // Update hash for shareable links
-    const newHash = param ? `#${tab}/${param}` : `#${tab}`;
+    const newHash = resolvedParam ? `#${resolvedTab}/${resolvedParam}` : `#${resolvedTab}`;
     if (window.location.hash !== newHash) {
       window.history.replaceState(null, '', newHash);
     }
-    
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -143,7 +158,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f8fafc] via-white to-[#f8fafc] text-slate-900 flex flex-col justify-between selection:bg-[#c81e3a] selection:text-white font-sans relative">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-[#b91c34] selection:text-white font-sans relative">
       <SnowfallOverlay />
 
       <Navbar
@@ -179,13 +194,6 @@ function AppContent() {
             onNavigate={handleNavigate}
             onQuickView={(p) => setQuickViewProduct(p)}
             onDirectOrder={handleOpenSingleDirectOrder}
-          />
-        )}
-
-        {currentTab === 'journal' && (
-          <JournalPage
-            selectedArticleId={tabParam}
-            onNavigate={handleNavigate}
           />
         )}
 
