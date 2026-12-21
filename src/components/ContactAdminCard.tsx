@@ -17,32 +17,40 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    contact?: string;
+    message?: string;
+  }>({});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
+    const nextErrors: { name?: string; contact?: string; message?: string } = {};
     if (!name.trim()) {
-      setError(lang === 'ka' ? 'გთხოვთ მიუთითოთ თქვენი სახელი' : 'Please enter your name');
-      return;
+      nextErrors.name = lang === 'ka' ? 'გთხოვთ მიუთითოთ თქვენი სახელი' : 'Please enter your name';
     }
     if (!contact.trim()) {
-      setError(
+      nextErrors.contact =
         lang === 'ka'
           ? 'გთხოვთ მიუთითოთ Instagram/Facebook პროფილი ან ტელეფონი'
-          : 'Please provide your Instagram/Facebook handle or contact'
-      );
-      return;
+          : 'Please provide your Instagram/Facebook handle or contact';
     }
     if (!message.trim()) {
-      setError(
+      nextErrors.message =
         lang === 'ka'
           ? 'გთხოვთ ჩაწეროთ შეტყობინება ან სასურველი ფიგურა'
-          : 'Please enter your message or figure inquiry'
-      );
+          : 'Please enter your message or figure inquiry';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError(Object.values(nextErrors)[0] || '');
       return;
     }
 
+    setFieldErrors({});
     setLoading(true);
     try {
       const msgData = {
@@ -176,50 +184,86 @@ export const ContactAdminCard: React.FC<ContactAdminCardProps> = ({ className = 
 
           {/* Field 1: Name */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
+            <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700">
               {t('სახელი', 'Name')}
             </label>
             <input
+              id="contact-name"
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              aria-invalid={Boolean(fieldErrors.name)}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+              }}
               placeholder={t('თქვენი სახელი...', 'Your name...')}
-              className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none transition-all font-sans"
+              className={`w-full bg-slate-50 border focus:bg-white rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none transition-all font-sans ${
+                fieldErrors.name
+                  ? 'border-[#b91c34] ring-1 ring-[#b91c34]/20'
+                  : 'border-slate-300 focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20'
+              }`}
             />
+            {fieldErrors.name && (
+              <p className="text-xs text-[#b91c34]">{fieldErrors.name}</p>
+            )}
           </div>
 
           {/* Field 2: Instagram / Facebook / Contact */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
+            <label htmlFor="contact-handle" className="block text-xs font-semibold text-slate-700">
               {t(
-                'INSTAGRAM / FACEBOOK პროფილი ან საკონტაქტო',
-                'INSTAGRAM / FACEBOOK profile or contact'
+                'Instagram / Facebook პროფილი ან ტელეფონი',
+                'Instagram / Facebook profile or phone'
               )}
             </label>
             <input
+              id="contact-handle"
               type="text"
               value={contact}
-              onChange={(e) => setContact(e.target.value)}
+              aria-invalid={Boolean(fieldErrors.contact)}
+              onChange={(e) => {
+                setContact(e.target.value);
+                if (fieldErrors.contact) setFieldErrors((prev) => ({ ...prev, contact: undefined }));
+              }}
               placeholder={t('@username ან პროფილი / ტელეფონი', '@username or profile / phone')}
-              className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none transition-all font-sans"
+              className={`w-full bg-slate-50 border focus:bg-white rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none transition-all font-sans ${
+                fieldErrors.contact
+                  ? 'border-[#b91c34] ring-1 ring-[#b91c34]/20'
+                  : 'border-slate-300 focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20'
+              }`}
             />
+            {fieldErrors.contact && (
+              <p className="text-xs text-[#b91c34]">{fieldErrors.contact}</p>
+            )}
           </div>
 
           {/* Field 3: Message / Desired Figure */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
-              {t('შეტყობინება / სასურველი ფიგურა', 'Message / Desired Figure or Request')}
+            <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700">
+              {t('შეტყობინება / სასურველი ფიგურა', 'Message / Desired Figure')}
             </label>
             <textarea
+              id="contact-message"
               rows={4}
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              aria-invalid={Boolean(fieldErrors.message)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: undefined }));
+              }}
               placeholder={t(
                 'რომელი ანიმეს ან პერსონაჟის ფიგურა გსურთ? (ან ნებისმიერი შეკითხვა)...',
                 'Which anime or character figure are you looking for? (or any question)...'
               )}
-              className="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none resize-none transition-all font-sans"
+              className={`w-full bg-slate-50 border focus:bg-white rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-400 text-sm outline-none resize-none transition-all font-sans ${
+                fieldErrors.message
+                  ? 'border-[#b91c34] ring-1 ring-[#b91c34]/20'
+                  : 'border-slate-300 focus:border-slate-900 focus:ring-1 focus:ring-slate-900/20'
+              }`}
             />
+            {fieldErrors.message && (
+              <p className="text-xs text-[#b91c34]">{fieldErrors.message}</p>
+            )}
           </div>
 
           {/* Submit Button */}

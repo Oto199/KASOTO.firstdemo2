@@ -663,14 +663,14 @@ export const AdminPage: React.FC = () => {
                       <div className="relative shrink-0">
                         <SafeImage
                           src={p.imageFront}
-                          alt=""
+                          alt={lang === 'ka' ? p.titleKa : p.titleEn}
                           animeSeries={p.animeSeries}
                           className="w-12 h-12 object-cover rounded-xl bg-slate-100 border border-slate-300"
                         />
                         {p.imageBack && p.imageBack.trim() !== '' && p.imageBack !== p.imageFront && (
                           <SafeImage
                             src={p.imageBack}
-                            alt=""
+                            alt={`${lang === 'ka' ? p.titleKa : p.titleEn} — back`}
                             animeSeries={p.animeSeries}
                             className="w-6 h-6 object-cover rounded-lg bg-slate-100 border border-cyan-400 absolute -bottom-1 -right-1 shadow-md"
                             title="Hover / Second Photo"
@@ -980,7 +980,7 @@ export const AdminPage: React.FC = () => {
             {articles.map((art) => (
               <div key={art.id} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-purple-300 transition-colors">
                 <div className="flex items-center gap-4">
-                  <img src={art.imageUrl} alt="" className="w-16 h-12 object-cover rounded-xl bg-slate-100 border border-slate-200 shrink-0" />
+                  <img src={art.imageUrl} alt={lang === 'ka' ? art.titleKa : art.titleEn} className="w-16 h-12 object-cover rounded-xl bg-slate-100 border border-slate-200 shrink-0" />
                   <div>
                     <div className="font-bold text-slate-900 text-sm line-clamp-1">{lang === 'ka' ? art.titleKa : art.titleEn}</div>
                     <div className="text-slate-500 text-xs mt-0.5">{art.categoryEn} • {art.date} • {art.readTime}</div>

@@ -52,7 +52,7 @@ export const FranchisePage: React.FC<FranchisePageProps> = ({
         <div className="absolute inset-0">
           <img
             src={meta.bannerImage}
-            alt=""
+            alt={lang === 'ka' ? meta.titleKa : meta.titleEn}
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover opacity-30"
           />

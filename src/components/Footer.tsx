@@ -147,8 +147,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
-          <span>© 2026–2027 Kasoto Tbilisi</span>
-          <span>{t('თბილისი, საქართველო', 'Tbilisi, Georgia')}</span>
+          <span>© 2026–2027 Kasoto · {t('თბილისი, საქართველო', 'Tbilisi, Georgia')}</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="hover:text-slate-700 transition-colors cursor-pointer"
+            >
+              {t('კონფიდენციალურობა', 'Privacy Policy')}
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('terms')}
+              className="hover:text-slate-700 transition-colors cursor-pointer"
+            >
+              {t('წესები და პირობები', 'Terms')}
+            </button>
+          </div>
         </div>
       </div>
     </footer>

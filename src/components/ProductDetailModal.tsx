@@ -192,7 +192,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       >
                         <SafeImage
                           src={img}
-                          alt=""
+                          alt={`${title} — ${t('ხედი', 'view')} ${idx + 1}`}
                           animeSeries={product.animeSeries}
                           className="w-full h-full object-cover"
                         />
@@ -400,7 +400,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     >
                       <SafeImage
                         src={rel.imageFront}
-                        alt=""
+                        alt={lang === 'ka' ? rel.titleKa : rel.titleEn}
                         animeSeries={rel.animeSeries}
                         className="w-16 h-16 object-cover rounded-xl bg-slate-100 shrink-0 group-hover:scale-105 transition-transform border border-slate-300"
                       />
@@ -417,6 +417,32 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
               </div>
             )}
+          </div>
+
+          {/* Sticky Mobile Order Bar */}
+          <div className="md:hidden sticky bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3">
+            <div className="flex flex-col leading-tight tabular-nums">
+              {hasDiscount && originalPrice && (
+                <span className="text-[11px] text-slate-400 line-through">
+                  {originalPrice} ₾
+                </span>
+              )}
+              <span className="text-lg font-bold text-slate-950 font-brand">
+                {currentPrice} <span className="text-sm text-[#b91c34]">₾</span>
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenDirectOrder(product);
+              }}
+              className="flex-1 py-2.5 px-4 bg-[#b91c34] hover:bg-[#991529] text-white font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Instagram className="w-4 h-4 text-white shrink-0" />
+              <span className="whitespace-nowrap">{t('შეკვეთა Instagram-ზე', 'Order on Instagram')}</span>
+            </button>
           </div>
         </motion.div>
       </div>
